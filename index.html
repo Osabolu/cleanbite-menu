@@ -30,15 +30,16 @@
             --white: #ffffff;
             --shadow: 0 10px 30px rgba(0,0,0,0.1);
             --shadow-hover: 0 20px 40px rgba(0,0,0,0.15);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
             --border-radius: 24px;
             --transition: all 0.3s ease;
+            --cleanbite-gold: #D4AF37;
+            --cleanbite-gold-light: rgba(212, 175, 55, 0.08);
+            --cleanbite-dark: #2c3e50;
+            --cleanbite-gray: #95a5a6;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Poppins', sans-serif;
@@ -49,1797 +50,521 @@
 
         /* ==================== PARALLAX HERO ==================== */
         .parallax-hero {
-            position: relative;
-            height: 100vh;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-align: center;
+            position: relative; height: 100vh; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            color: white; text-align: center;
         }
-
         .parallax-layer {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-position: center;
-            will-change: transform;
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center; will-change: transform;
         }
-
-        .layer-1 {
-            background: linear-gradient(135deg, #1a2634 0%, var(--dark) 100%);
-            transform: translateZ(-10px) scale(2);
-            z-index: 1;
-        }
-
-        .layer-2 {
-            background-image: url('images/pou.jpg');
-            opacity: 0.7;
-            background-size: cover;
-            transform: translateZ(-5px) scale(1.5);
-            z-index: 2;
-        }
-
-        .layer-3 {
-            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.3) 100%);
-            z-index: 3;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            max-width: 900px;
-            padding: 40px;
-            animation: fadeInUp 1.5s ease;
-        }
-
-        .hero-content h1 {
-            font-size: 5rem;
-            font-weight: 800;
-            margin-bottom: 20px;
-            text-shadow: 0 5px 20px rgba(0,0,0,0.3);
-            letter-spacing: 2px;
-        }
-
-        .hero-content h1 span {
-            color: var(--primary);
-            text-shadow: 0 0 20px rgba(255,215,0,0.5);
-        }
-
-        .hero-content p {
-            font-size: 1.4rem;
-            margin-bottom: 40px;
-            opacity: 0.95;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-        }
-
+        .layer-1 { background: linear-gradient(135deg, #1a2634 0%, var(--dark) 100%); transform: translateZ(-10px) scale(2); z-index: 1; }
+        .layer-2 { background-image: url('images/pou.jpg'); opacity: 0.7; background-size: cover; transform: translateZ(-5px) scale(1.5); z-index: 2; }
+        .layer-3 { background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.3) 100%); z-index: 3; }
+        .hero-content { position: relative; z-index: 10; max-width: 900px; padding: 40px; animation: fadeInUp 1.5s ease; }
+        .hero-content h1 { font-size: 5rem; font-weight: 800; margin-bottom: 20px; text-shadow: 0 5px 20px rgba(0,0,0,0.3); letter-spacing: 2px; }
+        .hero-content h1 span { color: var(--primary); text-shadow: 0 0 20px rgba(255,215,0,0.5); }
+        .hero-content p { font-size: 1.4rem; margin-bottom: 40px; opacity: 0.95; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; }
         .btn-hero {
-            padding: 18px 45px;
-            border-radius: 60px;
-            font-weight: 600;
-            font-size: 1.2rem;
-            border: none;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            padding: 18px 45px; border-radius: 60px; font-weight: 600; font-size: 1.2rem;
+            border: none; cursor: pointer; transition: var(--transition);
+            display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
         }
-
-        .btn-hero-primary {
-            background: var(--primary);
-            color: var(--dark);
-        }
-
-        .btn-hero-primary:hover {
-            background: var(--primary-dark);
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(255,215,0,0.4);
-        }
-
-        .btn-hero-secondary {
-            background: rgba(255,255,255,0.15);
-            backdrop-filter: blur(10px);
-            color: white;
-            border: 1px solid rgba(255,255,255,0.3);
-        }
-
-        .btn-hero-secondary:hover {
-            background: rgba(255,255,255,0.25);
-            transform: translateY(-5px);
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        .btn-hero-primary { background: var(--primary); color: var(--dark); }
+        .btn-hero-primary:hover { background: var(--primary-dark); transform: translateY(-5px); box-shadow: 0 15px 35px rgba(255,215,0,0.4); }
+        .btn-hero-secondary { background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); color: white; border: 1px solid rgba(255,255,255,0.3); }
+        .btn-hero-secondary:hover { background: rgba(255,255,255,0.25); transform: translateY(-5px); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 
         /* ==================== NAVIGATION ==================== */
         .main-nav {
-            position: sticky;
-            top: 0;
-            background: white;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-            padding: 15px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 100;
+            position: sticky; top: 0; background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100;
         }
-
-        .nav-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .nav-brand svg {
-            transition: transform 0.3s ease;
-        }
-        
-        .nav-brand:hover svg {
-            transform: scale(1.1);
-        }
-        
-        .nav-brand:hover svg path:not([stroke="#2F4F4F"]) {
-            stroke: #e5c87b; /* Lighter gold on hover */
-        }
-        
-        .nav-brand i {
-            font-size: 32px;
-            color: var(--gold);
-            filter: drop-shadow(0 4px 8px rgba(255,215,0,0.2));
-        }
-
-        .nav-brand h2 {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--dark);
-        }
-
-        .nav-brand span {
-            color: var(--primary);
-        }
-
-        .nav-cart {
-            position: relative;
-            cursor: pointer;
-            background: var(--primary-light);
-            padding: 12px 20px;
-            border-radius: 50px;
-            transition: var(--transition);
-        }
-
-        .nav-cart:hover {
-            background: var(--primary);
-            transform: translateY(-3px);
-        }
-
-        .nav-cart i {
-            font-size: 24px;
-            color: var(--dark);
-        }
-
+        .nav-brand { display: flex; align-items: center; gap: 12px; }
+        .nav-brand svg { transition: transform 0.3s ease; }
+        .nav-brand:hover svg { transform: scale(1.1); }
+        .nav-brand i { font-size: 32px; color: var(--gold); filter: drop-shadow(0 4px 8px rgba(255,215,0,0.2)); }
+        .nav-brand h2 { font-size: 1.8rem; font-weight: 800; color: var(--dark); }
+        .nav-brand span { color: var(--primary); }
+        .nav-cart { position: relative; cursor: pointer; background: var(--primary-light); padding: 12px 20px; border-radius: 50px; transition: var(--transition); }
+        .nav-cart:hover { background: var(--primary); transform: translateY(-3px); }
+        .nav-cart i { font-size: 24px; color: var(--dark); }
         .cart-count {
-            position: absolute;
-            top: -5px;
-            right: -5px;
-            background: var(--danger);
-            color: white;
-            font-size: 12px;
-            font-weight: 700;
-            width: 25px;
-            height: 25px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid white;
+            position: absolute; top: -5px; right: -5px; background: var(--danger); color: white;
+            font-size: 12px; font-weight: 700; width: 25px; height: 25px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; border: 2px solid white;
             box-shadow: 0 4px 10px rgba(231,76,60,0.3);
         }
 
         /* ==================== MENU SECTION ==================== */
-        .menu-section {
-            padding: 80px 40px;
-            background: white;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .section-header h2 {
-            font-size: 3rem;
-            font-weight: 800;
-            color: var(--dark);
-            margin-bottom: 15px;
-        }
-
-        .section-header h2 i {
-            color: var(--primary);
-            margin-right: 15px;
-        }
-
-        .section-header p {
-            color: var(--gray);
-            font-size: 1.2rem;
-        }
-
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
+        .menu-section { padding: 80px 40px; background: white; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 3rem; font-weight: 800; color: var(--dark); margin-bottom: 15px; }
+        .section-header h2 i { color: var(--primary); margin-right: 15px; }
+        .section-header p { color: var(--gray); font-size: 1.2rem; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; max-width: 1400px; margin: 0 auto; }
         .menu-card {
-            background: white;
-            border-radius: 32px;
-            overflow: hidden;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
-            transition: var(--transition);
-            border: 1px solid #edf2f7;
-            position: relative;
+            background: white; border-radius: 32px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            transition: var(--transition); border: 1px solid #edf2f7; position: relative;
         }
-
-        .menu-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow-hover);
-            border-color: var(--primary);
-        }
-
+        .menu-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); border-color: var(--primary); }
         .menu-badge {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: var(--primary);
-            color: var(--dark);
-            padding: 8px 20px;
-            border-radius: 40px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            z-index: 10;
+            position: absolute; top: 20px; right: 20px; background: var(--primary); color: var(--dark);
+            padding: 8px 20px; border-radius: 40px; font-weight: 700; font-size: 0.9rem; z-index: 10;
             box-shadow: 0 5px 15px rgba(255,215,0,0.3);
         }
-
-        .menu-image {
-            height: 250px;
-            background-size: cover;
-            background-position: center;
-            position: relative;
-            transition: var(--transition);
-        }
-
-        .menu-card:hover .menu-image {
-            transform: scale(1.05);
-        }
-
-        .menu-content {
-            padding: 30px;
-        }
-
-        .menu-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .menu-header h3 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: var(--dark);
-        }
-
-        .menu-price {
-            font-size: 1.6rem;
-            font-weight: 800;
-            color: var(--success);
-        }
-
-        .menu-desc {
-            color: var(--gray);
-            font-size: 0.95rem;
-            margin-bottom: 25px;
-            line-height: 1.7;
-        }
-
-        .menu-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .quantity-selector {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            background: #f8f9fa;
-            padding: 10px 15px;
-            border-radius: 50px;
-        }
-
+        .menu-image { height: 250px; background-size: cover; background-position: center; position: relative; transition: var(--transition); }
+        .menu-card:hover .menu-image { transform: scale(1.05); }
+        .menu-content { padding: 30px; }
+        .menu-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .menu-header h3 { font-size: 1.4rem; font-weight: 700; color: var(--dark); }
+        .menu-price { font-size: 1.6rem; font-weight: 800; color: var(--success); }
+        .menu-desc { color: var(--gray); font-size: 0.95rem; margin-bottom: 25px; line-height: 1.7; }
+        .menu-footer { display: flex; justify-content: space-between; align-items: center; }
+        .quantity-selector { display: flex; align-items: center; gap: 15px; background: #f8f9fa; padding: 10px 15px; border-radius: 50px; }
         .quantity-btn {
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            border: none;
-            background: white;
-            color: var(--dark);
-            font-weight: 700;
-            font-size: 1.2rem;
-            cursor: pointer;
-            transition: var(--transition);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            width: 35px; height: 35px; border-radius: 50%; border: none; background: white;
+            color: var(--dark); font-weight: 700; font-size: 1.2rem; cursor: pointer;
+            transition: var(--transition); box-shadow: 0 2px 8px rgba(0,0,0,0.05);
         }
-
-        .quantity-btn:hover {
-            background: var(--primary);
-            color: var(--dark);
-            transform: scale(1.1);
-        }
-
-        .quantity-value {
-            font-weight: 700;
-            min-width: 30px;
-            text-align: center;
-            font-size: 1.2rem;
-        }
-
+        .quantity-btn:hover { background: var(--primary); color: var(--dark); transform: scale(1.1); }
+        .quantity-value { font-weight: 700; min-width: 30px; text-align: center; font-size: 1.2rem; }
         .btn-add {
-            background: var(--primary);
-            color: var(--dark);
-            border: none;
-            padding: 14px 28px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            transition: var(--transition);
-            box-shadow: 0 5px 15px rgba(255,215,0,0.2);
+            background: var(--primary); color: var(--dark); border: none; padding: 14px 28px;
+            border-radius: 50px; font-weight: 700; font-size: 1rem; display: flex; align-items: center;
+            gap: 10px; cursor: pointer; transition: var(--transition); box-shadow: 0 5px 15px rgba(255,215,0,0.2);
         }
+        .btn-add:hover { background: var(--primary-dark); transform: scale(1.05); box-shadow: 0 10px 25px rgba(255,215,0,0.3); }
 
-        .btn-add:hover {
-            background: var(--primary-dark);
-            transform: scale(1.05);
-            box-shadow: 0 10px 25px rgba(255,215,0,0.3);
-        }
-
-        /* ==================== LIVE KITCHEN STREAM ==================== */
+        /* ==================== KITCHEN STREAM - WHITE GLASS ==================== */
         .kitchen-stream {
-            background: linear-gradient(135deg, #1a2634 0%, var(--dark) 100%);
-            padding: 80px 40px;
-            color: white;
-            position: relative;
-            overflow: hidden;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #f8fafc 100%);
+            padding: 80px 40px; position: relative; overflow: hidden;
         }
-
         .kitchen-stream::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('https://images.unsplash.com/photo-1556911220-bda9f7f7597e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
-            opacity: 0.1;
-            background-size: cover;
-            background-position: center;
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(46, 204, 113, 0.06) 0%, transparent 50%);
+            pointer-events: none;
         }
-
-        .kitchen-header {
-            text-align: center;
-            margin-bottom: 60px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .kitchen-header h2 {
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 15px;
-        }
-
-        .kitchen-header h2 i {
-            color: var(--primary);
-            margin-right: 15px;
-        }
+        .kitchen-header { text-align: center; margin-bottom: 60px; position: relative; z-index: 2; }
+        .kitchen-header h2 { font-size: 3rem; font-weight: 800; margin-bottom: 15px; color: #1e293b; }
+        .kitchen-header h2 i { color: var(--gold); margin-right: 15px; }
+        .kitchen-header p { color: #64748b; font-size: 1.1rem; }
 
         .kitchen-stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 30px;
-            max-width: 1200px;
-            margin: 0 auto 50px;
-            position: relative;
-            z-index: 2;
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+            max-width: 1200px; margin: 0 auto 50px; position: relative; z-index: 2;
         }
-
         .stat-item {
-            background: rgba(255,255,255,0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 30px;
-            padding: 35px 25px;
-            text-align: center;
-            border: 1px solid rgba(255,255,255,0.1);
-            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-radius: 24px; padding: 35px 25px; text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.08),
+                0 2px 8px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 1),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative; overflow: hidden;
         }
-
+        .stat-item::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.1) 100%);
+            pointer-events: none;
+        }
+        .stat-item::after {
+            content: ''; position: absolute; top: 0; left: 20%; right: 20%; height: 3px;
+            border-radius: 0 0 3px 3px;
+            background: var(--stat-accent, var(--gold));
+            box-shadow: 0 0 12px var(--stat-accent, var(--gold));
+        }
+        .stat-item:nth-child(1) { --stat-accent: #f39c12; }
+        .stat-item:nth-child(2) { --stat-accent: #e67e22; }
+        .stat-item:nth-child(3) { --stat-accent: #2ecc71; }
+        .stat-item:nth-child(4) { --stat-accent: #3498db; }
         .stat-item:hover {
-            transform: translateY(-10px);
-            background: rgba(255,255,255,0.15);
-            border-color: var(--primary);
+            transform: translateY(-8px) scale(1.02);
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.12),
+                0 4px 12px rgba(0, 0, 0, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+            border-color: var(--stat-accent, var(--gold));
         }
-
-        .stat-item i {
-            font-size: 40px;
-            color: var(--primary);
-            margin-bottom: 20px;
+        .stat-item i { font-size: 38px; margin-bottom: 18px; display: block; position: relative; z-index: 1; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.08)); }
+        .stat-item:nth-child(1) i { color: #f39c12; }
+        .stat-item:nth-child(2) i { color: #e67e22; }
+        .stat-item:nth-child(3) i { color: #2ecc71; }
+        .stat-item:nth-child(4) i { color: #3498db; }
+        .stat-value { font-size: 3rem; font-weight: 800; margin-bottom: 8px; position: relative; z-index: 1; color: #1e293b; letter-spacing: -1px; }
+        .stat-label { color: #64748b; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 600; position: relative; z-index: 1; }
+        .stat-reset-indicator {
+            display: inline-flex; align-items: center; gap: 5px; font-size: 0.65rem;
+            color: #94a3b8; margin-top: 8px; letter-spacing: 0.5px;
+            text-transform: uppercase; font-weight: 600; position: relative; z-index: 1;
         }
-
-        .stat-value {
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 10px;
-            background: linear-gradient(135deg, white, var(--primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .stat-label {
-            color: rgba(255,255,255,0.9);
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
+        .stat-reset-indicator i { font-size: 0.6rem !important; margin: 0 !important; display: inline !important; color: #cbd5e1 !important; filter: none !important; }
 
         .activity-feed {
-            max-width: 1000px;
-            margin: 0 auto;
-            background: rgba(255,255,255,0.05);
-            backdrop-filter: blur(10px);
-            border-radius: 40px;
-            padding: 30px;
-            position: relative;
-            z-index: 2;
+            max-width: 1000px; margin: 0 auto;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border-radius: 32px; padding: 30px; position: relative; z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.08),
+                0 4px 16px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
         }
-
         .feed-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 25px; padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06); position: relative; z-index: 1;
         }
-
-        .feed-header h3 {
-            font-size: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .feed-header h3 i {
-            color: var(--primary);
-        }
-
+        .feed-header h3 { font-size: 1.5rem; display: flex; align-items: center; gap: 12px; color: #1e293b; }
+        .feed-header h3 i { color: var(--gold); }
         .refresh-btn {
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
-            color: white;
-            padding: 12px 25px;
-            border-radius: 40px;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 600;
+            background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.06);
+            color: #475569; padding: 12px 25px; border-radius: 40px; cursor: pointer;
+            transition: all 0.3s ease; display: flex; align-items: center; gap: 10px;
+            font-weight: 600; font-size: 0.85rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1);
         }
-
-        .refresh-btn:hover {
-            background: rgba(255,255,255,0.2);
-            transform: rotate(180deg);
-        }
+        .refresh-btn:hover { background: white; color: var(--gold); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1); }
+        .refresh-btn:hover i { transform: rotate(180deg); transition: transform 0.4s ease; }
 
         #activityFeed {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            max-height: 500px;
-            overflow-y: auto;
-            padding-right: 10px;
+            display: flex; flex-direction: column; gap: 12px;
+            max-height: 500px; overflow-y: auto; padding-right: 10px;
         }
-
-        #activityFeed::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        #activityFeed::-webkit-scrollbar-track {
-            background: rgba(255,255,255,0.1);
-            border-radius: 10px;
-        }
-
-        #activityFeed::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 10px;
-        }
+        #activityFeed::-webkit-scrollbar { width: 8px; }
+        #activityFeed::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.03); border-radius: 10px; }
+        #activityFeed::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.4); border-radius: 10px; }
+        #activityFeed::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.6); }
 
         .activity-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 20px;
-            padding: 20px;
-            background: rgba(255,255,255,0.08);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            border-left: 5px solid;
-            transition: var(--transition);
-            animation: slideIn 0.4s ease;
+            display: flex; align-items: flex-start; gap: 18px; padding: 20px 22px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow:
+                0 2px 8px rgba(0, 0, 0, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 1),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.02);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: slideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative; overflow: hidden;
         }
-
+        .activity-item::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 45%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.7) 0%, transparent 100%);
+            pointer-events: none;
+        }
+        .activity-item::after {
+            content: ''; position: absolute; top: 10px; bottom: 10px; left: 0; width: 4px;
+            border-radius: 0 4px 4px 0;
+            background: var(--activity-color, #3498db);
+            box-shadow: 0 0 10px var(--activity-color, #3498db);
+        }
         @keyframes slideIn {
-            from { opacity: 0; transform: translateX(-20px); }
-            to { opacity: 1; transform: translateX(0); }
+            from { opacity: 0; transform: translateX(-20px) scale(0.95); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
         }
-
         .activity-item:hover {
-            background: rgba(255,255,255,0.15);
-            transform: translateX(5px);
+            background: rgba(255, 255, 255, 1);
+            transform: translateX(6px) translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 1);
+            border-color: var(--activity-color, var(--gold));
         }
-
         .activity-icon {
-            width: 50px;
-            height: 50px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            flex-shrink: 0;
+            width: 50px; height: 50px; background: rgba(255, 255, 255, 0.95);
+            border-radius: 14px; display: flex; align-items: center; justify-content: center;
+            font-size: 20px; flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 1);
+            border: 1px solid rgba(0, 0, 0, 0.04); position: relative; z-index: 1;
         }
-
-        .activity-content {
-            flex: 1;
-        }
-
-        .activity-text {
-            font-weight: 600;
-            margin-bottom: 10px;
-            font-size: 1rem;
-            line-height: 1.5;
-        }
-
-        .activity-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            font-size: 0.85rem;
-            color: rgba(255,255,255,0.7);
-        }
-
+        .activity-content { flex: 1; position: relative; z-index: 1; }
+        .activity-text { font-weight: 600; margin-bottom: 10px; font-size: 0.95rem; line-height: 1.5; color: #1e293b; }
+        .activity-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; }
         .activity-time, .activity-customer, .activity-order {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 5px 15px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 30px;
-            font-weight: 500;
+            display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px;
+            background: rgba(0, 0, 0, 0.03); border-radius: 30px; font-weight: 500;
+            color: #64748b; border: 1px solid rgba(0, 0, 0, 0.04);
         }
-
-        .activity-customer {
-            background: rgba(255,215,0,0.15);
-            color: var(--primary);
-        }
-
-        .activity-order {
-            background: rgba(52,152,219,0.15);
-            color: var(--info);
-        }
+        .activity-customer { background: rgba(212, 175, 55, 0.1); color: #b8860b; border-color: rgba(212, 175, 55, 0.2); }
+        .activity-order { background: rgba(52, 152, 219, 0.1); color: #2980b9; border-color: rgba(52, 152, 219, 0.2); }
 
         /* ==================== ABOUT SECTION ==================== */
-        .about-section {
-            padding: 100px 40px;
-            background: white;
-        }
-
-        .about-container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .about-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .about-header h2 {
-            font-size: 3rem;
-            font-weight: 800;
-            color: var(--dark);
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-        }
-
-        .about-header h2 i {
-            color: var(--primary);
-        }
-
-        .about-header p {
-            color: var(--gray);
-            font-size: 1.2rem;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-            margin-bottom: 80px;
-        }
-
-        .about-image {
-            position: relative;
-        }
-
-        .image-stack {
-            position: relative;
-            height: 500px;
-        }
-
+        .about-section { padding: 100px 40px; background: white; }
+        .about-container { max-width: 1400px; margin: 0 auto; }
+        .about-header { text-align: center; margin-bottom: 60px; }
+        .about-header h2 { font-size: 3rem; font-weight: 800; color: var(--dark); margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 15px; }
+        .about-header h2 i { color: var(--primary); }
+        .about-header p { color: var(--gray); font-size: 1.2rem; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-bottom: 80px; }
+        .about-image { position: relative; }
+        .image-stack { position: relative; height: 500px; }
         .image-main {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 85%;
-            height: 85%;
-            background-size: cover;
-            background-position: center;
-            border-radius: 40px;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
-            border: 8px solid white;
+            position: absolute; top: 0; left: 0; width: 85%; height: 85%;
+            background-size: cover; background-position: center; border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1); border: 8px solid white;
         }
-
         .image-accent {
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 60%;
-            height: 60%;
-            background-size: cover;
-            background-position: center;
-            border-radius: 40px;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
-            border: 8px solid white;
-            z-index: 2;
+            position: absolute; bottom: 0; right: 0; width: 60%; height: 60%;
+            background-size: cover; background-position: center; border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15); border: 8px solid white; z-index: 2;
         }
-
-        .about-content {
-            padding: 20px;
-        }
-
+        .about-content { padding: 20px; }
         .about-badge {
-            display: inline-block;
-            background: var(--primary);
-            color: var(--dark);
-            padding: 10px 30px;
-            border-radius: 60px;
-            font-weight: 700;
-            font-size: 1rem;
-            letter-spacing: 2px;
-            margin-bottom: 25px;
+            display: inline-block; background: var(--primary); color: var(--dark);
+            padding: 10px 30px; border-radius: 60px; font-weight: 700; font-size: 1rem;
+            letter-spacing: 2px; margin-bottom: 25px;
         }
-
-        .about-content h3 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--dark);
-            margin-bottom: 25px;
-            line-height: 1.3;
-        }
-
-        .about-text p {
-            color: var(--gray);
-            margin-bottom: 25px;
-            line-height: 1.8;
-            font-size: 1.1rem;
-        }
-
-        .about-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .stat-box {
-            text-align: center;
-            padding: 25px;
-            background: #f8fafc;
-            border-radius: 24px;
-            border: 1px solid #edf2f7;
-        }
-
-        .stat-number {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: var(--dark);
-            margin-bottom: 5px;
-        }
-
-        .stat-label {
-            color: var(--gray);
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .about-features {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-        }
-
-        .feature {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 15px;
-            background: var(--primary-light);
-            border-radius: 16px;
-            color: var(--dark);
-            font-weight: 600;
-        }
-
-        .feature i {
-            color: var(--primary);
-            font-size: 1.2rem;
-        }
-
-        .about-mission {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            margin-top: 60px;
-        }
-
-        .mission-card {
-            text-align: center;
-            padding: 40px 30px;
-            background: #f8fafc;
-            border-radius: 32px;
-            border: 1px solid #edf2f7;
-            transition: var(--transition);
-        }
-
-        .mission-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow-hover);
-            border-color: var(--primary);
-        }
-
-        .mission-card i {
-            font-size: 3rem;
-            color: var(--primary);
-            margin-bottom: 20px;
-        }
-
-        .mission-card h4 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: var(--dark);
-            margin-bottom: 15px;
-        }
-
-        .mission-card p {
-            color: var(--gray);
-            line-height: 1.7;
-            font-size: 1rem;
-        }
+        .about-content h3 { font-size: 2.5rem; font-weight: 700; color: var(--dark); margin-bottom: 25px; line-height: 1.3; }
+        .about-text p { color: var(--gray); margin-bottom: 25px; line-height: 1.8; font-size: 1.1rem; }
+        .about-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
+        .stat-box { text-align: center; padding: 25px; background: #f8fafc; border-radius: 24px; border: 1px solid #edf2f7; }
+        .stat-number { font-size: 2.2rem; font-weight: 800; color: var(--dark); margin-bottom: 5px; }
+        .stat-label { color: var(--gray); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        .about-features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .feature { display: flex; align-items: center; gap: 12px; padding: 15px; background: var(--primary-light); border-radius: 16px; color: var(--dark); font-weight: 600; }
+        .feature i { color: var(--primary); font-size: 1.2rem; }
+        .about-mission { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 60px; }
+        .mission-card { text-align: center; padding: 40px 30px; background: #f8fafc; border-radius: 32px; border: 1px solid #edf2f7; transition: var(--transition); }
+        .mission-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); border-color: var(--primary); }
+        .mission-card i { font-size: 3rem; color: var(--primary); margin-bottom: 20px; }
+        .mission-card h4 { font-size: 1.4rem; font-weight: 700; color: var(--dark); margin-bottom: 15px; }
+        .mission-card p { color: var(--gray); line-height: 1.7; font-size: 1rem; }
 
         /* ==================== FOOTER ==================== */
-        .footer {
-            background: #0f172a;
-            color: white;
-            padding: 80px 40px 30px;
-            position: relative;
-        }
-
-        .footer-wave {
-            position: absolute;
-            top: -50px;
-            left: 0;
-            width: 100%;
-            overflow: hidden;
-            line-height: 0;
-        }
-
-        .footer-wave svg {
-            position: relative;
-            display: block;
-            width: calc(100% + 1.3px);
-            height: 50px;
-        }
-
-        .footer-wave path {
-            fill: #0f172a;
-        }
-
-        .footer-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr 1.5fr;
-            gap: 60px;
-            margin-bottom: 60px;
-        }
-
-         .footer-section span {
-             display: flex;
-             justify-content: flex-start;
-             text-align: center;
-             gap: 10px;
-         }
-
-        .footer-section h3 {
-            color: var(--gold);
-            /* margin-bottom: 25px; */
-            font-size: 1.3rem;
-            font-weight: 700;
-        }
-
-        .footer-section h3 i {
-            color: var(--gold);
-            
-        }
-
-        .footer-section p {
-            color: rgba(255,255,255,0.7);
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            line-height: 1.7;
-        }
-
-        .footer-section a {
-            color: rgba(255,255,255,0.7);
-            text-decoration: none;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-
-        .footer-section a:hover {
-            color: var(--primary);
-            transform: translateX(5px);
-        }       
-
-        .footer-social {
-            display: flex;
-            gap: 20px;
-            margin-top: 25px;
-        }
-
-        .footer-social a {
-            width: 50px;
-            height: 50px;
-            background: rgba(255,255,255,0.05);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.2rem;
-            transition: var(--transition);
-        }
-
-        .footer-social a:hover {
-            background: var(--primary);
-            color: var(--dark);
-            transform: translateY(-5px);
-        }
-
-        .footer-newsletter {
-            margin-top: 25px;
-        }
-
-        .footer-newsletter h4 {
-            color: white;
-            margin-bottom: 15px;
-            font-size: 1rem;
-        }
-
-        .newsletter-input {
-            display: flex;
-            gap: 10px;
-        }
-
-        .newsletter-input input {
-            flex: 1;
-            padding: 15px 20px;
-            border-radius: 50px;
-            border: 1px solid rgba(255,255,255,0.1);
-            background: rgba(255,255,255,0.05);
-            color: white;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .newsletter-input input::placeholder {
-            color: rgba(255,255,255,0.5);
-        }
-
-        .newsletter-input button {
-            padding: 15px 25px;
-            background: var(--primary);
-            border: none;
-            border-radius: 50px;
-            color: var(--dark);
-            font-weight: 700;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .newsletter-input button:hover {
-            background: var(--primary-dark);
-            transform: scale(1.05);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            color: rgba(255,255,255,0.5);
-            font-size: 0.9rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .footer-bottom-links {
-            display: flex;
-            gap: 30px;
-        }
-
-        .footer-bottom-links a {
-            color: rgba(255,255,255,0.5);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .footer-bottom-links a:hover {
-            color: var(--primary);
-        }
+        .footer { background: #0f172a; color: white; padding: 80px 40px 30px; position: relative; }
+        .footer-wave { position: absolute; top: -50px; left: 0; width: 100%; overflow: hidden; line-height: 0; }
+        .footer-wave svg { position: relative; display: block; width: calc(100% + 1.3px); height: 50px; }
+        .footer-wave path { fill: #0f172a; }
+        .footer-content { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 60px; margin-bottom: 60px; }
+        .footer-section span { display: flex; justify-content: flex-start; text-align: center; gap: 10px; }
+        .footer-section h3 { color: var(--gold); font-size: 1.3rem; font-weight: 700; }
+        .footer-section h3 i { color: var(--gold); }
+        .footer-section p { color: rgba(255,255,255,0.7); margin-bottom: 15px; display: flex; align-items: center; gap: 12px; line-height: 1.7; }
+        .footer-section a { color: rgba(255,255,255,0.7); text-decoration: none; transition: var(--transition); display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .footer-section a:hover { color: var(--primary); transform: translateX(5px); }
+        .footer-social { display: flex; gap: 20px; margin-top: 25px; }
+        .footer-social a { width: 50px; height: 50px; background: rgba(255,255,255,0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; transition: var(--transition); }
+        .footer-social a:hover { background: var(--primary); color: var(--dark); transform: translateY(-5px); }
+        .footer-newsletter { margin-top: 25px; }
+        .footer-newsletter h4 { color: white; margin-bottom: 15px; font-size: 1rem; }
+        .newsletter-input { display: flex; gap: 10px; }
+        .newsletter-input input { flex: 1; padding: 15px 20px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); color: white; font-family: 'Poppins', sans-serif; }
+        .newsletter-input input::placeholder { color: rgba(255,255,255,0.5); }
+        .newsletter-input button { padding: 15px 25px; background: var(--primary); border: none; border-radius: 50px; color: var(--dark); font-weight: 700; cursor: pointer; transition: var(--transition); }
+        .newsletter-input button:hover { background: var(--primary-dark); transform: scale(1.05); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; }
+        .footer-bottom-links { display: flex; gap: 30px; }
+        .footer-bottom-links a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s; }
+        .footer-bottom-links a:hover { color: var(--primary); }
 
         /* ==================== MODAL STYLES ==================== */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.7);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: white;
-            border-radius: 40px;
-            width: 90%;
-            max-width: 600px;
-            max-height: 90vh;
-            overflow-y: auto;
-            animation: modalZoom 0.4s ease;
-        }
-
-        @keyframes modalZoom {
-            from { transform: scale(0.8); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .modal-header {
-            padding: 30px;
-            border-bottom: 1px solid #edf2f7;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: linear-gradient(135deg, #f8f9fa, white);
-            border-radius: 40px 40px 0 0;
-        }
-
-        .modal-header h3 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--dark);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .modal-header h3 i {
-            color: var(--primary);
-        }
-
-        .modal-close {
-            background: none;
-            border: none;
-            font-size: 32px;
-            color: var(--gray);
-            cursor: pointer;
-            transition: var(--transition);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-close:hover {
-            background: var(--danger-light);
-            color: var(--danger);
-            transform: rotate(90deg);
-        }
-
-        .modal-body {
-            padding: 30px;
-        }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); backdrop-filter: blur(10px); z-index: 1000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; border-radius: 40px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; animation: modalZoom 0.4s ease; }
+        @keyframes modalZoom { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .modal-header { padding: 30px; border-bottom: 1px solid #edf2f7; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, #f8f9fa, white); border-radius: 40px 40px 0 0; }
+        .modal-header h3 { font-size: 1.8rem; font-weight: 700; color: var(--dark); display: flex; align-items: center; gap: 12px; }
+        .modal-header h3 i { color: var(--primary); }
+        .modal-close { background: none; border: none; font-size: 32px; color: var(--gray); cursor: pointer; transition: var(--transition); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .modal-close:hover { background: var(--danger-light); color: var(--danger); transform: rotate(90deg); }
+        .modal-body { padding: 30px; }
 
         /* ==================== CART MODAL ==================== */
-        .cart-items {
-            max-height: 400px;
-            overflow-y: auto;
-            margin-bottom: 25px;
-        }
-
-        .cart-item {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 20px;
-            border-bottom: 1px solid #edf2f7;
-            background: #f8f9fa;
-            border-radius: 20px;
-            margin-bottom: 10px;
-        }
-
-        .cart-item-image {
-            width: 80px;
-            height: 80px;
-            border-radius: 16px;
-            background-size: cover;
-            background-position: center;
-        }
-
-        .cart-item-details {
-            flex: 1;
-        }
-
-        .cart-item-title {
-            font-weight: 700;
-            margin-bottom: 5px;
-            font-size: 1.1rem;
-        }
-
-        .cart-item-price {
-            color: var(--success);
-            font-weight: 800;
-            font-size: 1.2rem;
-        }
-
-        .cart-item-quantity {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .cart-quantity-btn {
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            border: 1px solid #edf2f7;
-            background: white;
-            cursor: pointer;
-            transition: var(--transition);
-            font-weight: 700;
-            font-size: 1.2rem;
-        }
-
-        .cart-quantity-btn:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-        }
-
-        .cart-summary {
-            background: #f8f9fa;
-            border-radius: 24px;
-            padding: 25px;
-            margin-bottom: 25px;
-        }
-
-        .summary-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 15px;
-            font-size: 1.1rem;
-        }
-
-        .summary-row.total {
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 2px solid #edf2f7;
-            font-weight: 800;
-            font-size: 1.4rem;
-            color: var(--success);
-        }
+        .cart-items { max-height: 400px; overflow-y: auto; margin-bottom: 25px; }
+        .cart-item { display: flex; align-items: center; gap: 15px; padding: 20px; border-bottom: 1px solid #edf2f7; background: #f8f9fa; border-radius: 20px; margin-bottom: 10px; }
+        .cart-item-image { width: 80px; height: 80px; border-radius: 16px; background-size: cover; background-position: center; }
+        .cart-item-details { flex: 1; }
+        .cart-item-title { font-weight: 700; margin-bottom: 5px; font-size: 1.1rem; }
+        .cart-item-price { color: var(--success); font-weight: 800; font-size: 1.2rem; }
+        .cart-item-quantity { display: flex; align-items: center; gap: 15px; }
+        .cart-quantity-btn { width: 35px; height: 35px; border-radius: 50%; border: 1px solid #edf2f7; background: white; cursor: pointer; transition: var(--transition); font-weight: 700; font-size: 1.2rem; }
+        .cart-quantity-btn:hover { background: var(--primary); border-color: var(--primary); }
+        .cart-summary { background: #f8f9fa; border-radius: 24px; padding: 25px; margin-bottom: 25px; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 1.1rem; }
+        .summary-row.total { margin-top: 15px; padding-top: 15px; border-top: 2px solid #edf2f7; font-weight: 800; font-size: 1.4rem; color: var(--success); }
 
         /* ==================== CHECKOUT FORM ==================== */
-        .form-section {
-            margin-bottom: 30px;
-        }
+        .form-section { margin-bottom: 30px; }
+        .form-section h4 { font-size: 1.2rem; font-weight: 700; color: var(--dark); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .form-section h4 i { color: var(--primary); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--dark); }
+        .form-group input, .form-group textarea { width: 100%; padding: 15px 20px; border: 2px solid #edf2f7; border-radius: 20px; font-family: 'Poppins', sans-serif; font-size: 1rem; transition: var(--transition); }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 4px rgba(255,215,0,0.1); }
+        .payment-options { display: flex; gap: 20px; margin-bottom: 25px; }
+        .payment-option { flex: 1; position: relative; }
+        .payment-option input[type="radio"] { position: absolute; opacity: 0; }
+        .payment-option label { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 18px; background: #f8f9fa; border: 2px solid #edf2f7; border-radius: 20px; cursor: pointer; transition: var(--transition); font-weight: 600; }
+        .payment-option input[type="radio"]:checked + label { background: var(--primary-light); border-color: var(--primary); color: var(--dark); }
+        .bank-details { background: var(--gold-light); border: 2px solid var(--gold); border-radius: 24px; padding: 20px; margin-top: 20px; transition: all 0.3s ease; }
+        .bank-details h4 { color: var(--dark); font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .bank-details h4 i { color: var(--gold); font-size: 1.3rem; }
+        .bank-info { background: white; border-radius: 20px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
+        .bank-info p { margin-bottom: 15px; display: flex; align-items: baseline; font-size: 1rem; }
+        .bank-info strong { min-width: 150px; color: var(--dark); }
+        .bank-row { display: flex; flex-direction: column; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px dashed #edf2f7; position: relative; }
+        .bank-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .bank-row.account-row { background: rgba(212, 175, 55, 0.05); padding: 15px; border-radius: 16px; border-bottom: none; margin: 15px 0; }
+        .account-number-container { display: flex; justify-content: space-around; align-items: center; gap: 12px; width: 100%; }
+        .bank-label { font-size: 1rem; color: var(--gray); margin-bottom: 5px; display: flex; flex-direction: column; gap: 10px; }
+        .bank-label i { color: var(--primary); font-size: 0.9rem; width: 18px; }
+        .bank-value { font-weight: 600; color: var(--dark); font-size: 0.85rem; word-break: break-word; }
+        .account-number { font-size: 1rem; font-weight: 800; color: var(--success); letter-spacing: 1px; text-align: center; padding: 10px 0; background: white; border-radius: 12px; border: 1px dashed var(--gold); font-family: monospace; }
+        .copy-account-btn { background: var(--primary); border: none; width: 40px; height: 40px; border-radius: 12px; color: var(--dark); font-size: 1.2rem; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; }
+        .copy-account-btn:hover { background: var(--primary-dark); transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+        .copy-account-btn:active { transform: scale(0.95); }
+        .bank-note { display: flex; align-items: flex-start; gap: 12px; background: var(--warning-light); border-radius: 16px; padding: 15px; margin: 20px 0; border-left: 4px solid var(--warning); }
+        .bank-note i { color: var(--warning); font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+        .bank-note p { color: var(--dark); font-size: 0.95rem; line-height: 1.5; margin: 0; }
+        .bank-note strong { color: var(--warning); font-weight: 700; }
+        .delivery-options { display: flex; flex-direction: column; gap: 20px; margin-top: 20px; }
+        .whatsapp-section { display: flex; align-items: center; gap: 12px; background: #25D36610; border-radius: 16px; padding: 13px; border: 1px solid #25D36630; }
+        .whatsapp-icon { width: 50px; height: 50px; object-fit: contain; }
+        .whatsapp-btn { background: #25D366; color: white; text-decoration: none; padding: 5px 10px; border-radius: 30px; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 4px; transition: var(--transition); flex: 1; }
+        .whatsapp-btn:hover { background: #128C7E; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2); }
+        .delivery-info { display: flex; align-items: center; gap: 9px; background: var(--info-light); border-radius: 13px; }
+        .delivery-truck { font-size: 2.0rem !important; color: var(--info); filter: drop-shadow(0 5px 10px rgba(52, 152, 219, 0.2)); }
+        .delivery-text { display: flex; flex-direction: column; padding: 20px 20px; }
+        .delivery-text strong { color: var(--info); font-size: 0.9rem; margin-bottom: 5px; }
+        .delivery-text span { color: var(--gray); font-size: 0.75rem; }
 
-        .form-section h4 {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--dark);
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .form-section h4 i {
-            color: var(--primary);
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: var(--dark);
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 15px 20px;
-            border: 2px solid #edf2f7;
-            border-radius: 20px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 1rem;
-            transition: var(--transition);
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            border-color: var(--primary);
-            outline: none;
-            box-shadow: 0 0 0 4px rgba(255,215,0,0.1);
-        }
-
-        .payment-options {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 25px;
-        }
-
-        .payment-option {
-            flex: 1;
-            position: relative;
-        }
-
-        .payment-option input[type="radio"] {
-            position: absolute;
-            opacity: 0;
-        }
-
-        .payment-option label {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 18px;
-            background: #f8f9fa;
-            border: 2px solid #edf2f7;
-            border-radius: 20px;
-            cursor: pointer;
-            transition: var(--transition);
-            font-weight: 600;
-        }
-
-        .payment-option input[type="radio"]:checked + label {
-            background: var(--primary-light);
-            border-color: var(--primary);
-            color: var(--dark);
-        }
-
-        .bank-details {
-            background: var(--gold-light);
-            border: 2px solid var(--gold);
-            border-radius: 24px;
-            padding: 20px;
-            margin-top: 20px;
-            transition: all 0.3s ease;
-        }
-        
-        .bank-details h4 {
-            color: var(--dark);
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .bank-details h4 i {
-            color: var(--gold);
-            font-size: 1.3rem;
-        }
-        
-        .bank-info {
-            background: white;
-            border-radius: 20px;
-            padding: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
-        }
-        .bank-info p {
-            margin-bottom: 15px;
-            display: flex;
-            align-items: baseline;
-            font-size: 1rem;
-        }
-
-        .bank-info strong {
-            min-width: 150px;
-            color: var(--dark);
-        }
-
-        .bank-info .note {
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid #edf2f7;
-            color: var(--warning);
-            font-weight: 600;
-        }
-
-        .bank-row {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px dashed #edf2f7;
-            position: relative;
-        }
-        
-        .bank-row:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        /* Special styling for account row */
-        .bank-row.account-row {
-            background: rgba(212, 175, 55, 0.05);
-            padding: 15px;
-            border-radius: 16px;
-            border-bottom: none;
-            margin: 15px 0;
-        }
-        
-        /* Account number container - FIXED for mobile */
-        .account-number-container {
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            gap: 12px;
-            width: 100%;
-        }
-        
-        .bank-row.highlight {
-            background: rgba(255, 215, 0, 0.05);
-            padding: 15px;
-            border-radius: 16px;
-            border-bottom: none;
-            margin: 15px 0;
-            flex-direction: row;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .bank-label {
-            font-size: 1rem;
-            color: var(--gray);
-            margin-bottom: 5px;
-            display: flex;
-            flex-driection: column;
-            gap: 10px;
-        }
-        
-        .bank-label i {
-            color: var(--primary);
-            font-size: 0.9rem;
-            width: 18px;
-        }
-        
-        .bank-value {
-            font-weight: 600;
-            color: var(--dark);
-            font-size: 0.85rem;
-            word-break: break-word;
-        }
-        
-        .account-number {
-            font-size: 1rem;
-            font-weight: 800;
-            color: var(--success);
-            letter-spacing: 1px;
-            text-align: center;
-            padding: 10px 0;
-            background: white;
-            border-radius: 12px;
-            border: 1px dashed var(--gold);
-            font-family: monospace;
-        }
-        
-        .copy-account-btn {
-            background: var(--primary);
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            color: var(--dark);
-            font-size: 1.2rem;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .copy-account-btn:hover {
-            background: var(--primary-dark);
-            transform: scale(-5px);
-            box-shadow: var(--shadow-sm);
-        }
-        
-        .copy-account-btn:active {
-            transform: scale(0.95);
-        }
-        
-        .bank-note {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            background: var(--warning-light);
-            border-radius: 16px;
-            padding: 15px;
-            margin: 20px 0;
-            border-left: 4px solid var(--warning);
-        }
-        
-        .bank-note i {
-            color: var(--warning);
-            font-size: 1.2rem;
-            flex-shrink: 0;
-            margin-top: 2px;
-        }
-        
-        .bank-note p {
-            color: var(--dark);
-            font-size: 0.95rem;
-            line-height: 1.5;
-            margin: 0;
-        }
-        
-        .bank-note strong {
-            color: var(--warning);
-            font-weight: 700;
-        }
-        
-        .delivery-options {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            margin-top: 20px;
-        }
-        
-        .whatsapp-section {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: #25D36610;
-            border-radius: 16px;
-            padding: 13px;
-            border: 1px solid #25D36630;
-        }
-        
-        .whatsapp-icon {
-            width: 50px;
-            height: 50px;
-            object-fit: contain;
-        }
-        
-        .whatsapp-btn {
-            background: #25D366;
-            color: white;
-            text-decoration: none;
-            padding: 5px 10px;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            transition: var(--transition);
-            flex: 1;
-        }
-        
-        .whatsapp-btn:hover {
-            background: #128C7E;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.2);
-        }
-        
-        .delivery-info {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            background: var(--info-light);
-            border-radius: 13px;
-        }
-        
-        .delivery-truck {
-            font-size: 2.0rem !important;
-            color: var(--info);
-            filter: drop-shadow(0 5px 10px rgba(52, 152, 219, 0.2));
-        }
-        
-        .delivery-text {
-            display: flex;
-            flex-direction: column;
-            padding: 20px 20px;
-        }
-        
-        .delivery-text strong {
-            color: var(--info);
-            font-size: 0.9rem;
-            margin-bottom: 5px;
-        }
-        
-        .delivery-text span {
-            color: var(--gray);
-            font-size: 0.75rem;
-        }
-        
-        /* ==================== TABLET STYLES ==================== */
         @media (min-width: 768px) {
-             .nav-brand svg {
-                width: 0.8cm;
-                height: 0.8cm;
-            }
-            
-            .bank-row {
-                flex-direction: row;
-                align-items: center;
-                gap: 15px;
-            }
-            
-            .bank-label {
-                min-width: 140px;
-                margin-bottom: 0;
-            }
-            
-            .bank-value {
-                flex: 1;
-            }
-            
-            .bank-row.highlight {
-                flex-wrap: nowrap;
-            }
-            
-            .delivery-options {
-                flex-direction: row;
-            }
-            
-            .whatsapp-section {
-                flex: 1;
-            }
-            
-            .delivery-info {
-                flex: 1;
-            }
+            .nav-brand svg { width: 0.8cm; height: 0.8cm; }
+            .bank-row { flex-direction: row; align-items: center; gap: 15px; }
+            .bank-label { min-width: 140px; margin-bottom: 0; }
+            .bank-value { flex: 1; }
+            .delivery-options { flex-direction: row; }
+            .whatsapp-section { flex: 1; }
+            .delivery-info { flex: 1; }
         }
-        
-        /* ==================== DESKTOP STYLES ==================== */
         @media (min-width: 1024px) {
-            .bank-details {
-                padding: 30px;
-            }
-            
-            .bank-info {
-                padding: 25px;
-            }
-            
-            .account-number {
-                font-size: 1rem;
-            }
+            .bank-details { padding: 30px; }
+            .bank-info { padding: 25px; }
+            .account-number { font-size: 1rem; }
         }
-        
-        /* ==================== SMALL MOBILE STYLES ==================== */
         @media (max-width: 380px) {
-            .bank-row.highlight {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .bank-value {
-               font-size: 0.5rem; 
-            }
-                    
-            .copy-account-btn {
-                width: 100%;
-                margin-top: 10px;
-            }
-            
-            .whatsapp-section {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .delivery-info {
-                flex-direction: column;
-                text-align: center; 
-                padding: auto; 
-            }
-
-            .account-number {
-                font-size: 1.2rem;
-                padding: 8px 5px;
-            }
-            
-            .whatsapp-btn {
-                font-size: 0.9rem;
-                padding: 12px 15px;
-            }
-            
-            .delivery-truck {
-                font-size: 2rem !important;
-            }
-    }
-            
-        /* ==================== COPY BUTTON ANIMATION ==================== */
-        @keyframes copySuccess {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-            100% { transform: scale(1); }
+            .bank-value { font-size: 0.7rem; }
+            .copy-account-btn { width: 100%; margin-top: 10px; }
+            .whatsapp-section { flex-direction: column; text-align: center; }
+            .delivery-info { flex-direction: column; text-align: center; }
+            .account-number { font-size: 1.2rem; padding: 8px 5px; }
+            .whatsapp-btn { font-size: 0.9rem; padding: 12px 15px; }
+            .delivery-truck { font-size: 2rem !important; }
         }
-        
-        .copy-success {
-            animation: copySuccess 0.3s ease;
-            background: var(--success) !important;
-            color: white !important;
-        }
-        
-        /* ==================== TOUCH OPTIMIZATIONS ==================== */
         @media (hover: none) and (pointer: coarse) {
-            .copy-account-btn,
-            .whatsapp-btn {
-                min-height: 48px; /* Better touch target */
-            }
-            
-            .bank-row.highlight {
-                padding: 18px; /* More touch space */
-            }
+            .copy-account-btn, .whatsapp-btn { min-height: 48px; }
         }
 
-        .flex {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-top: 20px;
-            padding: 15px;
-            background: #f8f9fa;
-            border-radius: 16px;
-        }
-
-        .flex-image {
-            height: 100px;
-        }
-
-
-        .flex i {
-            font-size: 2.5rem;
-        }
-
-        .form-actions {
-            display: flex;
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .btn {
-            flex: 1;
-            padding: 18px 24px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            cursor: pointer;
-            transition: var(--transition);
-            border: none;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: var(--dark);
-        }
-
-        .btn-primary:hover:not(:disabled) {
-            background: var(--primary-dark);
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(255,215,0,0.3);
-        }
-
-        .btn-primary:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        .btn-secondary {
-            background: #f1f5f9;
-            color: var(--dark);
-        }
-
-        .btn-secondary:hover {
-            background: #e2e8f0;
-            transform: translateY(-2px);
-        }
+        .form-actions { display: flex; gap: 15px; margin-top: 30px; }
+        .btn { flex: 1; padding: 18px 24px; border-radius: 50px; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; transition: var(--transition); border: none; }
+        .btn-primary { background: var(--primary); color: var(--dark); }
+        .btn-primary:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255,215,0,0.3); }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-secondary { background: #f1f5f9; color: var(--dark); }
+        .btn-secondary:hover { background: #e2e8f0; transform: translateY(-2px); }
 
         /* ==================== CONFIRMATION MODAL ==================== */
-        .confirmation-icon {
-            text-align: center;
-            margin-bottom: 25px;
-        }
+        .confirmation-icon { text-align: center; margin-bottom: 25px; }
+        .confirmation-icon i { font-size: 100px; color: var(--success); animation: scaleIn 0.5s ease; }
+        @keyframes scaleIn { from { transform: scale(0); } to { transform: scale(1); } }
+        .order-details { background: #f8f9fa; border-radius: 24px; padding: 30px; margin: 25px 0; }
+        .detail-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px dashed #edf2f7; }
+        .detail-row:last-child { border-bottom: none; }
+        .detail-label { font-weight: 600; color: var(--gray); }
+        .detail-value { font-weight: 800; color: var(--dark); font-size: 1.2rem; }
+        .detail-value.highlight { color: var(--success); font-size: 1.5rem; }
+        .track-order-btn { display: inline-block; background: var(--primary); color: var(--dark); padding: 18px 40px; border-radius: 60px; text-decoration: none; font-weight: 700; font-size: 1.2rem; margin-top: 20px; transition: var(--transition); border: none; cursor: pointer; width: 100%; }
+        .track-order-btn:hover { background: var(--primary-dark); transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255,215,0,0.3); }
 
-        .confirmation-icon i {
-            font-size: 100px;
-            color: var(--success);
-            animation: scaleIn 0.5s ease;
-        }
-
-        @keyframes scaleIn {
-            from { transform: scale(0); }
-            to { transform: scale(1); }
-        }
-
-        .order-details {
-            background: #f8f9fa;
-            border-radius: 24px;
-            padding: 30px;
-            margin: 25px 0;
-        }
-
-        .detail-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 0;
-            border-bottom: 1px dashed #edf2f7;
-        }
-
-        .detail-row:last-child {
-            border-bottom: none;
-        }
-
-        .detail-label {
-            font-weight: 600;
-            color: var(--gray);
-        }
-
-        .detail-value {
-            font-weight: 800;
-            color: var(--dark);
-            font-size: 1.2rem;
-        }
-
-        .detail-value.highlight {
-            color: var(--success);
-            font-size: 1.5rem;
-        }
-
-        .track-order-btn {
-            display: inline-block;
-            background: var(--primary);
-            color: var(--dark);
-            padding: 18px 40px;
-            border-radius: 60px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.2rem;
-            margin-top: 20px;
-            transition: var(--transition);
-            border: none;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        .track-order-btn:hover {
-            background: var(--primary-dark);
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(255,215,0,0.3);
-        }
-
-        /* ==================== NOTIFICATION TOAST ==================== */
+        /* ==================== WHITE GLASS PIANO TILE - NOTIFICATIONS ==================== */
         .notification-toast {
-            position: fixed;
-            top: 30px;
-            right: 30px;
-            background: white;
-            border-left: 6px solid;
-            border-radius: 20px;
-            padding: 20px 25px;
-            min-width: 380px;
-            max-width: 450px;
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            position: fixed; top: 30px; right: 30px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 20px; padding: 22px 26px;
+            min-width: 380px; max-width: 450px;
+            display: flex; align-items: center; gap: 18px;
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.12),
+                0 2px 8px rgba(0, 0, 0, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.05);
             z-index: 9999;
-            animation: slideInRight 0.4s ease;
+            animation: glassSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden; transition: all 0.3s ease;
         }
-
-        
-        .notification-toast.warning { border-left-color: var(--warning); }
-        .notification-toast.error { border-left-color: var(--danger); }
-
-        @keyframes slideInRight {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
+        .notification-toast::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.3) 100%);
+            pointer-events: none; border-radius: 20px 20px 0 0;
         }
+        .notification-toast::after {
+            content: ''; position: absolute; top: 12px; bottom: 12px; left: 0; width: 4px;
+            border-radius: 0 4px 4px 0;
+            background: var(--toast-accent, #3498db);
+            box-shadow: 0 0 12px var(--toast-accent, #3498db);
+        }
+        .notification-toast.success { --toast-accent: #2ecc71; }
+        .notification-toast.warning { --toast-accent: #f39c12; }
+        .notification-toast.error   { --toast-accent: #e74c3c; }
+        .notification-toast.info    { --toast-accent: #3498db; }
+
+        .notification-toast .toast-icon-tile {
+            width: 52px; height: 52px; border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow:
+                0 2px 8px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 1),
+                inset 0 -1px 0 rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            position: relative; z-index: 1;
+        }
+        .notification-toast.success .toast-icon-tile { color: #2ecc71; }
+        .notification-toast.warning .toast-icon-tile { color: #f39c12; }
+        .notification-toast.error .toast-icon-tile   { color: #e74c3c; }
+        .notification-toast.info .toast-icon-tile    { color: #3498db; }
+
+        .notification-toast .toast-body { flex: 1; position: relative; z-index: 1; }
+        .notification-toast .toast-title { font-weight: 700; margin-bottom: 4px; color: #2c3e50; font-size: 0.95rem; letter-spacing: 0.3px; }
+        .notification-toast .toast-message { color: #64748b; font-size: 0.85rem; line-height: 1.5; }
+        .notification-toast .toast-close {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            color: #94a3b8; cursor: pointer; font-size: 16px;
+            width: 32px; height: 32px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s ease; position: relative; z-index: 1; flex-shrink: 0;
+        }
+        .notification-toast .toast-close:hover { background: rgba(0, 0, 0, 0.06); color: #2c3e50; transform: scale(1.05); }
+        .notification-toast .toast-progress {
+            position: absolute; bottom: 0; left: 0; height: 3px;
+            background: var(--toast-accent, #3498db);
+            border-radius: 0 0 0 20px;
+            animation: toastProgress 5s linear forwards;
+            z-index: 2; box-shadow: 0 0 8px var(--toast-accent, #3498db);
+        }
+        @keyframes glassSlideIn {
+            from { transform: translateX(120%) scale(0.9); opacity: 0; }
+            to   { transform: translateX(0) scale(1); opacity: 1; }
+        }
+        @keyframes toastProgress { from { width: 100%; } to { width: 0%; } }
 
         /* ==================== RESPONSIVE ==================== */
         @media (max-width: 1200px) {
@@ -1847,299 +572,114 @@
             .footer-content { grid-template-columns: repeat(2, 1fr); }
             .kitchen-stats { grid-template-columns: repeat(2, 1fr); }
         }
-
         @media (max-width: 768px) {
             .hero-content h1 { font-size: 3rem; }
             .hero-content p { font-size: 1.1rem; }
             .hero-buttons { flex-direction: column; }
-            .kitchen-stats { grid-template-columns: 1fr; }
+            .kitchen-stats { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+            .stat-item { padding: 25px 15px; }
+            .stat-value { font-size: 2.2rem; }
+            .stat-item i { font-size: 30px; margin-bottom: 12px; }
+            .stat-label { font-size: 0.7rem; letter-spacing: 1px; }
+            .activity-feed { padding: 20px 15px; border-radius: 24px; }
+            .activity-item { padding: 16px 18px; gap: 14px; }
+            .activity-icon { width: 42px; height: 42px; font-size: 16px; border-radius: 12px; }
+            .activity-text { font-size: 0.85rem; }
+            .activity-meta { font-size: 0.72rem; }
+            .feed-header { flex-direction: column; gap: 12px; align-items: flex-start; }
+            .refresh-btn { width: 100%; justify-content: center; }
             .about-mission { grid-template-columns: 1fr; }
             .footer-content { grid-template-columns: 1fr; }
             .payment-options { flex-direction: column; }
             .form-actions { flex-direction: column; }
+            .notification-toast { top: 15px; right: 15px; left: 15px; min-width: auto; max-width: none; padding: 18px 20px; border-radius: 18px; }
+            .notification-toast .toast-icon-tile { width: 44px; height: 44px; font-size: 18px; border-radius: 12px; }
+            .notification-toast .toast-title { font-size: 0.85rem; }
+            .notification-toast .toast-message { font-size: 0.78rem; }
+        }
+        @media (max-width: 480px) {
+            .kitchen-stats { grid-template-columns: 1fr; }
+            .filter-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .filter-category { width: 100%; text-align: center; padding: 8px 5px; font-size: 0.75rem; }
+            .filter-search input { font-size: 0.85rem; }
+            .filter-btn { width: 100%; justify-content: center; }
         }
 
+        /* ==================== MENU FILTER BAR ==================== */
         .menu-filter-bar {
-        background: var(--white);
-        border-radius: 20px;
-        padding: 20px 25px;
-        margin-bottom: 30px;
-        box-shadow: var(--shadow-sm);
-        border: 1px solid var(--gray-light);
-        transition: all 0.3s ease;
-    }
-    
-    .filter-container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 20px;
-        margin-bottom: 15px;
-    }
-    
-    .filter-group {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 15px;
-        flex: 1;
-    }
-    
-    .filter-label {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--dark);
-        font-weight: 600;
-        font-size: 0.95rem;
-    }
-    
-    .filter-label i {
-        color: var(--gold);
-    }
-    
-    .filter-buttons {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-    
-    .filter-category {
-        padding: 8px 16px;
-        border-radius: 30px;
-        font-weight: 600;
-        font-size: 0.85rem;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        border: 1.5px solid var(--gray-light);
-        background: var(--white);
-        color: var(--gray);
-    }
-    
-    .filter-category:hover {
-        border-color: var(--gold);
-        color: var(--gold);
-        transform: translateY(-2px);
-    }
-    
-    .filter-category.active {
-        background: var(--gold);
-        border-color: var(--gold);
-        color: var(--dark);
-    }
-    
-    .filter-search {
-        position: relative;
-        min-width: 250px;
-        flex: 1;
-    }
-    
-    .filter-search i {
-        position: absolute;
-        left: 15px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: var(--gray);
-        font-size: 0.9rem;
-    }
-    
-    .filter-search input {
-        width: 100%;
-        padding: 12px 20px 12px 45px;
-        border: 1.5px solid var(--gray-light);
-        border-radius: 30px;
-        font-family: 'Inter', sans-serif;
-        font-size: 0.95rem;
-        transition: all 0.2s ease;
-        background: var(--white);
-    }
-    
-    .filter-search input:focus {
-        outline: var(--gray);
-        border-color: var(--gold);
-        box-shadow: 0 0 0 3px var(--gold-light);
-    }
-    
-    .filter-search input::placeholder {
-        color: var(--gray);
-        opacity: 0.7;
-    }
-    
-    .filter-actions {
-        display: flex;
-        gap: 12px;
-    }
-    
-    .filter-btn {
-        padding: 10px 22px;
-        border-radius: 30px;
-        font-weight: 600;
-        font-size: 0.9rem;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        border: 1.5px solid var(--gray);
-        background: var(--dark);
-        color: var(--white);
-    }
-    
-    .filter-btn:hover {
-        border-color: var(--dark: #2c3e50);
-        color: var(--gold);
-        transform: translateY(-2px);
-        box-shadow: var(--shadow-sm);
-    }
-    
-    .results-count {
-        text-align: right;
-        color: var(--gray);
-        font-size: 0.9rem;
-        border-top: 1px dashed var(--gray);
-        padding-top: 15px;
-        margin-top: 5px;
-    }
-    
-    .results-count span {
-        font-weight: 700;
-        color: var(--gold);
-    }
-    
-    /* ==================== MOBILE RESPONSIVE STYLES ==================== */
-    @media (max-width: 992px) {
-        .filter-container {
-            flex-direction: column;
-            align-items: stretch;
+            background: var(--white); border-radius: 20px; padding: 20px 25px;
+            margin-bottom: 30px; box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-light); transition: all 0.3s ease;
         }
-        
-        .filter-group {
-            flex-direction: column;
-            align-items: flex-start;
-            width: 100%;
-        }
-        
-        .filter-buttons {
-            width: 100%;
-            justify-content: flex-start;
-        }
-        
-        .filter-search {
-            width: 100%;
-        }
-    }
-    
-    @media (max-width: 768px) {
-        .menu-filter-bar {
-            padding: 15px;
-        }
-        
-        .filter-buttons {
-            gap: 6px;
-        }
-        
+        .filter-container { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 15px; }
+        .filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 15px; flex: 1; }
+        .filter-label { display: flex; align-items: center; gap: 8px; color: var(--dark); font-weight: 600; font-size: 0.95rem; }
+        .filter-label i { color: var(--gold); }
+        .filter-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
         .filter-category {
-            padding: 6px 12px;
-            font-size: 0.8rem;
+            padding: 8px 16px; border-radius: 30px; font-weight: 600; font-size: 0.85rem;
+            cursor: pointer; transition: all 0.2s ease; border: 1.5px solid var(--gray-light);
+            background: var(--white); color: var(--gray);
         }
-        
+        .filter-category:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+        .filter-category.active { background: var(--gold); border-color: var(--gold); color: var(--dark); }
+        .filter-search { position: relative; min-width: 250px; flex: 1; }
+        .filter-search i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--gray); font-size: 0.9rem; }
         .filter-search input {
-            padding: 10px 15px 10px 40px;
-            font-size: 0.9rem;
+            width: 100%; padding: 12px 20px 12px 45px;
+            border: 1.5px solid var(--gray-light); border-radius: 30px;
+            font-family: 'Poppins', sans-serif; font-size: 0.95rem;
+            transition: all 0.2s ease; background: var(--white);
         }
-        
+        .filter-search input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-light); }
+        .filter-search input::placeholder { color: var(--gray); opacity: 0.7; }
+        .filter-actions { display: flex; gap: 12px; }
         .filter-btn {
-            padding: 8px 16px;
-            font-size: 0.85rem;
+            padding: 10px 22px; border-radius: 30px; font-weight: 600; font-size: 0.9rem;
+            display: flex; align-items: center; gap: 8px; cursor: pointer;
+            transition: all 0.2s ease; border: 1.5px solid var(--gray);
+            background: var(--dark); color: var(--white);
         }
-        
-        .results-count {
-            font-size: 0.85rem;
-            padding-top: 12px;
+        .filter-btn:hover { color: var(--gold); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+        .results-count { text-align: right; color: var(--gray); font-size: 0.9rem; border-top: 1px dashed var(--gray); padding-top: 15px; margin-top: 5px; }
+        .results-count span { font-weight: 700; color: var(--gold); }
+        @media (max-width: 992px) {
+            .filter-container { flex-direction: column; align-items: stretch; }
+            .filter-group { flex-direction: column; align-items: flex-start; width: 100%; }
+            .filter-buttons { width: 100%; justify-content: flex-start; }
+            .filter-search { width: 100%; }
         }
-    }
-    
-    @media (max-width: 480px) {
-        .filter-buttons {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
+        @media (max-width: 768px) {
+            .menu-filter-bar { padding: 15px; }
+            .filter-buttons { gap: 6px; }
+            .filter-category { padding: 6px 12px; font-size: 0.8rem; }
+            .filter-search input { padding: 10px 15px 10px 40px; font-size: 0.9rem; }
+            .filter-btn { padding: 8px 16px; font-size: 0.85rem; }
+            .results-count { font-size: 0.85rem; padding-top: 12px; }
         }
-        
-        .filter-category {
-            width: 100%;
-            text-align: center;
-            padding: 8px 5px;
-            font-size: 0.75rem;
-        }
-        
-        .filter-search input {
-            font-size: 0.85rem;
-        }
-        
-        .filter-btn {
-            width: 100%;
-            justify-content: center;
-        }
-    }
 
-            /* ==================== SMS OPT-IN CHECKBOX STYLES ==================== */
-    .sms-optin {
-        margin-top: 20px;
-        padding: 15px;
-        background: var(--cleanbite-gold-light);
-        border-radius: 12px;
-        border: 1px solid var(--cleanbite-gold);
-    }
-    
-    .checkbox-container {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        cursor: pointer;
-        user-select: none;
-    }
-    
-    .checkbox-container input {
-        width: 20px;
-        height: 20px;
-        accent-color: var(--cleanbite-gold);
-        cursor: pointer;
-    }
-    
-    .checkbox-text {
-        font-size: 0.95rem;
-        color: var(--cleanbite-dark);
-        line-height: 1.5;
-    }
-    
-    .checkbox-text i {
-        margin-right: 5px;
-    }
-    
-    .optin-note {
-        display: block;
-        margin-top: 8px;
-        margin-left: 32px;
-        color: var(--cleanbite-gray);
-        font-size: 0.8rem;
-        font-style: italic;
-    }
-    
+        /* ==================== SMS OPT-IN ==================== */
+        .sms-optin { margin-top: 20px; padding: 15px; background: var(--cleanbite-gold-light); border-radius: 12px; border: 1px solid var(--cleanbite-gold); }
+        .checkbox-container { display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+        .checkbox-container input { width: 20px; height: 20px; accent-color: var(--cleanbite-gold); cursor: pointer; }
+        .checkbox-text { font-size: 0.95rem; color: var(--cleanbite-dark); line-height: 1.5; }
+        .checkbox-text i { margin-right: 5px; }
+        .optin-note { display: block; margin-top: 8px; margin-left: 32px; color: var(--cleanbite-gray); font-size: 0.8rem; font-style: italic; }
+
+        /* ==================== COPY BUTTON ANIMATION ==================== */
+        @keyframes copySuccess { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+        .copy-success { animation: copySuccess 0.3s ease; background: var(--success) !important; color: white !important; }
     </style>
 </head>
 <body>
-   
+
     <!-- ==================== NAVIGATION ==================== -->
-        <nav class="main-nav">
-            <div class="nav-brand">
-                <i class="fas fa-jar" style="color: #D4AF37; font-size: 1.4rem; position: relative;"></i>
-                <i class="fas fa-seedling" style="color: #2E8B57; font-size: 0.7rem; position: relative; left: -25px; top: -16px;"></i>
+    <nav class="main-nav">
+        <div class="nav-brand">
+            <i class="fas fa-jar" style="color: #D4AF37; font-size: 1.4rem; position: relative;"></i>
+            <i class="fas fa-seedling" style="color: #2E8B57; font-size: 0.7rem; position: relative; left: -25px; top: -16px;"></i>
             <h2>CLEAN<span>BITE</span></h2>
         </div>
-        
-        <!-- Cart Icon -->
         <div class="nav-cart" id="cartIcon">
             <i class="fas fa-shopping-cart"></i>
             <span class="cart-count" id="cartCount">0</span>
@@ -2171,37 +711,33 @@
             <h2><i class="fas fa-ice-cream"></i> Our Premium Yoghurt</h2>
             <p>Made fresh daily with the finest ingredients • 24-hour incubation</p>
         </div>
-            
-    <!-- ==================== FILTER BAR ==================== -->
-    <div class="menu-filter-bar">
-        <div class="filter-container">
-            <div class="filter-group">
-                <span class="filter-label"><i class="fas fa-filter"></i> Category:</span>
-                <div class="filter-buttons">
-                    <button class="filter-category active" data-category="all">All</button>
-                    <button class="filter-category" data-category="Best Seller">Best Seller</button>
-                    <button class="filter-category" data-category="Popular">Popular</button>
-                    <button class="filter-category" data-category="New">New</button>
-                    <button class="filter-category" data-category="Premium">Premium</button>
+
+        <div class="menu-filter-bar">
+            <div class="filter-container">
+                <div class="filter-group">
+                    <span class="filter-label"><i class="fas fa-filter"></i> Category:</span>
+                    <div class="filter-buttons">
+                        <button class="filter-category active" data-category="all">All</button>
+                        <button class="filter-category" data-category="Best Seller">Best Seller</button>
+                        <button class="filter-category" data-category="Popular">Popular</button>
+                        <button class="filter-category" data-category="New">New</button>
+                        <button class="filter-category" data-category="Premium">Premium</button>
+                    </div>
+                </div>
+                <div class="filter-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="menuSearchInput" placeholder="Search flavours...">
+                </div>
+                <div class="filter-actions">
+                    <button class="filter-btn" id="resetMenuFilter">
+                        <i class="fas fa-redo-alt"></i> Reset
+                    </button>
                 </div>
             </div>
-            
-            <div class="filter-search">
-                <i class="fas fa-search"></i>
-                <input type="text" id="menuSearchInput" placeholder="Search flavours...">
-            </div>
-            
-            <div class="filter-actions">
-                <button class="filter-btn" id="resetMenuFilter">
-                    <i class="fas fa-redo-alt"></i> Reset
-                </button>
+            <div class="results-count" id="menuResultsCount">
+                Showing <span id="menuShowingCount">7</span> of <span id="menuTotalCount">7</span> flavours
             </div>
         </div>
-        
-        <div class="results-count" id="menuResultsCount">
-            Showing <span id="menuShowingCount">6</span> of <span id="menuTotalCount">6</span> flavours
-        </div>
-    </div>
         <div class="menu-grid" id="menuGrid"></div>
     </div>
 
@@ -2209,9 +745,9 @@
     <div class="kitchen-stream" id="kitchenStream">
         <div class="kitchen-header">
             <h2><i class="fas fa-kitchen-set"></i> Live Kitchen Stream</h2>
-            <p>Watch your order come to life in real-time • 24hr incubation</p>
+            <p>Watch your order come to life in real-time • 24hr incubation • Feed resets every 24 hours</p>
         </div>
-        
+
         <div class="kitchen-stats">
             <div class="stat-item">
                 <i class="fas fa-utensils"></i>
@@ -2234,7 +770,7 @@
                 <div class="stat-label">Completed</div>
             </div>
         </div>
-        
+
         <div class="activity-feed">
             <div class="feed-header">
                 <h3><i class="fas fa-stream"></i> Live Activity Feed</h3>
@@ -2253,7 +789,6 @@
                 <h2><i class="fas fa-crown"></i> About CleanBite Empire</h2>
                 <p>Crafted with passion, served with pride • 24-hour traditional incubation</p>
             </div>
-            
             <div class="about-grid">
                 <div class="about-image">
                     <div class="image-stack">
@@ -2265,27 +800,16 @@
                     <span class="about-badge">Since 2024</span>
                     <h3>Nigerian Yoghurt,<br> Honored by Tradition. Perfected for Purity</h3>
                     <div class="about-text">
-                        <p>CleanBite Empire wasn’t born in a boardroom.
-                        It was born from a mantra: <i>If it’s not clean, it’s not a bite.</i></p>
-                        
-                        <p>We started with one simple, uncompromising truth—the creamiest yoghurt doesn’t come from additives. It comes from 100% real fruit and fresh cow milk sourced directly from local farms in Ibadan. No shortcuts. No artificial promises.</p>
-                        
-                        <p>Our mantra is our method.
-                        Every single batch undergoes a sacred 24-hour incubation process—because real nourishment refuses to be rushed. This slow, traditional fermentation allows beneficial probiotics to develop naturally, giving CleanBite its signature creamy texture and deep, honest flavor.</p>
-                        
-                        <p>At CleanBite Empire, we don’t just make yoghurt.
-                        We protect a promise:
-                        Real milk. Real fruit. Real time. Real clean.
-                        
-                        Because when tradition meets integrity, every bite earns its name.</p>
+                        <p>CleanBite Empire wasn't born in a boardroom. It was born from a mantra: <i>If it's not clean, it's not a bite.</i></p>
+                        <p>We started with one simple, uncompromising truth—the creamiest yoghurt doesn't come from additives. It comes from 100% real fruit and fresh cow milk sourced directly from local farms in Ibadan. No shortcuts. No artificial promises.</p>
+                        <p>Our mantra is our method. Every single batch undergoes a sacred 24-hour incubation process—because real nourishment refuses to be rushed. This slow, traditional fermentation allows beneficial probiotics to develop naturally, giving CleanBite its signature creamy texture and deep, honest flavor.</p>
+                        <p>At CleanBite Empire, we don't just make yoghurt. We protect a promise: Real milk. Real fruit. Real time. Real clean. Because when tradition meets integrity, every bite earns its name.</p>
                     </div>
-                    
                     <div class="about-stats">
                         <div class="stat-box"><span class="stat-number">100+</span><span class="stat-label"> Happy Customers</span></div>
                         <div class="stat-box"><span class="stat-number">7</span><span class="stat-label"> Flavours</span></div>
                         <div class="stat-box"><span class="stat-number">24h</span><span class="stat-label"> Incubation</span></div>
                     </div>
-                    
                     <div class="about-features">
                         <div class="feature"><i class="fas fa-check-circle"></i> Real Fruit Pieces</div>
                         <div class="feature"><i class="fas fa-check-circle"></i> No Preservatives</div>
@@ -2294,7 +818,6 @@
                     </div>
                 </div>
             </div>
-            
             <div class="about-mission">
                 <div class="mission-card"><i class="fas fa-leaf"></i><h4>Farm to Table</h4><p>We source fresh cow milk daily from ethical local farms.</p></div>
                 <div class="mission-card"><i class="fas fa-clock"></i><h4>24hr Incubation</h4><p>Traditional slow fermentation for maximum probiotic benefits.</p></div>
@@ -2302,7 +825,7 @@
             </div>
         </div>
     </section>
-    
+
     <!-- ==================== FOOTER ==================== -->
     <footer class="footer">
         <div class="footer-wave">
@@ -2310,20 +833,19 @@
                 <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
             </svg>
         </div>
-
         <div class="footer-content">
             <div class="footer-section">
-                 <span><i class="fas fa-jar" style="color: #D4AF37; font-size: 1.3rem; position: relative; top: 3px; "></i>
+                <span>
+                    <i class="fas fa-jar" style="color: #D4AF37; font-size: 1.3rem; position: relative; top: 3px;"></i>
                     <i class="fas fa-seedling" style="color: #2E8B57; font-size: 0.7rem; position: relative; left: -23px; top: -9px;"></i>
                     <h3>CLEANBITE</h3>
-                 </span>
-              
+                </span>
                 <p>Premium Nigerian yoghurt crafted with passion and 24-hour traditional incubation. Since 2024, serving smiles across Ibadan.</p>
                 <div class="footer-social">
+                    <a href="https://www.instagram.com/cleanbite2024/"><i class="fab fa-instagram"></i></a>
                     <a href="https://www.instagram.com/cleanbite.empire/"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
-            
             <div class="footer-section">
                 <h3><i class="fas fa-clock"></i> Opening Hours</h3>
                 <p><i class="far fa-calendar"></i> Monday - Friday: 8am - 8pm</p>
@@ -2331,7 +853,6 @@
                 <p><i class="far fa-calendar"></i> Sunday: 12pm - 5pm</p>
                 <p style="margin-top: 15px;"><i class="fas fa-truck"></i> Delivery within Ibadan</p>
             </div>
-            
             <div class="footer-section">
                 <h3><i class="fas fa-link"></i> Quick Links</h3>
                 <a href="#menuSection"><i class="fas fa-chevron-right"></i> Our Menu</a>
@@ -2340,13 +861,11 @@
                 <a href="track.html"><i class="fas fa-chevron-right"></i> Track Order</a>
                 <a href="review.html"><i class="fas fa-chevron-right"></i> Leave a Review</a>
             </div>
-            
             <div class="footer-section">
                 <h3><i class="fas fa-map-marker-alt"></i> Visit Us</h3>
                 <p><i class="fas fa-map-pin"></i> Olorunkemi Estate, Ibadan</p>
                 <p><i class="fas fa-phone-alt"></i> 080-CLEANBITE</p>
                 <p><i class="fas fa-envelope"></i> cleanbitekitchen.official@gmail.com</p>
-                
                 <div class="footer-newsletter">
                     <h4><i class="fas fa-newspaper"></i> Subscribe to Updates</h4>
                     <div class="newsletter-input">
@@ -2356,7 +875,6 @@
                 </div>
             </div>
         </div>
-        
         <div class="footer-bottom">
             <div>© 2024 CleanBite (Isabolu Enterprises) | All rights reserved. | 24hr Traditional Incubation</div>
             <div class="footer-bottom-links">
@@ -2375,13 +893,11 @@
             </div>
             <div class="modal-body">
                 <div class="cart-items" id="cartItems"></div>
-                
                 <div class="cart-summary">
                     <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">₦0</span></div>
                     <div class="summary-row"><span>VAT (7.5%)</span><span id="cartVat">₦0</span></div>
                     <div class="summary-row total"><span>Total</span><span id="cartTotal">₦0</span></div>
                 </div>
-                
                 <div class="form-actions">
                     <button class="btn btn-secondary" id="clearCartBtn"><i class="fas fa-trash"></i> Clear</button>
                     <button class="btn btn-primary" id="checkoutBtn"><i class="fas fa-lock"></i> Checkout</button>
@@ -2401,99 +917,81 @@
                 <form id="orderForm">
                     <div class="form-section">
                         <h4><i class="fas fa-user"></i> Customer Information</h4>
-                        
                         <div class="form-group">
                             <label for="customerName">Full Name *</label>
                             <input type="text" id="customerName" placeholder="Enter your full name" required>
                         </div>
-                        
                         <div class="form-group">
                             <label for="customerPhone">Phone Number *</label>
                             <input type="tel" id="customerPhone" placeholder="e.g. 08012345678" required>
                         </div>
-                        
                         <div class="form-group">
                             <label for="customerEmail">Email Address (Optional)</label>
                             <input type="email" id="customerEmail" placeholder="your@email.com">
                         </div>
-                        
                         <div class="form-group">
                             <label for="deliveryNotes">Delivery Notes / Instructions</label>
                             <textarea id="deliveryNotes" rows="3" placeholder="Any special instructions?"></textarea>
                         </div>
                     </div>
 
-                       <!-- 🔥 NEW: SMS Marketing Opt-In -->
                     <div class="form-group sms-optin">
                         <label class="checkbox-container">
                             <input type="checkbox" id="smsOptIn" checked>
-                            <span class="checkmark"></span>
                             <span class="checkbox-text">
-                                <i class="fas fa-sms" style="color: var(--cleanbite-gold);"></i> 
+                                <i class="fas fa-sms" style="color: var(--cleanbite-gold);"></i>
                                 Receive weekly gut health tips and exclusive offers via SMS (you can unsubscribe anytime)
                             </span>
                         </label>
                         <small class="optin-note">We respect your privacy. No spam, just wellness wisdom.</small>
                     </div>
-                    
+
                     <div class="form-section">
                         <h4><i class="fas fa-credit-card"></i> Payment Method</h4>
-                        
                         <div class="payment-options">
                             <div class="payment-option">
                                 <input type="radio" name="payment" id="paymentTransfer" value="transfer" checked>
                                 <label for="paymentTransfer"><i class="fas fa-university"></i> Bank Transfer</label>
                             </div>
-                            
                             <div class="payment-option">
                                 <input type="radio" name="payment" id="paymentCash" value="cash">
                                 <label for="paymentCash"><i class="fas fa-money-bill-wave"></i> Cash on Pickup</label>
                             </div>
                         </div>
-                        
+
                         <div class="bank-details" id="bankDetails">
                             <h4><i class="fas fa-university"></i> Bank Transfer Details</h4>
                             <div class="bank-info">
-                                <!-- Bank Row -->
                                 <div class="bank-row">
                                     <span class="bank-label"><i class="fas fa-university"></i> Bank:</span>
                                     <span class="bank-value">CARBON MICRO FINANCE BANK</span>
                                 </div>
-                                
-                                <!-- Account Name Row -->
                                 <div class="bank-row">
                                     <span class="bank-label"><i class="fas fa-user"></i> Account Name:</span>
                                     <span class="bank-value">Emmanuel Osabolu Okpere</span>
                                 </div>
-                                
-                                <!-- Account Number Row - FIXED FOR MOBILE -->
                                 <div class="bank-row account-row">
                                     <span class="bank-label"><i class="fas fa-hashtag"></i> Account Number:</span>
                                     <div class="account-number-container">
                                         <span class="bank-value account-number">3034457406</span>
                                         <span>
-                                            <button class="copy-account-btn" onclick="copyAccountNumber()" title="Copy account number">
+                                            <button type="button" class="copy-account-btn" onclick="copyAccountNumber()" title="Copy account number">
                                                 <i class="fas fa-copy"></i>
                                             </button>
                                         </span>
                                     </div>
                                 </div>
-                                
-                                <!-- Note -->
                                 <div class="bank-note">
                                     <i class="fas fa-exclamation-circle"></i>
-                                    <span>Please use your <strong>Order ID</strong> as payment reference and send proof to our WhatsApp</span>
+                                    <span>Use your <strong>Order ID</strong> as payment reference. Present your receipt and Order ID on collection. Chat with us on WhatsApp if you have any questions.</span>
                                 </div>
-                                
-                                <!-- Delivery Options -->
                                 <div class="delivery-options">
                                     <div class="whatsapp-section">
                                         <img class="whatsapp-icon" src="images/whatsapp-order.png" alt="WhatsApp">
-                                        <a href="https://wa.me/2349026673033" class="whatsapp-btn" target="_blank">
-                                            <i class="fab fa-whatsapp"></i> Send Proof
+                                        <a id="whatsappProofBtn" href="https://wa.me/2349026673033" class="whatsapp-btn" target="_blank">
+                                            <i class="fab fa-whatsapp"></i> Chat
                                         </a>
                                     </div>
-                                    
                                     <div class="delivery-info">
                                         <div class="delivery-text">
                                             <strong>Delivery on request</strong>
@@ -2503,7 +1001,7 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <div class="bank-details" id="cashDetails" style="display: none;">
                             <h4><i class="fas fa-money-bill-wave"></i> Cash on Pickup</h4>
                             <div class="bank-info">
@@ -2513,7 +1011,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="form-actions">
                         <button type="button" class="btn btn-secondary" id="backToCart"><i class="fas fa-arrow-left"></i> Back</button>
                         <button type="submit" class="btn btn-primary" id="submitOrderBtn"><i class="fas fa-paper-plane"></i> Place Order</button>
@@ -2532,13 +1030,11 @@
             </div>
             <div class="modal-body">
                 <div class="confirmation-icon"><i class="fas fa-check-circle"></i></div>
-                
                 <h3 style="text-align: center; margin-bottom: 20px;">Thank You, <span id="confirmCustomerName">Customer</span>!</h3>
-                
                 <div class="order-details">
                     <div class="detail-row">
                         <span class="detail-label">Order ID:</span>
-                        <span class="detail-value highlight" id="confirmOrderId">CB-000000</span>  
+                        <span class="detail-value highlight" id="confirmOrderId">CB-000000</span>
                     </div>
                     <div class="detail-row">
                         <span class="detail-label">Payment Status:</span>
@@ -2557,13 +1053,11 @@
                         <span class="detail-value highlight" id="confirmTotal">₦0</span>
                     </div>
                 </div>
-                
                 <div style="text-align: center;">
                     <p style="color: var(--gray); margin-bottom: 25px;">
-                        <i class="fas fa-info-circle"></i> 
-                        Use your Order ID as track order and payment reference. You'll be notified when ready.
+                        <i class="fas fa-info-circle"></i>
+                        Use your Order ID as payment reference. Present your receipt and Order ID on collection. Chat with us on WhatsApp anytime.
                     </p>
-                    
                     <button class="track-order-btn" id="trackOrderBtn">
                         <i class="fas fa-map-marked-alt"></i> Track Order
                     </button>
@@ -2588,82 +1082,57 @@
         appId: "1:733995841314:web:d82f5452f1fff0fdfad77b"
     };
 
-    // Initialize Firebase
     firebase.initializeApp(firebaseConfig);
     window.database = firebase.database();
     const database = window.database;
-    
     console.log('🔥 Firebase connected');
 
+    // ==================== CONSTANTS ====================
+    const HOURS_24_MS = 24 * 60 * 60 * 1000;
+    const WHATSAPP_NUMBER = '2349026673033';
+
     // ==================== MENU DATA ====================
-     const menuItems = [
-        {
-            id: 1,
-            name: 'Plain Yoghurt',
-            description: '"Where it all begins." Creamy, classic, and unapologetically pure. Made from fresh cow milk with zero additives, this is yoghurt in its most honest form. The perfect base for your own additions — or enjoyed just as it is, smooth and velvety. 24hr traditional incubation. No sugar. No preservatives.  Probiotic-rich gut health booster and Pairs perfectly with honey, fruits, or granola',
-            price: 4000,
-            image: 'images/sara-cervera-4caIPcmVDII-unsplash.jpg',
-            badge: 'Best Seller'
-        },
-        {
-            id: 2,
-            name: 'Strawberry, Hibiscus & Dates',
-            description: '"Bold, bright, and unshaken." A vibrant fusion of sweet strawberry, tangy hibiscus, and the natural caramel richness of dates. Each spoonful is a celebration — floral, fruity, and deeply satisfying. The Sentinel stands guard over your taste buds, delivering a flavour that lingers with purpose. Real strawberry pieces in every jar. Hibiscus for a subtly tart finish. Dates for natural sweetness — no refined sugar. Antioxidant-rich and refreshing',
-            price: 6000,
-            image: 'images/strawberry-photo.jpg',
-            badge: 'Popular'
-        },
-        {
-            id: 3,
-            name: 'Vanilla, Cinnamon & Honey',
-            description: '"Warmth in every bite." Comfort redefined. Madagascar vanilla bean extract meets warm cinnamon, all gently sweetened with pure honey. This is the flavour that feels like home — grounding, soothing, and quietly powerful. The Warden keeps the chaos out and the goodness in. Cinnamon for warmth and depth. Honey-sweetened — pure and natural. Perfect for slow mornings or evening calm',
-            price: 5000,
-            image: 'images/real-cinnamon.png',
-            badge: null
-        },
-        {
-            id: 4,
-            name: 'Coconut Milk & Dates',
-            description: '"Tropical tradition reimagined." Creamy coconut milk blended with the deep molasses-like sweetness of dates. Tropical, lush, and utterly addictive. The New Guard brings fresh energy to an ancient combination — honouring tradition while forging ahead. Dairy-free coconut milk base. Dates for caramel-like sweetness. Smooth, tropical, and satisfying. Light yet indulgent',
-            price: 5500,
-            image: 'images/coconuts-dates.jpg',
-            badge: 'New'
-        },
-        {
-            id: 5,
-            name: 'Cacao, Moringa & Dates',
-            description: '"Strength in every layer." Rich, dark cacao meets the earthy vitality of moringa, balanced with the natural sweetness of dates. This is yoghurt that fuels both body and spirit — deep, complex, and unapologetically bold. The Premium is for those who demand more. Antioxidant-rich cacao. Moringa for an extra nutrient boost. Dates for balanced sweetness. Thick, strained texture — high in protein. The ultimate post-workout or midday fuel',
-            price: 6000,
-            image: 'images/coconut-dates (1).jpg',
-            badge: 'Premium'
-        },
-        {
-            id: 6,
-            name: 'Coconut Milk, Roasted Plantain & Cinnamon',
-            description: '"Where cultures collide." A masterful blend of creamy coconut milk, sweet roasted plantain, and warming cinnamon. The Diplomat bridges worlds — tropical comfort meets timeless spice. Every bite is a conversation between tradition and innovation. Coconut milk base for creaminess. Roasted plantain puree — sweet, smoky, authentic. Cinnamon for warmth and depth. Topped with crunchy granola. A complete experience in every jar',
-            price: 6000,
-            image: 'images/plantain-puree.png',
-            badge: 'Premium'
-        },
-        {
-            id: 7,
-            
-            name: 'Cacao, Orange Zest & Dates',
-            description: '"Decadence meets sunshine." Rich, velvety cacao meets the bright, zesty warmth of orange, balanced with the natural caramel sweetness of dates. This is indulgence with intention — deep, complex, and unexpectedly refreshing. The Alchemist transforms simple ingredients into something extraordinary. Dark cacao for antioxidant richness. Fresh orange zest and juice for brightness. Dates for natural sweetness. Thick, creamy texture. A sophisticated treat that satisfies both chocolate cravings and nutritional needs. Perfect for dessert or a mindful afternoon ritual',
-            price: 6500,
-            image: 'images/ornge-zest.png',
-            badge: 'Premium'
-        }
+    const menuItems = [
+        { id: 1, name: 'Plain Yoghurt', description: '"Where it all begins." Creamy, classic, and unapologetically pure. Made from fresh cow milk with zero additives, this is yoghurt in its most honest form. The perfect base for your own additions — or enjoyed just as it is, smooth and velvety. 24hr traditional incubation. No sugar. No preservatives. Probiotic-rich gut health booster and Pairs perfectly with honey, fruits, or granola', price: 4000, image: 'images/sara-cervera-4caIPcmVDII-unsplash.jpg', badge: 'Best Seller' },
+        { id: 2, name: 'Strawberry, Hibiscus & Dates', description: '"Bold, bright, and unshaken." A vibrant fusion of sweet strawberry, tangy hibiscus, and the natural caramel richness of dates. Each spoonful is a celebration — floral, fruity, and deeply satisfying. The Sentinel stands guard over your taste buds, delivering a flavour that lingers with purpose. Real strawberry pieces in every jar. Hibiscus for a subtly tart finish. Dates for natural sweetness — no refined sugar. Antioxidant-rich and refreshing', price: 6000, image: 'images/strawberry-photo.jpg', badge: 'Popular' },
+        { id: 3, name: 'Vanilla, Cinnamon & Honey', description: '"Warmth in every bite." Comfort redefined. Madagascar vanilla bean extract meets warm cinnamon, all gently sweetened with pure honey. This is the flavour that feels like home — grounding, soothing, and quietly powerful. The Warden keeps the chaos out and the goodness in. Cinnamon for warmth and depth. Honey-sweetened — pure and natural. Perfect for slow mornings or evening calm', price: 5000, image: 'images/real-cinnamon.png', badge: null },
+        { id: 4, name: 'Coconut Milk & Dates', description: '"Tropical tradition reimagined." Creamy coconut milk blended with the deep molasses-like sweetness of dates. Tropical, lush, and utterly addictive. The New Guard brings fresh energy to an ancient combination — honouring tradition while forging ahead. Dairy-free coconut milk base. Dates for caramel-like sweetness. Smooth, tropical, and satisfying. Light yet indulgent', price: 5500, image: 'images/coconuts-dates.jpg', badge: 'New' },
+        { id: 5, name: 'Cacao, Moringa & Dates', description: '"Strength in every layer." Rich, dark cacao meets the earthy vitality of moringa, balanced with the natural sweetness of dates. This is yoghurt that fuels both body and spirit — deep, complex, and unapologetically bold. The Premium is for those who demand more. Antioxidant-rich cacao. Moringa for an extra nutrient boost. Dates for balanced sweetness. Thick, strained texture — high in protein. The ultimate post-workout or midday fuel', price: 6000, image: 'images/coconut-dates (1).jpg', badge: 'Premium' },
+        { id: 6, name: 'Coconut Milk, Roasted Plantain & Cinnamon', description: '"Where cultures collide." A masterful blend of creamy coconut milk, sweet roasted plantain, and warming cinnamon. The Diplomat bridges worlds — tropical comfort meets timeless spice. Every bite is a conversation between tradition and innovation. Coconut milk base for creaminess. Roasted plantain puree — sweet, smoky, authentic. Cinnamon for warmth and depth. Topped with crunchy granola. A complete experience in every jar', price: 6000, image: 'images/plantain-puree.png', badge: 'Premium' },
+        { id: 7, name: 'Cacao, Orange Zest & Dates', description: '"Decadence meets sunshine." Rich, velvety cacao meets the bright, zesty warmth of orange, balanced with the natural caramel sweetness of dates. This is indulgence with intention — deep, complex, and unexpectedly refreshing. The Alchemist transforms simple ingredients into something extraordinary. Dark cacao for antioxidant richness. Fresh orange zest and juice for brightness. Dates for natural sweetness. Thick, creamy texture. A sophisticated treat that satisfies both chocolate cravings and nutritional needs. Perfect for dessert or a mindful afternoon ritual', price: 6500, image: 'images/ornge-zest.png', badge: 'Premium' }
     ];
 
     // ==================== GLOBAL VARIABLES ====================
     let cart = JSON.parse(localStorage.getItem('cleanbite_cart') || '[]');
 
+    // ==================== HELPERS ====================
+    function isWithin24Hours(timestamp) {
+        if (!timestamp) return false;
+        return (Date.now() - new Date(timestamp).getTime()) < HOURS_24_MS;
+    }
+
+    function buildWhatsAppLink(orderId = '', amount = '') {
+        const lines = [
+            'Welcome to CleanBite! 👋',
+            '',
+            "I'd like to confirm my payment details for my order.",
+            '',
+            `Order ID: ${orderId || '________'}`,
+            `Amount: ₦${amount || '________'}`
+        ];
+        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    }
+
+    function generateOrderId() {
+        const timestamp = Date.now().toString().slice(-6);
+        const random = Math.floor(1000 + Math.random() * 9000);
+        return `CB-${timestamp}-${random}`;
+    }
+
     // ==================== RENDER MENU ====================
     function renderMenu() {
         const menuGrid = document.getElementById('menuGrid');
         if (!menuGrid) return;
-        
         menuGrid.innerHTML = menuItems.map(item => `
             <div class="menu-card">
                 ${item.badge ? `<span class="menu-badge">${item.badge}</span>` : ''}
@@ -2694,21 +1163,14 @@
         const item = menuItems.find(i => i.id == itemId);
         const qtyEl = document.getElementById(`qty-${itemId}`);
         const quantity = parseInt(qtyEl.textContent);
-        
         const existingItem = cart.find(i => i.id == itemId);
-        
+
         if (existingItem) {
             existingItem.quantity += quantity;
         } else {
-            cart.push({
-                id: item.id,
-                name: item.name,
-                price: item.price,
-                quantity: quantity,
-                image: item.image
-            });
+            cart.push({ id: item.id, name: item.name, price: item.price, quantity: quantity, image: item.image });
         }
-        
+
         qtyEl.textContent = 1;
         localStorage.setItem('cleanbite_cart', JSON.stringify(cart));
         updateCartDisplay();
@@ -2717,10 +1179,8 @@
 
     function updateCartDisplay() {
         const cartCount = document.getElementById('cartCount');
-        if (cartCount) {
-            cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
-        }
-        
+        if (cartCount) cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+
         const cartItemsContainer = document.getElementById('cartItems');
         if (cartItemsContainer) {
             if (cart.length === 0) {
@@ -2742,11 +1202,11 @@
                 `).join('');
             }
         }
-        
+
         const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
         const vat = subtotal * 0.075;
         const total = subtotal + vat;
-        
+
         document.getElementById('cartSubtotal').textContent = `₦${subtotal.toLocaleString()}`;
         document.getElementById('cartVat').textContent = `₦${vat.toLocaleString()}`;
         document.getElementById('cartTotal').textContent = `₦${total.toLocaleString()}`;
@@ -2756,9 +1216,7 @@
         const item = cart.find(i => i.id == itemId);
         if (item) {
             item.quantity += change;
-            if (item.quantity <= 0) {
-                cart = cart.filter(i => i.id != itemId);
-            }
+            if (item.quantity <= 0) cart = cart.filter(i => i.id != itemId);
             localStorage.setItem('cleanbite_cart', JSON.stringify(cart));
             updateCartDisplay();
         }
@@ -2789,392 +1247,258 @@
         document.getElementById('checkoutModal').classList.add('active');
     }
 
-// ==================== FIXED: Generate Order ID (Mobile-Friendly) ====================
-function generateOrderId() {
-    // Get timestamp (last 6 digits)
-    const timestamp = Date.now().toString().slice(-6); // "688184"
-    
-    // Generate 4 random digits (1000-9999)
-    const random = Math.floor(1000 + Math.random() * 9000); // "7296"
-    
-    // CRITICAL: Only letters and numbers, no special chars that might break URLs
-    return `CB-${timestamp}-${random}`; // "CB-688184-7296"
-}
-
-// ==================== FIXED: Save Order with Dual Storage ====================
-function saveOrderToFirebase(order) {
-    return new Promise((resolve) => {
-        console.log('💾 Saving to Firebase:', order.id);
-        
-        // ALWAYS save to localStorage FIRST (for mobile)
-        saveOrderToLocalStorage(order);
-        
-        if (!window.database) {
-            resolve({ success: false, local: true, order });
-            return;
-        }
-        
+    // ==================== ORDER SAVING ====================
+    function saveOrderToLocalStorage(order) {
         try {
-            const ordersRef = window.database.ref('orders');
-            const newOrderRef = ordersRef.push();
-            order.firebaseKey = newOrderRef.key;
-            
-            const timeout = setTimeout(() => {
-                resolve({ success: false, timeout: true, order });
-            }, 3000);
-            
-            newOrderRef.set(order)
-                .then(() => {
-                    clearTimeout(timeout);
-                    console.log('✅ Order saved to Firebase with ID:', order.id);
-                    resolve({ success: true, order });
-                })
-                .catch(err => {
-                    clearTimeout(timeout);
-                    console.error('❌ Firebase save error:', err);
-                    resolve({ success: false, error: err, order });
-                });
-        } catch (err) {
-            console.error('❌ Exception:', err);
-            resolve({ success: false, error: err, order });
-        }
-    });
-}
-
-// ==================== NEW: Save to localStorage for mobile backup ====================
-function saveOrderToLocalStorage(order) {
-    try {
-        // Get existing orders
-        const orders = JSON.parse(localStorage.getItem('cleanbite_orders') || '[]');
-        
-        // Add new order
-        orders.push(order);
-        
-        // Save back to localStorage
-        localStorage.setItem('cleanbite_orders', JSON.stringify(orders));
-        
-        // Also save individual order for easy lookup
-        localStorage.setItem(`order_${order.id}`, JSON.stringify(order));
-        
-        console.log('✅ Order saved to localStorage:', order.id);
-    } catch (error) {
-        console.error('❌ Error saving to localStorage:', error);
-    }
-}
-
-    // ==================== FIXED: SUBMIT ORDER BUTTON ====================
-   // ==================== UPDATED SETUP SUBMIT BUTTON WITH SMS OPT-IN ====================
-function setupSubmitButton() {
-    const submitBtn = document.getElementById('submitOrderBtn');
-    if (!submitBtn) return;
-    
-    const newBtn = submitBtn.cloneNode(true);
-    submitBtn.parentNode.replaceChild(newBtn, submitBtn);
-    
-    newBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        
-        const name = document.getElementById('customerName')?.value.trim();
-        const phone = document.getElementById('customerPhone')?.value.trim();
-        
-        if (!name || name.length < 2) {
-            showNotification('Please enter your full name', 'warning');
-            return;
-        }
-        
-        if (!phone || phone.length < 10) {
-            showNotification('Please enter a valid phone number', 'warning');
-            return;
-        }
-        
-        const currentCart = JSON.parse(localStorage.getItem('cleanbite_cart') || '[]');
-        if (currentCart.length === 0) {
-            showNotification('Your cart is empty', 'warning');
-            return;
-        }
-        
-        const originalText = newBtn.innerHTML;
-        newBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
-        newBtn.disabled = true;
-        
-        // Generate Order ID in correct format
-        const orderId = generateOrderId();
-        console.log('📦 Generated Order ID:', orderId);
-        
-        const subtotal = currentCart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-        const total = subtotal + (subtotal * 0.075);
-        
-        // 🔥 NEW: Get SMS consent
-        const smsOptIn = document.getElementById('smsOptIn')?.checked || false;
-        
-        // Create order object with SMS fields
-        const order = {
-            id: orderId,
-            customerName: name,
-            customerPhone: phone,
-            customerEmail: document.getElementById('customerEmail')?.value.trim() || '',
-            deliveryNotes: document.getElementById('deliveryNotes')?.value.trim() || '',
-            items: currentCart,
-            subtotal: subtotal,
-            total: total,
-            paymentMethod: document.querySelector('input[name="payment"]:checked')?.value || 'transfer',
-            paymentStatus: 'pending',
-            status: 'pending-payment',
-            createdAt: new Date().toISOString(),
-            timestamp: new Date().toISOString(),
-            // 🔥 NEW: SMS Marketing Fields
-            smsConsent: smsOptIn,
-            smsOptInDate: smsOptIn ? new Date().toISOString() : null
-        };
-        
-        console.log('📱 SMS Consent:', smsOptIn ? 'YES' : 'NO');
-        
-        // Save to localStorage as backup
-        try {
-            localStorage.setItem(`order_${order.id}`, JSON.stringify(order));
             const orders = JSON.parse(localStorage.getItem('cleanbite_orders') || '[]');
             orders.push(order);
             localStorage.setItem('cleanbite_orders', JSON.stringify(orders));
-        } catch (e) {
-            console.warn('Could not save to localStorage:', e);
+            localStorage.setItem(`order_${order.id}`, JSON.stringify(order));
+        } catch (error) {
+            console.error('❌ Error saving to localStorage:', error);
         }
-        
-        // Save with timeout protection
-        const savePromise = saveOrderToFirebase(order);
-        const timeoutPromise = new Promise(resolve => {
-            setTimeout(() => resolve({ success: false, timeout: true, order }), 5000);
-        });
-        
-        Promise.race([savePromise, timeoutPromise])
-            .then(result => {
-                // Clear cart
-                localStorage.removeItem('cleanbite_cart');
-                cart = [];
-                updateCartDisplay();
-                closeModal('checkoutModal');
-                
-                // Show confirmation with correct order ID
-                showOrderConfirmation(order);
-                
-                // Reset button
-                newBtn.innerHTML = originalText;
-                newBtn.disabled = false;
-                
-                // Show success message with SMS note if opted in
-                if (smsOptIn) {
-                    showNotification('Order placed! You\'ll receive gut health tips via SMS', 'success');
-                } else {
-                    showNotification('Order placed successfully!', 'success');
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                
-                // Even on error, show confirmation
-                localStorage.removeItem('cleanbite_cart');
-                cart = [];
-                updateCartDisplay();
-                closeModal('checkoutModal');
-                showOrderConfirmation(order);
-                
-                newBtn.innerHTML = originalText;
-                newBtn.disabled = false;
-                
-                showNotification('Order saved locally!', 'info');
-            });
-    });
-}
-  // ==================== FIXED: Track Order Button ====================
-function showOrderConfirmation(order) {
-    const modal = document.getElementById('confirmationModal');
-    if (!modal) {
-        alert(`✅ ORDER PLACED!\nOrder ID: ${order.id}\nTotal: ₦${(order.total || 0).toLocaleString()}`);
-        return;
     }
-    
-    document.getElementById('confirmCustomerName').textContent = order.customerName || 'Customer';
-    document.getElementById('confirmOrderId').textContent = order.id;
-    document.getElementById('confirmTotal').textContent = `₦${(order.total || 0).toLocaleString()}`;
-    
-    const readyTime = new Date(Date.now() + 24 * 60 * 60 * 1000);
-    document.getElementById('confirmEstimatedTime').textContent = 
-        readyTime.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-    
-    // FIXED: Mobile-friendly track button
-    const trackBtn = document.getElementById('trackOrderBtn');
-    trackBtn.onclick = function() {
-        // Use window.location for better mobile handling
-        const trackUrl = `track.html?order=${encodeURIComponent(order.id)}`;
-        console.log('🔗 Opening track URL:', trackUrl);
-        
-        // Try multiple methods for mobile
-        if (navigator.userAgent.match(/Mobi|Android|iPhone|iPad|iPod/i)) {
-            // Mobile devices - use window.location
-            window.location.href = trackUrl;
-        } else {
-            // Desktop - open in new tab
-            window.open(trackUrl, '_blank');
-        }
-    };
-    
-    modal.classList.add('active');
-}
 
-    // ==================== LIVE KITCHEN STATS ====================
+    function saveOrderToFirebase(order) {
+        return new Promise((resolve) => {
+            saveOrderToLocalStorage(order);
+            if (!window.database) { resolve({ success: false, local: true, order }); return; }
+            try {
+                const newOrderRef = window.database.ref('orders').push();
+                order.firebaseKey = newOrderRef.key;
+                const timeout = setTimeout(() => resolve({ success: false, timeout: true, order }), 3000);
+                newOrderRef.set(order)
+                    .then(() => { clearTimeout(timeout); resolve({ success: true, order }); })
+                    .catch(err => { clearTimeout(timeout); resolve({ success: false, error: err, order }); });
+            } catch (err) {
+                resolve({ success: false, error: err, order });
+            }
+        });
+    }
+
+    // ==================== SUBMIT ORDER ====================
+    function setupSubmitButton() {
+        const submitBtn = document.getElementById('submitOrderBtn');
+        if (!submitBtn) return;
+        const newBtn = submitBtn.cloneNode(true);
+        submitBtn.parentNode.replaceChild(newBtn, submitBtn);
+
+        newBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('customerName')?.value.trim();
+            const phone = document.getElementById('customerPhone')?.value.trim();
+
+            if (!name || name.length < 2) { showNotification('Please enter your full name', 'warning'); return; }
+            if (!phone || phone.length < 10) { showNotification('Please enter a valid phone number', 'warning'); return; }
+
+            const currentCart = JSON.parse(localStorage.getItem('cleanbite_cart') || '[]');
+            if (currentCart.length === 0) { showNotification('Your cart is empty', 'warning'); return; }
+
+            const originalText = newBtn.innerHTML;
+            newBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            newBtn.disabled = true;
+
+            const orderId = generateOrderId();
+            const subtotal = currentCart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const total = subtotal + (subtotal * 0.075);
+            const smsOptIn = document.getElementById('smsOptIn')?.checked || false;
+
+            const order = {
+                id: orderId,
+                customerName: name,
+                customerPhone: phone,
+                customerEmail: document.getElementById('customerEmail')?.value.trim() || '',
+                deliveryNotes: document.getElementById('deliveryNotes')?.value.trim() || '',
+                items: currentCart,
+                subtotal: subtotal,
+                total: total,
+                paymentMethod: document.querySelector('input[name="payment"]:checked')?.value || 'transfer',
+                paymentStatus: 'pending',
+                status: 'pending-payment',
+                createdAt: new Date().toISOString(),
+                timestamp: new Date().toISOString(),
+                smsConsent: smsOptIn,
+                smsOptInDate: smsOptIn ? new Date().toISOString() : null
+            };
+
+            try {
+                localStorage.setItem(`order_${order.id}`, JSON.stringify(order));
+                const orders = JSON.parse(localStorage.getItem('cleanbite_orders') || '[]');
+                orders.push(order);
+                localStorage.setItem('cleanbite_orders', JSON.stringify(orders));
+            } catch (e) {}
+
+            const savePromise = saveOrderToFirebase(order);
+            const timeoutPromise = new Promise(resolve => setTimeout(() => resolve({ success: false, timeout: true, order }), 5000));
+
+            Promise.race([savePromise, timeoutPromise])
+                .then(() => {
+                    localStorage.removeItem('cleanbite_cart');
+                    cart = [];
+                    updateCartDisplay();
+                    closeModal('checkoutModal');
+                    showOrderConfirmation(order);
+                    newBtn.innerHTML = originalText;
+                    newBtn.disabled = false;
+                    if (smsOptIn) showNotification('Order placed! You\'ll receive gut health tips via SMS', 'success');
+                    else showNotification('Order placed successfully!', 'success');
+                })
+                .catch(() => {
+                    localStorage.removeItem('cleanbite_cart');
+                    cart = [];
+                    updateCartDisplay();
+                    closeModal('checkoutModal');
+                    showOrderConfirmation(order);
+                    newBtn.innerHTML = originalText;
+                    newBtn.disabled = false;
+                    showNotification('Order saved locally!', 'info');
+                });
+        });
+    }
+
+    function showOrderConfirmation(order) {
+        const modal = document.getElementById('confirmationModal');
+        if (!modal) { alert(`Order ID: ${order.id}\nTotal: ₦${(order.total || 0).toLocaleString()}`); return; }
+
+        document.getElementById('confirmCustomerName').textContent = order.customerName || 'Customer';
+        document.getElementById('confirmOrderId').textContent = order.id;
+        document.getElementById('confirmTotal').textContent = `₦${(order.total || 0).toLocaleString()}`;
+
+        const readyTime = new Date(Date.now() + HOURS_24_MS);
+        document.getElementById('confirmEstimatedTime').textContent =
+            readyTime.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+        // Update WhatsApp link with real order ID + amount
+        const waBtn = document.getElementById('whatsappProofBtn');
+        if (waBtn) waBtn.href = buildWhatsAppLink(order.id, order.total.toLocaleString());
+
+        const trackBtn = document.getElementById('trackOrderBtn');
+        trackBtn.onclick = function() {
+            const trackUrl = `track.html?order=${encodeURIComponent(order.id)}`;
+            if (navigator.userAgent.match(/Mobi|Android|iPhone|iPad|iPod/i)) window.location.href = trackUrl;
+            else window.open(trackUrl, '_blank');
+        };
+        modal.classList.add('active');
+    }
+
+    // ==================== LIVE KITCHEN SYSTEM (24H AUTO-RESET) ====================
     class LiveKitchenSystem {
         constructor() {
             this.kitchenData = { preparing: 0, incubating: 0, ready: 0, completed: 0 };
             this.init();
         }
-
         init() {
-            console.log('👨‍🍳 Live Kitchen System initializing...');
             this.setupFirebaseListener();
+            setInterval(() => this.refreshStats(), 5 * 60 * 1000);
         }
-
+        refreshStats() {
+            if (!window.database) return;
+            window.database.ref('orders').once('value', (snapshot) => this.processSnapshot(snapshot));
+        }
         setupFirebaseListener() {
-            if (!database) {
-                console.error('❌ Firebase not available');
+            if (!window.database) return;
+            window.database.ref('orders').on('value', (snapshot) => this.processSnapshot(snapshot));
+        }
+        processSnapshot(snapshot) {
+            const data = snapshot.val();
+            if (!data) {
+                this.kitchenData = { preparing: 0, incubating: 0, ready: 0, completed: 0 };
+                this.updateDisplay();
                 return;
             }
-
-            database.ref('orders').on('value', (snapshot) => {
-                const data = snapshot.val();
-                
-                if (!data) {
-                    this.kitchenData = { preparing: 0, incubating: 0, ready: 0, completed: 0 };
-                    this.updateDisplay();
-                    return;
-                }
-                
-                const orders = Object.values(data);
-                
-                this.kitchenData = {
-                    preparing: orders.filter(o => o.paymentStatus === 'verified' && o.status === 'preparing').length,
-                    incubating: orders.filter(o => o.paymentStatus === 'verified' && o.status === 'incubating').length,
-                    ready: orders.filter(o => o.paymentStatus === 'verified' && o.status === 'ready').length,
-                    completed: orders.filter(o => o.paymentStatus === 'verified' && o.status === 'completed').length
-                };
-                
-                console.log('📊 Kitchen stats updated:', this.kitchenData);
-                this.updateDisplay();
-            }, (error) => {
-                console.error('❌ Firebase listener error:', error);
-            });
+            const orders = Object.values(data);
+            this.kitchenData = {
+                preparing: orders.filter(o => o.paymentStatus === 'verified' && o.status === 'preparing').length,
+                incubating: orders.filter(o => o.paymentStatus === 'verified' && o.status === 'incubating').length,
+                ready: orders.filter(o => o.paymentStatus === 'verified' && o.status === 'ready').length,
+                completed: orders.filter(o => {
+                    if (o.paymentStatus !== 'verified' || o.status !== 'completed') return false;
+                    const completedAt = o.completedAt || o.updatedAt || o.createdAt;
+                    return isWithin24Hours(completedAt);
+                }).length
+            };
+            this.updateDisplay();
         }
-
         updateDisplay() {
             document.getElementById('preparingCount').textContent = this.kitchenData.preparing;
             document.getElementById('incubatingCount').textContent = this.kitchenData.incubating;
             document.getElementById('readyCount').textContent = this.kitchenData.ready;
             document.getElementById('completedCount').textContent = this.kitchenData.completed;
+
+            const completedCard = document.getElementById('completedCount')?.closest('.stat-item');
+            if (completedCard && !completedCard.querySelector('.stat-reset-indicator')) {
+                const indicator = document.createElement('div');
+                indicator.className = 'stat-reset-indicator';
+                indicator.innerHTML = '<i class="fas fa-sync-alt"></i> Resets every 24h';
+                completedCard.appendChild(indicator);
+            }
         }
     }
 
-    // ==================== LIVE ACTIVITY FEED ====================
+    // ==================== LIVE ACTIVITY FEED (24H AUTO-RESET) ====================
     function initActivityFeed() {
-        console.log('📡 Initializing live activity feed from Firebase...');
-        
         const feed = document.getElementById('activityFeed');
         if (feed) {
-            feed.innerHTML = '<div class="activity-item"><div class="activity-icon"><i class="fas fa-circle-notch fa-spin"></i></div><div class="activity-content"><div class="activity-text">Connecting to live kitchen...</div></div></div>';
+            feed.innerHTML = `
+                <div class="activity-item" style="--activity-color: #cbd5e1;">
+                    <div class="activity-icon"><i class="fas fa-circle-notch fa-spin" style="color: #94a3b8;"></i></div>
+                    <div class="activity-content"><div class="activity-text">Connecting to live kitchen...</div></div>
+                </div>`;
         }
-        
         setupActivityListeners();
         loadRecentActivities();
+        setInterval(() => loadRecentActivities(), 5 * 60 * 1000);
     }
 
     function setupActivityListeners() {
-        if (!database) return;
-
-        // Listen for NEW orders
-        database.ref('orders').on('child_added', (snapshot) => {
+        if (!window.database) return;
+        window.database.ref('orders').on('child_added', (snapshot) => {
             const order = snapshot.val();
-            order.firebaseKey = snapshot.key;
-            
-            console.log('🆕 New order detected:', order.id);
-            
             if (order.paymentStatus === 'pending' && order.status === 'pending-payment') {
                 addActivityToFeed({
                     type: 'order_created',
-                    message: `🛒 New order ${order.id.slice(-8)} from ${order.customerName || 'Customer'}`,
+                    message: `New order received — ${order.id.slice(-8)}`,
                     orderId: order.id,
                     customerName: order.customerName,
                     timestamp: order.createdAt || new Date().toISOString(),
                     icon: 'fa-cart-plus',
                     color: '#9b59b6'
                 });
-                
                 playNotificationSound();
             }
         });
-
-        // Listen for UPDATES to orders
-        database.ref('orders').on('child_changed', (snapshot) => {
+        window.database.ref('orders').on('child_changed', (snapshot) => {
             const order = snapshot.val();
-            order.firebaseKey = snapshot.key;
-            
-            console.log('🔄 Order updated:', order.id, 'Status:', order.status);
-            
+
             if (order.verifiedAt && order.paymentStatus === 'verified') {
                 addActivityToFeed({
                     type: 'payment_verified',
-                    message: `💰 Payment verified for order ${order.id.slice(-8)} - Now PREPARING`,
-                    orderId: order.id,
-                    customerName: order.customerName,
-                    timestamp: order.verifiedAt,
-                    icon: 'fa-check-circle',
-                    color: '#2ecc71'
+                    message: `Payment verified — Order ${order.id.slice(-8)} now preparing`,
+                    orderId: order.id, customerName: order.customerName, timestamp: order.verifiedAt,
+                    icon: 'fa-check-circle', color: '#2ecc71'
                 });
                 playNotificationSound();
             }
-            
             if (order.paymentStatus === 'rejected' && order.rejectedAt) {
                 addActivityToFeed({
                     type: 'payment_rejected',
-                    message: `❌ Payment rejected for order ${order.id.slice(-8)}`,
-                    orderId: order.id,
-                    customerName: order.customerName,
-                    timestamp: order.rejectedAt,
-                    icon: 'fa-times-circle',
-                    color: '#e74c3c'
+                    message: `Payment rejected — Order ${order.id.slice(-8)}`,
+                    orderId: order.id, customerName: order.customerName, timestamp: order.rejectedAt,
+                    icon: 'fa-times-circle', color: '#e74c3c'
                 });
                 playNotificationSound();
             }
-            
             if (order.updatedAt && order.status) {
-                let message = '';
-                let icon = 'fa-sync-alt';
-                let color = '#3498db';
-                
-                if (order.status === 'preparing') {
-                    message = `👨‍🍳 Order ${order.id.slice(-8)} started preparation`;
-                } else if (order.status === 'incubating') {
-                    message = `⏱️ Order ${order.id.slice(-8)} moved to incubating (24hr countdown started)`;
-                    color = '#f39c12';
-                } else if (order.status === 'ready') {
-                    message = `✅ Order ${order.id.slice(-8)} is READY for pickup`;
-                    icon = 'fa-check-circle';
-                    color = '#2ecc71';
-                } else if (order.status === 'completed') {
-                    message = `📦 Order ${order.id.slice(-8)} completed and picked up`;
-                    icon = 'fa-flag-checkered';
-                    color = '#3498db';
-                } else if (order.status === 'cancelled') {
-                    message = `❌ Order ${order.id.slice(-8)} was cancelled`;
-                    icon = 'fa-times-circle';
-                    color = '#e74c3c';
-                }
-                
+                let message = '', icon = 'fa-sync-alt', color = '#3498db';
+                if (order.status === 'preparing') { message = `Order ${order.id.slice(-8)} started preparation`; icon = 'fa-utensils'; }
+                else if (order.status === 'incubating') { message = `Order ${order.id.slice(-8)} entered 24hr incubation`; icon = 'fa-hourglass-half'; color = '#f39c12'; }
+                else if (order.status === 'ready') { message = `Order ${order.id.slice(-8)} is ready for pickup`; icon = 'fa-check-circle'; color = '#2ecc71'; }
+                else if (order.status === 'completed') { message = `Order ${order.id.slice(-8)} completed and collected`; icon = 'fa-flag-checkered'; color = '#3498db'; }
+                else if (order.status === 'cancelled') { message = `Order ${order.id.slice(-8)} was cancelled`; icon = 'fa-times-circle'; color = '#e74c3c'; }
                 if (message) {
                     addActivityToFeed({
-                        type: 'status_change',
-                        message: message,
-                        orderId: order.id,
-                        customerName: order.customerName,
-                        timestamp: order.updatedAt,
-                        icon: icon,
-                        color: color
+                        type: 'status_change', message, orderId: order.id,
+                        customerName: order.customerName, timestamp: order.updatedAt, icon, color
                     });
                     playNotificationSound();
                 }
@@ -3183,97 +1507,86 @@ function showOrderConfirmation(order) {
     }
 
     function loadRecentActivities() {
-        if (!database) return;
-        
-        database.ref('orders').orderByKey().limitToLast(20).once('value', (snapshot) => {
+        if (!window.database) return;
+        window.database.ref('orders').orderByKey().limitToLast(50).once('value', (snapshot) => {
             const data = snapshot.val();
-            if (!data) return;
-            
+            const feed = document.getElementById('activityFeed');
+            if (!feed) return;
+            if (!data) { renderEmptyFeed(); return; }
+
             const orders = Object.values(data);
             const activities = [];
-            
+
             orders.forEach(order => {
-                if (order.verifiedAt) {
+                if (order.verifiedAt && isWithin24Hours(order.verifiedAt)) {
                     activities.push({
                         type: 'payment_verified',
-                        message: `💰 Payment verified for order ${order.id.slice(-8)}`,
-                        orderId: order.id,
-                        customerName: order.customerName,
-                        timestamp: order.verifiedAt,
-                        icon: 'fa-check-circle',
-                        color: '#2ecc71'
+                        message: `Payment verified — Order ${order.id.slice(-8)}`,
+                        orderId: order.id, customerName: order.customerName,
+                        timestamp: order.verifiedAt, icon: 'fa-check-circle', color: '#2ecc71'
                     });
                 }
-                
-                if (order.updatedAt && order.status) {
-                    let message = '';
-                    if (order.status === 'preparing') 
-                        message = `👨‍🍳 Order ${order.id.slice(-8)} started preparation`;
-                    if (order.status === 'incubating') 
-                        message = `⏱️ Order ${order.id.slice(-8)} moved to incubating`;
-                    if (order.status === 'ready') 
-                        message = `✅ Order ${order.id.slice(-8)} is READY for pickup`;
-                    if (order.status === 'completed') 
-                        message = `📦 Order ${order.id.slice(-8)} completed`;
-                    
+                if (order.updatedAt && order.status && isWithin24Hours(order.updatedAt)) {
+                    let message = '', icon = 'fa-sync-alt', color = '#3498db';
+                    if (order.status === 'preparing') { message = `Order ${order.id.slice(-8)} started preparation`; icon = 'fa-utensils'; }
+                    if (order.status === 'incubating') { message = `Order ${order.id.slice(-8)} entered 24hr incubation`; icon = 'fa-hourglass-half'; color = '#f39c12'; }
+                    if (order.status === 'ready') { message = `Order ${order.id.slice(-8)} is ready for pickup`; icon = 'fa-check-circle'; color = '#2ecc71'; }
+                    if (order.status === 'completed') { message = `Order ${order.id.slice(-8)} completed and collected`; icon = 'fa-flag-checkered'; color = '#3498db'; }
+                    if (order.status === 'cancelled') { message = `Order ${order.id.slice(-8)} was cancelled`; icon = 'fa-times-circle'; color = '#e74c3c'; }
                     if (message) {
                         activities.push({
-                            type: 'status_change',
-                            message: message,
-                            orderId: order.id,
-                            customerName: order.customerName,
-                            timestamp: order.updatedAt,
-                            icon: order.status === 'ready' ? 'fa-check-circle' : 'fa-sync-alt',
-                            color: order.status === 'ready' ? '#2ecc71' : 
-                                   order.status === 'incubating' ? '#f39c12' : '#3498db'
+                            type: 'status_change', message, orderId: order.id,
+                            customerName: order.customerName, timestamp: order.updatedAt, icon, color
                         });
                     }
                 }
-                
-                if (order.createdAt && !order.verifiedAt && order.status !== 'cancelled') {
+                if (order.createdAt && !order.verifiedAt && order.status !== 'cancelled' && isWithin24Hours(order.createdAt)) {
                     activities.push({
                         type: 'order_created',
-                        message: `🛒 New order ${order.id.slice(-8)} from ${order.customerName || 'Customer'}`,
-                        orderId: order.id,
-                        customerName: order.customerName,
-                        timestamp: order.createdAt,
-                        icon: 'fa-cart-plus',
-                        color: '#9b59b6'
+                        message: `New order received — ${order.id.slice(-8)}`,
+                        orderId: order.id, customerName: order.customerName,
+                        timestamp: order.createdAt, icon: 'fa-cart-plus', color: '#9b59b6'
                     });
                 }
             });
-            
+
             activities.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-            
-            const feed = document.getElementById('activityFeed');
-            if (!feed) return;
-            
-            if (activities.length === 0) {
-                feed.innerHTML = '<div class="activity-item"><div class="activity-icon"><i class="fas fa-mug-hot"></i></div><div class="activity-content"><div class="activity-text">No recent activity</div></div></div>';
-                return;
-            }
-            
+
+            if (activities.length === 0) { renderEmptyFeed(); return; }
+
             feed.innerHTML = '';
-            activities.slice(0, 15).forEach(activity => {
-                addActivityToFeed(activity, false);
-            });
+            activities.slice(0, 15).forEach(activity => addActivityToFeed(activity, false));
         });
+    }
+
+    function renderEmptyFeed() {
+        const feed = document.getElementById('activityFeed');
+        if (!feed) return;
+        feed.innerHTML = `
+            <div class="activity-item" style="--activity-color: #cbd5e1;">
+                <div class="activity-icon"><i class="fas fa-mug-hot" style="color: #94a3b8;"></i></div>
+                <div class="activity-content">
+                    <div class="activity-text" style="color: #64748b;">No recent activity in the last 24 hours</div>
+                    <div class="activity-meta">
+                        <span class="activity-time"><i class="fas fa-sync-alt"></i> Auto-resets daily</span>
+                    </div>
+                </div>
+            </div>`;
     }
 
     function addActivityToFeed(activity, animate = true) {
         const feed = document.getElementById('activityFeed');
         if (!feed) return;
-        
+
         const loading = feed.querySelector('.fa-spin');
-        if (loading) feed.innerHTML = '';
-        
+        if (loading && feed.children.length === 1) feed.innerHTML = '';
+
         const timeAgo = getTimeAgo(activity.timestamp);
-        
         const el = document.createElement('div');
         el.className = 'activity-item';
-        el.style.borderLeftColor = activity.color || '#3498db';
-        el.style.animation = animate ? 'slideIn 0.4s ease' : 'none';
-        
+        el.style.setProperty('--activity-color', activity.color || '#3498db');
+        el.style.animation = animate ? 'slideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)' : 'none';
+
         el.innerHTML = `
             <div class="activity-icon" style="color: ${activity.color || '#3498db'};">
                 <i class="fas ${activity.icon || 'fa-bell'}"></i>
@@ -3282,28 +1595,15 @@ function showOrderConfirmation(order) {
                 <div class="activity-text">${activity.message}</div>
                 <div class="activity-meta">
                     <span class="activity-time"><i class="far fa-clock"></i> ${timeAgo}</span>
-                    ${activity.customerName ? 
-                        `<span class="activity-customer"><i class="fas fa-user"></i> ${activity.customerName}</span>` : ''}
-                    ${activity.orderId ? 
-                        `<span class="activity-order"><i class="fas fa-hashtag"></i> ${activity.orderId.slice(-8)}</span>` : ''}
+                    ${activity.customerName ? `<span class="activity-customer"><i class="fas fa-user"></i> ${activity.customerName}</span>` : ''}
+                    ${activity.orderId ? `<span class="activity-order"><i class="fas fa-hashtag"></i> ${activity.orderId.slice(-8)}</span>` : ''}
                 </div>
-            </div>
-        `;
-        
-        if (feed.firstChild) {
-            feed.insertBefore(el, feed.firstChild);
-        } else {
-            feed.appendChild(el);
-        }
-        
-        while (feed.children.length > 30) {
-            feed.removeChild(feed.lastChild);
-        }
-        
-        setTimeout(() => {
-            el.style.background = 'rgba(255,215,0,0.1)';
-            setTimeout(() => { el.style.background = ''; }, 1000);
-        }, 100);
+            </div>`;
+
+        if (feed.firstChild) feed.insertBefore(el, feed.firstChild);
+        else feed.appendChild(el);
+
+        while (feed.children.length > 30) feed.removeChild(feed.lastChild);
     }
 
     function playNotificationSound() {
@@ -3312,14 +1612,11 @@ function showOrderConfirmation(order) {
             const audioCtx = new AudioContext();
             const oscillator = audioCtx.createOscillator();
             const gainNode = audioCtx.createGain();
-            
             oscillator.type = 'sine';
             oscillator.frequency.value = 600;
-            gainNode.gain.value = 0.2;
-            
+            gainNode.gain.value = 0.15;
             oscillator.connect(gainNode);
             gainNode.connect(audioCtx.destination);
-            
             oscillator.start();
             oscillator.stop(audioCtx.currentTime + 0.2);
         } catch (e) {}
@@ -3336,70 +1633,71 @@ function showOrderConfirmation(order) {
 
     function refreshActivityFeed() {
         loadRecentActivities();
-        showNotification('Activity feed refreshed', 'info');
+        if (window.liveKitchen) window.liveKitchen.refreshStats();
+        showNotification('Kitchen feed refreshed', 'info');
     }
 
-    // ==================== NOTIFICATION ====================
+    // ==================== WHITE GLASS TOAST NOTIFICATION ====================
     function showNotification(message, type = 'success') {
+        document.querySelectorAll('.notification-toast').forEach(t => t.remove());
+        const config = {
+            success: { icon: 'fa-check-circle', title: 'Success' },
+            warning: { icon: 'fa-exclamation-triangle', title: 'Notice' },
+            error:   { icon: 'fa-times-circle', title: 'Error' },
+            info:    { icon: 'fa-info-circle', title: 'Information' }
+        };
+        const c = config[type] || config.info;
+
         const notification = document.createElement('div');
         notification.className = `notification-toast ${type}`;
         notification.innerHTML = `
-            <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle'}" 
-               style="font-size: 24px; color: ${type === 'success' ? '#2ecc71' : type === 'warning' ? '#f39c12' : '#3498db'};"></i>
-            <div style="flex: 1;">
-                <div style="font-weight: 700; margin-bottom: 5px;">${type === 'success' ? 'Success' : type === 'warning' ? 'Notice' : 'Info'}</div>
-                <div style="color: var(--gray); font-size: 14px;">${message}</div>
+            <div class="toast-icon-tile"><i class="fas ${c.icon}"></i></div>
+            <div class="toast-body">
+                <div class="toast-title">${c.title}</div>
+                <div class="toast-message">${message}</div>
             </div>
-            <button onclick="this.parentElement.remove()" style="background: none; border: none; color: var(--gray); cursor: pointer; font-size: 20px;">&times;</button>
-        `;
+            <button class="toast-close" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="toast-progress"></div>`;
         document.body.appendChild(notification);
-        setTimeout(() => notification.remove(), 5000);
+
+        setTimeout(() => {
+            if (notification.parentElement) {
+                notification.style.animation = 'glassSlideIn 0.4s ease reverse forwards';
+                setTimeout(() => notification.remove(), 400);
+            }
+        }, 5000);
     }
 
-    // ==================== MODAL FUNCTIONS ====================
+    // ==================== MODAL ====================
     window.closeModal = function(modalId) {
         document.getElementById(modalId)?.classList.remove('active');
     };
 
-        // ==================== COPY ACCOUNT NUMBER FUNCTION ====================
-function copyAccountNumber() {
-    const accountNumber = "3034457406";
-    const copyBtn = event.currentTarget;
-    
-    navigator.clipboard.writeText(accountNumber).then(() => {
-        // Visual feedback
-        copyBtn.classList.add('copy-success');
-        const originalIcon = copyBtn.innerHTML;
-        copyBtn.innerHTML = '<i class="fas fa-check"></i>';
-        
-        // Show notification
-        showNotification('Account number copied!', 'success');
-        
-        // Reset button after 2 seconds
-        setTimeout(() => {
-            copyBtn.classList.remove('copy-success');
-            copyBtn.innerHTML = originalIcon;
-        }, 2000);
-    }).catch(() => {
-        showNotification('Failed to copy. Please copy manually.', 'error');
-    });
-}
-
-// Add this to your existing showNotification function or create it if it doesn't exist
-if (typeof showNotification !== 'function') {
-    window.showNotification = function(message, type = 'success') {
-        // Your existing notification function or create a simple one
-        alert(message); // Fallback
-    };
-}
+    // ==================== COPY ACCOUNT NUMBER ====================
+    function copyAccountNumber() {
+        const accountNumber = "3034457406";
+        const copyBtn = event.currentTarget;
+        navigator.clipboard.writeText(accountNumber).then(() => {
+            copyBtn.classList.add('copy-success');
+            const originalIcon = copyBtn.innerHTML;
+            copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+            showNotification('Account number copied to clipboard', 'success');
+            setTimeout(() => {
+                copyBtn.classList.remove('copy-success');
+                copyBtn.innerHTML = originalIcon;
+            }, 2000);
+        }).catch(() => {
+            showNotification('Could not copy. Please copy manually.', 'error');
+        });
+    }
 
     // ==================== PARALLAX ====================
     function setupParallax() {
         window.addEventListener('scroll', () => {
-            const layer = document.getElementById('parallaxLayer');
-            if (layer) {
-                layer.style.transform = `translateY(${window.pageYOffset * 0.2}px)`;
-            }
+            const layer = document.getElementById('parallaxLayer2');
+            if (layer) layer.style.transform = `translateY(${window.pageYOffset * 0.2}px)`;
         });
     }
 
@@ -3409,51 +1707,42 @@ if (typeof showNotification !== 'function') {
         document.getElementById('closeCartModal')?.addEventListener('click', () => closeModal('cartModal'));
         document.getElementById('closeCheckoutModal')?.addEventListener('click', () => closeModal('checkoutModal'));
         document.getElementById('closeConfirmationModal')?.addEventListener('click', () => closeModal('confirmationModal'));
-        
         document.getElementById('backToCart')?.addEventListener('click', () => {
             closeModal('checkoutModal');
             openCartModal();
         });
-        
         document.getElementById('clearCartBtn')?.addEventListener('click', clearCart);
         document.getElementById('checkoutBtn')?.addEventListener('click', openCheckoutModal);
-        
+
         document.getElementById('paymentTransfer')?.addEventListener('change', (e) => {
             document.getElementById('bankDetails').style.display = e.target.checked ? 'block' : 'none';
             document.getElementById('cashDetails').style.display = e.target.checked ? 'none' : 'block';
         });
-        
         document.getElementById('paymentCash')?.addEventListener('change', (e) => {
             document.getElementById('bankDetails').style.display = e.target.checked ? 'none' : 'block';
             document.getElementById('cashDetails').style.display = e.target.checked ? 'block' : 'none';
         });
-        
-        document.getElementById('refreshKitchen')?.addEventListener('click', () => {
-            refreshActivityFeed();
-            if (window.liveKitchen) window.liveKitchen.updateKitchenStats?.();
-            showNotification('Kitchen feed refreshed', 'info');
-        });
-        
+
+        document.getElementById('refreshKitchen')?.addEventListener('click', refreshActivityFeed);
+
         document.addEventListener('click', (e) => {
             if (e.target.classList.contains('plus')) {
                 const id = e.target.dataset.id;
                 const qtyEl = document.getElementById(`qty-${id}`);
                 qtyEl.textContent = parseInt(qtyEl.textContent) + 1;
             }
-            
             if (e.target.classList.contains('minus')) {
                 const id = e.target.dataset.id;
                 const qtyEl = document.getElementById(`qty-${id}`);
                 let qty = parseInt(qtyEl.textContent);
                 if (qty > 1) qtyEl.textContent = qty - 1;
             }
-            
             if (e.target.classList.contains('btn-add') || e.target.closest('.btn-add')) {
                 const btn = e.target.classList.contains('btn-add') ? e.target : e.target.closest('.btn-add');
                 addToCart(btn.dataset.id);
             }
         });
-        
+
         document.querySelectorAll('.modal').forEach(modal => {
             modal.addEventListener('click', (e) => {
                 if (e.target === modal) closeModal(modal.id);
@@ -3461,269 +1750,86 @@ if (typeof showNotification !== 'function') {
         });
     }
 
+    // ==================== MENU FILTERS ====================
+    function setupMenuFilters() {
+        const categoryButtons = document.querySelectorAll('.filter-category');
+        const searchInput = document.getElementById('menuSearchInput');
+        const resetBtn = document.getElementById('resetMenuFilter');
+        let currentCategory = 'all';
+        let searchTerm = '';
+
+        function updateResultsCount() {
+            const showing = document.querySelectorAll('.menu-card:not([style*="display: none"])').length;
+            document.getElementById('menuShowingCount').textContent = showing;
+            document.getElementById('menuTotalCount').textContent = menuItems.length;
+        }
+
+        function filterMenu() {
+            const menuCards = document.querySelectorAll('.menu-card');
+            let visibleCount = 0;
+            menuCards.forEach(card => {
+                const badge = card.querySelector('.menu-badge')?.textContent || '';
+                const title = card.querySelector('h3')?.textContent.toLowerCase() || '';
+                const desc = card.querySelector('.menu-desc')?.textContent.toLowerCase() || '';
+                const categoryMatch = currentCategory === 'all' || badge === currentCategory;
+                const searchMatch = !searchTerm || title.includes(searchTerm) || desc.includes(searchTerm) || badge.toLowerCase().includes(searchTerm);
+                if (categoryMatch && searchMatch) { card.style.display = ''; visibleCount++; }
+                else card.style.display = 'none';
+            });
+            categoryButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.category === currentCategory);
+            });
+            updateResultsCount();
+        }
+
+        categoryButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentCategory = this.dataset.category;
+                filterMenu();
+            });
+        });
+        if (searchInput) {
+            searchInput.addEventListener('input', function() {
+                searchTerm = this.value.toLowerCase().trim();
+                filterMenu();
+            });
+        }
+        if (resetBtn) {
+            resetBtn.addEventListener('click', function() {
+                currentCategory = 'all';
+                searchTerm = '';
+                if (searchInput) searchInput.value = '';
+                filterMenu();
+            });
+        }
+        updateResultsCount();
+    }
+
     // ==================== INITIALIZE ====================
     document.addEventListener('DOMContentLoaded', () => {
         console.log('🍽️ Order Page Initializing...');
-        
         renderMenu();
         updateCartDisplay();
-        
         window.liveKitchen = new LiveKitchenSystem();
         initActivityFeed();
-        
         setupEventListeners();
         setupParallax();
         setupSubmitButton();
-        
-        console.log('✅ Order Page Ready - Order ID format: CB-XXXXXX-XXXX');
+        setupMenuFilters();
+
+        // Pre-fill WhatsApp chat link
+        const waBtn = document.getElementById('whatsappProofBtn');
+        if (waBtn) waBtn.href = buildWhatsAppLink();
+
+        console.log('✅ Order Page Ready');
     });
 
-    // Make functions global
+    // Make global
     window.addToCart = addToCart;
     window.openCartModal = openCartModal;
     window.updateCartQuantity = updateCartQuantity;
     window.showNotification = showNotification;
-
-    document.addEventListener('DOMContentLoaded', function() {
-    setupMenuFilters();
-});
-
-function setupMenuFilters() {
-    const categoryButtons = document.querySelectorAll('.filter-category');
-    const searchInput = document.getElementById('menuSearchInput');
-    const resetBtn = document.getElementById('resetMenuFilter');
-    
-    let currentCategory = 'all';
-    let searchTerm = '';
-    
-    // Update results count
-    function updateResultsCount() {
-        const showing = document.querySelectorAll('.menu-card:not([style*="display: none"])').length;
-        const total = menuItems.length;
-        document.getElementById('menuShowingCount').textContent = showing;
-        document.getElementById('menuTotalCount').textContent = total;
-    }
-    
-    // Filter function
-    function filterMenu() {
-        const menuCards = document.querySelectorAll('.menu-card');
-        let visibleCount = 0;
-        
-        menuCards.forEach(card => {
-            const badge = card.querySelector('.menu-badge')?.textContent || '';
-            const title = card.querySelector('h3')?.textContent.toLowerCase() || '';
-            const desc = card.querySelector('.menu-desc')?.textContent.toLowerCase() || '';
-            
-            // Category filter
-            let categoryMatch = true;
-            if (currentCategory !== 'all') {
-                categoryMatch = badge === currentCategory;
-            }
-            
-            // Search filter
-            let searchMatch = true;
-            if (searchTerm) {
-                searchMatch = title.includes(searchTerm) || 
-                             desc.includes(searchTerm) || 
-                             badge.toLowerCase().includes(searchTerm);
-            }
-            
-            if (categoryMatch && searchMatch) {
-                card.style.display = '';
-                visibleCount++;
-            } else {
-                card.style.display = 'none';
-            }
-        });
-        
-        // Update active button state
-        categoryButtons.forEach(btn => {
-            if (btn.dataset.category === currentCategory) {
-                btn.classList.add('active');
-            } else {
-                btn.classList.remove('active');
-            }
-        });
-        
-        updateResultsCount();
-        
-        // Show "no results" message if needed
-        const menuGrid = document.getElementById('menuGrid');
-        let noResultsMsg = menuGrid.querySelector('.no-results-message');
-        
-        if (visibleCount === 0) {
-            if (!noResultsMsg) {
-                noResultsMsg = document.createElement('div');
-                noResultsMsg.className = 'no-results-message';
-                noResultsMsg.innerHTML = `
-                    <div class="empty-queue">
-                        <i class="fas fa-search"></i>
-                        <p>No flavours found</p>
-                        <span style="color: var(--gray);">Try adjusting your filters</span>
-                    </div>
-                `;
-                menuGrid.appendChild(noResultsMsg);
-            }
-        } else {
-            if (noResultsMsg) {
-                noResultsMsg.remove();
-            }
-        }
-    }
-    
-    // Category button clicks
-    categoryButtons.forEach(btn => {
-        btn.addEventListener('click', function() {
-            currentCategory = this.dataset.category;
-            filterMenu();
-        });
-    });
-    
-    // Search input
-    if (searchInput) {
-        searchInput.addEventListener('input', function() {
-            searchTerm = this.value.toLowerCase().trim();
-            filterMenu();
-        });
-    }
-    
-    // Reset button
-    if (resetBtn) {
-        resetBtn.addEventListener('click', function() {
-            currentCategory = 'all';
-            searchTerm = '';
-            if (searchInput) searchInput.value = '';
-            filterMenu();
-        });
-    }
-    
-    // Initial count
-    updateResultsCount();
-}
+    window.copyAccountNumber = copyAccountNumber;
     </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
