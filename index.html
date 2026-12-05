@@ -42,83 +42,44 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         /* ==================== GOLD ACCENT SCROLLBAR ==================== */
-        html {
-            scroll-behavior: smooth;
-        }
-        /* Firefox */
+        html { scroll-behavior: smooth; }
         html, body, .modal-content, .cart-items, #activityFeed {
             scrollbar-width: thin;
             scrollbar-color: var(--gold) rgba(212, 175, 55, 0.08);
         }
-        /* Webkit (Chrome, Safari, Edge) */
-        ::-webkit-scrollbar {
-            width: 10px;
-            height: 10px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(212, 175, 55, 0.06);
-            border-radius: 10px;
-        }
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: rgba(212, 175, 55, 0.06); border-radius: 10px; }
         ::-webkit-scrollbar-thumb {
             background: linear-gradient(180deg, #f5e07a 0%, var(--gold) 50%, #b8860b 100%);
             border-radius: 10px;
             border: 2px solid transparent;
             background-clip: padding-box;
-            transition: background 0.3s ease;
         }
         ::-webkit-scrollbar-thumb:hover {
             background: linear-gradient(180deg, #ffe98f 0%, #e6c200 50%, var(--gold) 100%);
             background-clip: padding-box;
         }
-        ::-webkit-scrollbar-corner {
-            background: transparent;
-        }
+        ::-webkit-scrollbar-corner { background: transparent; }
 
-        /* Tighter scrollbar inside dark kitchen feed */
-        #activityFeed::-webkit-scrollbar {
-            width: 6px;
-        }
-        #activityFeed::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 10px;
-        }
+        #activityFeed::-webkit-scrollbar { width: 6px; }
+        #activityFeed::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 10px; }
         #activityFeed::-webkit-scrollbar-thumb {
             background: linear-gradient(180deg, var(--gold) 0%, var(--primary-dark) 100%);
             border-radius: 10px;
             border: none;
-            background-clip: padding-box;
         }
-        #activityFeed::-webkit-scrollbar-thumb:hover {
-            background: var(--primary);
-        }
+        #activityFeed::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 
-        /* Modal content scrollbar - slimmer, gold */
-        .modal-content::-webkit-scrollbar {
-            width: 8px;
-        }
-        .modal-content::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.03);
-            border-radius: 10px;
-        }
+        .modal-content::-webkit-scrollbar { width: 8px; }
+        .modal-content::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.03); border-radius: 10px; }
         .modal-content::-webkit-scrollbar-thumb {
             background: linear-gradient(180deg, #f5e07a 0%, var(--gold) 100%);
             border-radius: 10px;
             border: none;
         }
-
-        /* Cart items scrollbar */
-        .cart-items::-webkit-scrollbar {
-            width: 6px;
-        }
-        .cart-items::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.03);
-            border-radius: 10px;
-        }
-        .cart-items::-webkit-scrollbar-thumb {
-            background: var(--gold);
-            border-radius: 10px;
-            border: none;
-        }
+        .cart-items::-webkit-scrollbar { width: 6px; }
+        .cart-items::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.03); border-radius: 10px; }
+        .cart-items::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; border: none; }
 
         body {
             font-family: 'Poppins', sans-serif;
@@ -206,8 +167,7 @@
         .menu-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; gap: 10px; }
         .menu-header h3 { font-size: 1.4rem; font-weight: 700; color: var(--dark); line-height: 1.3; }
         .menu-price { font-size: 1.6rem; font-weight: 800; color: var(--success); white-space: nowrap; }
-        .menu-desc { color: var(--gray); font-size: 0.95rem; margin-bottom: 25px; line-height: 1.7; }
-        .menu-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .menu-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
         .quantity-selector { display: flex; align-items: center; gap: 12px; background: #f8f9fa; padding: 8px 14px; border-radius: 50px; }
         .quantity-btn {
             width: 35px; height: 35px; border-radius: 50%; border: none; background: white;
@@ -224,6 +184,47 @@
             min-height: 48px;
         }
         .btn-add:hover { background: var(--primary-dark); transform: scale(1.05); box-shadow: 0 10px 25px rgba(255,215,0,0.3); }
+
+        /* ==================== EXPANDABLE MENU DESCRIPTION ==================== */
+        .menu-desc {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 8px;
+            position: relative;
+            transition: all 0.35s ease;
+        }
+        .menu-desc .desc-preview { display: inline; }
+        .menu-desc .desc-full { display: none; }
+        .menu-desc.expanded .desc-preview { display: none; }
+        .menu-desc.expanded .desc-full { display: inline; animation: descFadeIn 0.35s ease; }
+        @keyframes descFadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .desc-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            padding: 0;
+            margin-bottom: 18px;
+            color: var(--gold);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.82rem;
+            cursor: pointer;
+            letter-spacing: 0.2px;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid transparent;
+        }
+        .desc-toggle:hover {
+            color: var(--primary-dark);
+            border-bottom-color: var(--primary-dark);
+        }
+        .desc-toggle i { font-size: 0.7rem; transition: transform 0.3s ease; }
+        .desc-toggle.expanded i { transform: rotate(180deg); }
 
         /* ==================== LIVE KITCHEN STREAM (DARK) ==================== */
         .kitchen-stream {
@@ -242,12 +243,7 @@
             background-size: cover;
             background-position: center;
         }
-        .kitchen-header {
-            text-align: center;
-            margin-bottom: 60px;
-            position: relative;
-            z-index: 2;
-        }
+        .kitchen-header { text-align: center; margin-bottom: 60px; position: relative; z-index: 2; }
         .kitchen-header h2 { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 800; margin-bottom: 15px; color: white; line-height: 1.2; }
         .kitchen-header h2 i { color: var(--primary); margin-right: 15px; }
         .kitchen-header p { color: rgba(255,255,255,0.85); font-size: clamp(0.9rem, 2vw, 1.1rem); }
@@ -423,12 +419,7 @@
             color: rgba(255,255,255,0.95);
             word-wrap: break-word;
         }
-        .activity-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            font-size: 0.7rem;
-        }
+        .activity-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.7rem; }
         .activity-time, .activity-customer, .activity-order {
             display: inline-flex;
             align-items: center;
@@ -561,8 +552,6 @@
         .bank-details h4 { color: var(--dark); font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
         .bank-details h4 i { color: var(--gold); font-size: 1.3rem; }
         .bank-info { background: white; border-radius: 20px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
-        .bank-info p { margin-bottom: 15px; display: flex; align-items: baseline; font-size: 1rem; }
-        .bank-info strong { min-width: 150px; color: var(--dark); }
         .bank-row { display: flex; flex-direction: column; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px dashed #edf2f7; position: relative; gap: 6px; }
         .bank-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
         .bank-row.account-row { background: rgba(212, 175, 55, 0.05); padding: 15px; border-radius: 16px; border-bottom: none; margin: 15px 0; }
@@ -576,7 +565,6 @@
         .copy-account-btn:active { transform: scale(0.95); }
         .bank-note { display: flex; align-items: flex-start; gap: 12px; background: var(--warning-light); border-radius: 16px; padding: 15px; margin: 20px 0; border-left: 4px solid var(--warning); }
         .bank-note i { color: var(--warning); font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
-        .bank-note p { color: var(--dark); font-size: 0.95rem; line-height: 1.5; margin: 0; }
         .bank-note span { color: var(--dark); font-size: 0.95rem; line-height: 1.5; }
         .bank-note strong { color: var(--warning); font-weight: 700; }
         .delivery-options { display: flex; flex-direction: column; gap: 20px; margin-top: 20px; }
@@ -636,18 +624,11 @@
             white-space: nowrap;
             max-width: calc(100vw - 32px);
         }
-        .notification-toast.fade-out {
-            animation: elegantFadeOut 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
-        }
+        .notification-toast.fade-out { animation: elegantFadeOut 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
         .notification-toast .toast-icon-tile {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            flex-shrink: 0;
+            width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; flex-shrink: 0;
             background: var(--toast-bg, #e8f5e9);
             color: var(--toast-color, #2ecc71);
             box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
@@ -656,17 +637,11 @@
         .notification-toast.warning { --toast-bg: #fff3e0; --toast-color: #f39c12; }
         .notification-toast.error   { --toast-bg: #ffebee; --toast-color: #e74c3c; }
         .notification-toast.info    { --toast-bg: #e3f2fd; --toast-color: #3498db; }
-
         .notification-toast .toast-message {
-            font-size: 0.88rem;
-            font-weight: 500;
-            color: #2c3e50;
-            letter-spacing: 0.1px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            font-size: 0.88rem; font-weight: 500; color: #2c3e50;
+            letter-spacing: 0.1px; overflow: hidden;
+            text-overflow: ellipsis; white-space: nowrap;
         }
-
         @keyframes elegantFadeIn {
             from { opacity: 0; transform: translateX(-50%) translateY(-20px) scale(0.96); }
             to   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
@@ -727,17 +702,13 @@
         @keyframes copySuccess { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
         .copy-success { animation: copySuccess 0.3s ease; background: var(--success) !important; color: white !important; }
 
-        /* ==================================================================
-           RESPONSIVE — TABLET & DESKTOP (1024px+)
-           ================================================================== */
+        /* ==================== RESPONSIVE — 1024px+ ==================== */
         @media (min-width: 1024px) {
             .bank-details { padding: 30px; }
             .bank-info { padding: 25px; }
         }
 
-        /* ==================================================================
-           RESPONSIVE — TABLET (768px - 1023px)
-           ================================================================== */
+        /* ==================== RESPONSIVE — TABLET 768px+ ==================== */
         @media (min-width: 768px) {
             .nav-brand svg { width: 0.8cm; height: 0.8cm; }
             .bank-row { flex-direction: row; align-items: center; gap: 15px; }
@@ -748,9 +719,7 @@
             .delivery-info { flex: 1; }
         }
 
-        /* ==================================================================
-           RESPONSIVE — LARGE MOBILE / SMALL TABLET (≤ 1200px)
-           ================================================================== */
+        /* ==================== RESPONSIVE — ≤ 1200px ==================== */
         @media (max-width: 1200px) {
             .about-grid { grid-template-columns: 1fr; }
             .footer-content { grid-template-columns: repeat(2, 1fr); gap: 40px; }
@@ -758,9 +727,7 @@
             .footer-section span { justify-content: flex-start; }
         }
 
-        /* ==================================================================
-           RESPONSIVE — MOBILE (≤ 768px)
-           ================================================================== */
+        /* ==================== RESPONSIVE — ≤ 768px ==================== */
         @media (max-width: 768px) {
             .main-nav { padding: 12px 20px; }
             .nav-brand h2 { font-size: 1.5rem; }
@@ -831,9 +798,7 @@
             .results-count { font-size: 0.85rem; padding-top: 12px; }
         }
 
-        /* ==================================================================
-           RESPONSIVE — SMALL MOBILE (≤ 480px)
-           ================================================================== */
+        /* ==================== RESPONSIVE — ≤ 480px ==================== */
         @media (max-width: 480px) {
             .kitchen-stats { grid-template-columns: 1fr; gap: 12px; }
             .stat-item { padding: 24px 16px; }
@@ -871,9 +836,7 @@
             .notification-toast .toast-message { font-size: 0.76rem; }
         }
 
-        /* ==================================================================
-           RESPONSIVE — EXTRA SMALL (≤ 380px)
-           ================================================================== */
+        /* ==================== RESPONSIVE — ≤ 380px ==================== */
         @media (max-width: 380px) {
             .main-nav { padding: 10px 14px; }
             .nav-brand h2 { font-size: 1.3rem; }
@@ -907,9 +870,7 @@
             .btn-hero { font-size: 0.92rem; padding: 14px 24px; }
         }
 
-        /* ==================================================================
-           RESPONSIVE — VERY SMALL (≤ 320px)
-           ================================================================== */
+        /* ==================== RESPONSIVE — ≤ 320px ==================== */
         @media (max-width: 320px) {
             .hero-content h1 { font-size: 1.9rem; }
             .nav-brand h2 { font-size: 1.15rem; }
@@ -919,18 +880,14 @@
             .activity-order { display: none; }
         }
 
-        /* ==================================================================
-           RESPONSIVE — LANDSCAPE PHONES (max-height)
-           ================================================================== */
+        /* ==================== RESPONSIVE — LANDSCAPE ==================== */
         @media (max-width: 900px) and (orientation: landscape) {
             .parallax-hero { height: auto; min-height: 100vh; padding: 60px 20px; }
             .hero-content h1 { font-size: 2.5rem; margin-bottom: 12px; }
             .hero-content p { font-size: 1rem; margin-bottom: 24px; }
         }
 
-        /* ==================================================================
-           TOUCH DEVICE OPTIMIZATIONS
-           ================================================================== */
+        /* ==================== TOUCH OPTIMIZATIONS ==================== */
         @media (hover: none) and (pointer: coarse) {
             .copy-account-btn,
             .whatsapp-btn,
@@ -942,13 +899,12 @@
             .filter-category,
             .quantity-btn,
             .cart-quantity-btn,
-            .modal-close {
+            .modal-close,
+            .desc-toggle {
                 min-height: 44px;
             }
             .quantity-btn,
-            .cart-quantity-btn {
-                min-width: 44px;
-            }
+            .cart-quantity-btn { min-width: 44px; }
             .menu-card:hover { transform: none; }
             .stat-item:hover { transform: none; }
         }
@@ -1084,7 +1040,7 @@
                     <h3>Nigerian Yoghurt,<br> Honored by Tradition. Perfected for Purity</h3>
                     <div class="about-text">
                         <p>CleanBite Empire wasn't born in a boardroom. It was born from a mantra: <i>If it's not clean, it's not a bite.</i></p>
-                        <p>We started with one simple, uncompromising truth—the creamiest yoghurt doesn't come from additives. It comes from 100% real fruit and fresh cow milk sourced directly from local farms in Benin. No shortcuts. No artificial promises.</p>
+                        <p>We started with one simple, uncompromising truth—the creamiest yoghurt doesn't come from additives. It comes from 100% real fruit and fresh cow milk sourced directly from local farms in Ibadan. No shortcuts. No artificial promises.</p>
                         <p>Our mantra is our method. Every single batch undergoes a sacred 24-hour incubation process—because real nourishment refuses to be rushed. This slow, traditional fermentation allows beneficial probiotics to develop naturally, giving CleanBite its signature creamy texture and deep, honest flavor.</p>
                         <p>At CleanBite Empire, we don't just make yoghurt. We protect a promise: Real milk. Real fruit. Real time. Real clean. Because when tradition meets integrity, every bite earns its name.</p>
                     </div>
@@ -1104,7 +1060,7 @@
             <div class="about-mission">
                 <div class="mission-card"><i class="fas fa-leaf"></i><h4>Farm to Table</h4><p>We source fresh cow milk daily from ethical local farms.</p></div>
                 <div class="mission-card"><i class="fas fa-clock"></i><h4>24hr Incubation</h4><p>Traditional slow fermentation for maximum probiotic benefits.</p></div>
-                <div class="mission-card"><i class="fas fa-users"></i><h4>Community First</h4><p>Supporting local farmers and creating jobs in Benin.</p></div>
+                <div class="mission-card"><i class="fas fa-users"></i><h4>Community First</h4><p>Supporting local farmers and creating jobs in Ibadan.</p></div>
             </div>
         </div>
     </section>
@@ -1123,8 +1079,9 @@
                     <i class="fas fa-seedling" style="color: #2E8B57; font-size: 0.7rem; position: relative; left: -23px; top: -9px;"></i>
                     <h3>CLEANBITE</h3>
                 </span>
-                <p>Premium Nigerian yoghurt crafted with passion and 24-hour traditional incubation. Since 2024, serving smiles across Benin.</p>
+                <p>Premium Nigerian yoghurt crafted with passion and 24-hour traditional incubation. Since 2024, serving smiles across Ibadan.</p>
                 <div class="footer-social">
+                    <a href="https://www.instagram.com/cleanbite2024/" aria-label="Instagram 1"><i class="fab fa-instagram"></i></a>
                     <a href="https://www.instagram.com/cleanbite.empire/" aria-label="Instagram 2"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
@@ -1133,7 +1090,7 @@
                 <p><i class="far fa-calendar"></i> Monday - Friday: 8am - 8pm</p>
                 <p><i class="far fa-calendar"></i> Saturday: 9am - 6pm</p>
                 <p><i class="far fa-calendar"></i> Sunday: 12pm - 5pm</p>
-                <p style="margin-top: 15px;"><i class="fas fa-truck"></i> Delivery within Benin</p>
+                <p style="margin-top: 15px;"><i class="fas fa-truck"></i> Delivery within Ibadan</p>
             </div>
             <div class="footer-section">
                 <h3><i class="fas fa-link"></i> Quick Links</h3>
@@ -1145,7 +1102,7 @@
             </div>
             <div class="footer-section">
                 <h3><i class="fas fa-map-marker-alt"></i> Visit Us</h3>
-                <p><i class="fas fa-map-pin"></i> Olorunkemi Estate, Benin</p>
+                <p><i class="fas fa-map-pin"></i> Olorunkemi Estate, Ibadan</p>
                 <p><i class="fas fa-phone-alt"></i> 080-CLEANBITE</p>
                 <p><i class="fas fa-envelope"></i> cleanbitekitchen.official@gmail.com</p>
                 <div class="footer-newsletter">
@@ -1277,7 +1234,7 @@
                                     <div class="delivery-info">
                                         <div class="delivery-text">
                                             <strong>Delivery on request</strong>
-                                            <span>within Benin... <i class="fas fa-truck delivery-truck"></i></span>
+                                            <span>within Ibadan... <i class="fas fa-truck delivery-truck"></i></span>
                                         </div>
                                     </div>
                                 </div>
@@ -1289,7 +1246,7 @@
                             <div class="bank-info">
                                 <p><i class="fas fa-check-circle" style="color: #2ecc71;"></i>  Pay when you collect</p>
                                 <p><i class="fas fa-clock" style="color: #f39c12;"></i>  24hr incubation starts after verification</p>
-                                <p><i class="fas fa-map-marker-alt" style="color: #e74c3c;"></i>  Pickup: CleanBite, Benin</p>
+                                <p><i class="fas fa-map-marker-alt" style="color: #e74c3c;"></i>  Pickup: CleanBite, Ibadan</p>
                             </div>
                         </div>
                     </div>
@@ -1411,11 +1368,18 @@
         return `CB-${timestamp}-${random}`;
     }
 
-    // ==================== RENDER MENU ====================
+    // ==================== RENDER MENU (with Read More) ====================
     function renderMenu() {
         const menuGrid = document.getElementById('menuGrid');
         if (!menuGrid) return;
-        menuGrid.innerHTML = menuItems.map(item => `
+
+        menuGrid.innerHTML = menuItems.map(item => {
+            const needsTruncation = item.description.length > 110;
+            const preview = needsTruncation
+                ? item.description.slice(0, 110).trim() + '…'
+                : item.description;
+
+            return `
             <div class="menu-card">
                 ${item.badge ? `<span class="menu-badge">${item.badge}</span>` : ''}
                 <div class="menu-image" style="background-image: url('${item.image}');"></div>
@@ -1424,7 +1388,15 @@
                         <h3>${item.name}</h3>
                         <span class="menu-price">₦${item.price.toLocaleString()}</span>
                     </div>
-                    <p class="menu-desc">${item.description}</p>
+                    <p class="menu-desc" id="desc-${item.id}">
+                        <span class="desc-preview">${preview}</span>
+                        <span class="desc-full">${item.description}</span>
+                    </p>
+                    ${needsTruncation ? `
+                    <button class="desc-toggle" data-desc-id="${item.id}" aria-expanded="false">
+                        <span class="desc-toggle-label">Read more</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>` : ''}
                     <div class="menu-footer">
                         <div class="quantity-selector" data-id="${item.id}">
                             <button class="quantity-btn minus" data-id="${item.id}" aria-label="Decrease">-</button>
@@ -1436,8 +1408,25 @@
                         </button>
                     </div>
                 </div>
-            </div>
-        `).join('');
+            </div>`;
+        }).join('');
+    }
+
+    // ==================== DESCRIPTION TOGGLE ====================
+    function setupDescToggles() {
+        document.querySelectorAll('.desc-toggle').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const id = this.dataset.descId;
+                const desc = document.getElementById(`desc-${id}`);
+                if (!desc) return;
+                const label = this.querySelector('.desc-toggle-label');
+                const isExpanded = desc.classList.toggle('expanded');
+                this.classList.toggle('expanded', isExpanded);
+                this.setAttribute('aria-expanded', isExpanded);
+                label.textContent = isExpanded ? 'Show less' : 'Read more';
+            });
+        });
     }
 
     // ==================== CART FUNCTIONS ====================
@@ -2092,6 +2081,7 @@
     document.addEventListener('DOMContentLoaded', () => {
         console.log('🍽️ Order Page Initializing...');
         renderMenu();
+        setupDescToggles();
         updateCartDisplay();
         window.liveKitchen = new LiveKitchenSystem();
         initActivityFeed();
