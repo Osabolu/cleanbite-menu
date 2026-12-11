@@ -752,57 +752,145 @@ const firebaseConfig={apiKey:"AIzaSyC1WaO1WE-LFayAqLeql0BP5vD8bddgUuE",authDomai
 firebase.initializeApp(firebaseConfig);
 const database=firebase.database();
 
-/* AUTH */
-const ADMIN_EMAILS=['admin@cleanbite.com','cleanbitekitchen.official@gmail.com'];
-const ADMIN_PASSWORD='Vision0014real!';
-const SESSION_KEY='cleanbite_admin_session';
-function randomToken(){const a=new Uint8Array(32);crypto.getRandomValues(a);return Array.from(a).map(b=>b.toString(16).padStart(2,'0')).join('')}
-function isAuthed(){try{const raw=sessionStorage.getItem(SESSION_KEY);if(!raw)return false;const d=JSON.parse(raw);return d&&d.token&&d.email&&ADMIN_EMAILS.includes(d.email)}catch(e){return false}}
-function persistSession(email,remember){const token=randomToken();const payload=JSON.stringify({token,email,issuedAt:Date.now()});sessionStorage.setItem(SESSION_KEY,payload);if(remember){try{localStorage.setItem(SESSION_KEY,payload)}catch(e){}}}
-function clearSession(){sessionStorage.removeItem(SESSION_KEY);try{localStorage.removeItem(SESSION_KEY)}catch(e){}}
-function restoreFromLocal(){try{const raw=localStorage.getItem(SESSION_KEY);if(!raw)return null;const d=JSON.parse(raw);if(d&&d.token&&d.email&&ADMIN_EMAILS.includes(d.email)){sessionStorage.setItem(SESSION_KEY,raw);return d}}catch(e){}return null}
-function showLoginError(msg){const b=document.getElementById('loginError');const t=document.getElementById('loginErrorText');if(t)t.textContent=msg||'Invalid email or password.';if(b)b.classList.add('show')}
-function hideLoginError(){document.getElementById('loginError')?.classList.remove('show')}
-async function handleLogin(e){
-e.preventDefault();hideLoginError();
-const emailRaw=(document.getElementById('loginEmail').value||'').trim().toLowerCase();
-const password=document.getElementById('loginPassword').value||'';
-const remember=document.getElementById('rememberMe')?.checked||false;
-const btn=document.getElementById('loginSubmitBtn');
-if(!emailRaw||!password){showLoginError('Please enter both email and password.');return}
-if(!ADMIN_EMAILS.includes(emailRaw)){showLoginError('This email is not authorized for admin access.');return}
-const orig=btn.innerHTML;btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i><span>Verifying…</span>';
-await new Promise(r=>setTimeout(r,400));
-if(password!==ADMIN_PASSWORD){
-  btn.disabled=false;btn.innerHTML=orig;
-  showLoginError('Invalid email or password. Please try again.');
-  document.getElementById('loginPassword').value='';
-  document.getElementById('loginPassword').focus();
-  return;
+
+/* ==================== FIREBASE ADMIN AUTH ==================== */
+
+const auth = firebase.auth();
+const ADMIN_UID = 'dhMDwR34qKYJSs6I9SNY1XDPBFp2';
+
+function showLoginError(msg) {
+    const box = document.getElementById('loginError');
+    const text = document.getElementById('loginErrorText');
+    if (text) text.textContent = msg || 'Unable to sign in.';
+    if (box) box.classList.add('show');
 }
-persistSession(emailRaw,remember);
-btn.innerHTML='<i class="fas fa-check-circle"></i><span>Welcome back!</span>';
-setTimeout(()=>unlockApp(emailRaw),300);
+
+function hideLoginError() {
+    document.getElementById('loginError')?.classList.remove('show');
 }
-function unlockApp(email){
-const login=document.getElementById('loginScreen');
-const app=document.getElementById('adminApp');
-if(login)login.style.display='none';
-if(app)app.classList.add('authed');
-const navName=document.getElementById('navUserName');
-if(navName)navName.textContent=email.split('@')[0].replace(/[._-]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-if(!window.__adminBooted){window.__adminBooted=true;bootAdminApp()}
+
+async function handleLogin(e) {
+    e.preventDefault();
+    hideLoginError();
+
+    const email = (document.getElementById('loginEmail')?.value || '')
+        .trim().toLowerCase();
+    const password = document.getElementById('loginPassword')?.value || '';
+    const btn = document.getElementById('loginSubmitBtn');
+
+    if (!email || !password) {
+        showLoginError('Enter your email address and password.');
+        return;
+    }
+
+    const originalText = btn?.innerHTML || 'Sign In';
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+    }
+
+    try {
+        const credential = await auth.signInWithEmailAndPassword(email, password);
+        const user = credential.user;
+
+        if (!user || user.uid !== ADMIN_UID) {
+            await auth.signOut();
+            throw new Error('This account is not authorised for admin access.');
+        }
+
+        unlockApp(user.email || email);
+
+    } catch (error) {
+        console.error('Admin sign-in failed:', error);
+
+        let message = 'Sign-in failed. Check your email and password.';
+
+        if (error.code === 'auth/network-request-failed') {
+            message = 'Network connection failed.';
+        } else if (error.message?.includes('not authorised')) {
+            message = error.message;
+        }
+
+        showLoginError(message);
+
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = originalText;
+        }
+        const field = document.getElementById('loginPassword');
+        if (field) field.value = '';
+    }
 }
-function lockApp(){
-clearSession();window.__adminBooted=false;
-const login=document.getElementById('loginScreen');
-const app=document.getElementById('adminApp');
-if(login)login.style.display='flex';
-if(app)app.classList.remove('authed');
-const pw=document.getElementById('loginPassword');if(pw)pw.value='';
-hideLoginError();
+
+function unlockApp(email) {
+    const login = document.getElementById('loginScreen');
+    const app = document.getElementById('adminApp');
+
+    if (login) login.style.display = 'none';
+    if (app) app.classList.add('authed');
+
+    const navName = document.getElementById('navUserName');
+    if (navName) {
+        navName.textContent = (email || 'Admin')
+            .split('@')[0]
+            .replace(/[._-]/g, ' ')
+            .replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    if (!window.__adminBooted) {
+        window.__adminBooted = true;
+        bootAdminApp();
+    }
 }
-function bootAdminApp(){initAudio();initBroadcastSystem();loadDashboardContent();initTabs();loadOrdersFromFirebase();checkOrderProgressions();setTimeout(archiveCancelledOrders,3000);console.log('✅ Admin Dashboard Ready')}
+
+async function lockApp() {
+    window.__adminBooted = false;
+
+    try {
+        await auth.signOut();
+    } catch (error) {
+        console.error('Sign-out failed:', error);
+    }
+
+    document.getElementById('loginScreen')?.style.setProperty('display', 'flex');
+    document.getElementById('adminApp')?.classList.remove('authed');
+
+    const field = document.getElementById('loginPassword');
+    if (field) field.value = '';
+
+    hideLoginError();
+}
+
+auth.onAuthStateChanged(user => {
+    if (user && user.uid === ADMIN_UID) {
+        unlockApp(user.email || 'Admin');
+        return;
+    }
+
+    window.__adminBooted = false;
+
+    if (user && user.uid !== ADMIN_UID) {
+        auth.signOut();
+    }
+
+    document.getElementById('loginScreen')?.style.setProperty('display', 'flex');
+    document.getElementById('adminApp')?.classList.remove('authed');
+});
+
+/* ==================== EXISTING ADMIN STARTUP ==================== */
+
+function bootAdminApp() {
+    initAudio();
+    initBroadcastSystem();
+    loadDashboardContent();
+    initTabs();
+    loadOrdersFromFirebase();
+    checkOrderProgressions();
+    setTimeout(archiveCancelledOrders, 3000);
+    console.log('✅ Admin Dashboard Ready');
+}
+
 
 /* GLOBALS */
 let allOrders=[];let archivedOrders=[];let allCustomers=new Map();let currentVerificationOrder=null;let currentStatusOrder=null;let broadcastChannel=null;let audioCtx=null;let activeTab='dashboard';let lastArchivedCount=0;
