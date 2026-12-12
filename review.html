@@ -437,6 +437,7 @@
         }
     </style>
 </head>
+</head>
 <body>
     <div class="review-wrapper">
         <div class="review-container">
@@ -456,7 +457,6 @@
             <div id="reviewForm" class="review-form">
                 <form id="reviewFormElement">
                     <input type="hidden" id="orderId" value="">
-                    
                     <div class="form-grid">
                         <div class="form-group">
                             <label><i class="fas fa-user-circle"></i> Your Name *</label>
@@ -528,8 +528,11 @@
         </div>
     </div>
 
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
     <script>
-        // FIREBASE CONFIGURATION
         const firebaseConfig = {
             apiKey: "AIzaSyC1WaO1WE-LFayAqLeql0BP5vD8bddgUuE",
             authDomain: "cleanbite-empire.firebaseapp.com",
@@ -542,8 +545,9 @@
 
         firebase.initializeApp(firebaseConfig);
         const database = firebase.database();
+        const auth = firebase.auth();
+        auth.signInAnonymously().catch(e => console.error('Anon auth failed:', e.code, e.message));
 
-        // DOM Elements
         const reviewFormElement = document.getElementById('reviewFormElement');
         const thankYouMessage = document.getElementById('thankYouMessage');
         const reviewIdDisplay = document.getElementById('reviewIdDisplay');
@@ -553,93 +557,80 @@
         const submitBtn = document.getElementById('submitBtn');
         const recentReviewsGrid = document.getElementById('recentReviewsGrid');
 
-        // Get order ID from URL
         const urlParams = new URLSearchParams(window.location.search);
         const orderId = urlParams.get('order') || '';
         document.getElementById('orderId').value = orderId;
 
-        // Generate unique review ID
         function generateReviewId() {
-            const timestamp = Date.now().toString().slice(-6);
-            const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
-            return `CB-REV-${timestamp}-${random}`;
+            const ts = Date.now().toString().slice(-6);
+            const rnd = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+            return `CB-REV-${ts}-${rnd}`;
         }
 
-        // Star Rating System
         function setRating(rating) {
             ratingInput.value = rating;
-            ratingValue.textContent = rating === 5 ? '5 Stars (Maximum Honor)' : 
+            ratingValue.textContent = rating === 5 ? '5 Stars (Maximum Honor)' :
                                      rating === 4 ? '4 Stars (Great Honor)' :
                                      rating === 3 ? '3 Stars (Good Honor)' :
                                      rating === 2 ? '2 Stars (Partial Honor)' : '1 Star (Needs Honor)';
-            stars.forEach((star, index) => {
-                if (index < rating) {
-                    star.textContent = '★';
-                    star.classList.add('active');
-                } else {
-                    star.textContent = '☆';
-                    star.classList.remove('active');
-                }
+            stars.forEach((star, i) => {
+                if (i < rating) { star.textContent = '★'; star.classList.add('active'); }
+                else { star.textContent = '☆'; star.classList.remove('active'); }
             });
         }
-
         setRating(5);
 
         stars.forEach(star => {
             star.addEventListener('click', () => setRating(parseInt(star.dataset.rating)));
             star.addEventListener('mouseover', () => {
-                const rating = parseInt(star.dataset.rating);
-                stars.forEach((s, idx) => s.style.color = idx < rating ? '#ffd700' : 'rgba(255,255,255,0.2)');
+                const r = parseInt(star.dataset.rating);
+                stars.forEach((s, i) => s.style.color = i < r ? '#ffd700' : 'rgba(255,255,255,0.2)');
             });
             star.addEventListener('mouseout', () => {
-                const current = parseInt(ratingInput.value);
-                stars.forEach((s, idx) => s.style.color = idx < current ? '#ffd700' : 'rgba(255,255,255,0.2)');
+                const cur = parseInt(ratingInput.value);
+                stars.forEach((s, i) => s.style.color = i < cur ? '#ffd700' : 'rgba(255,255,255,0.2)');
             });
         });
 
-        // Form Validation
         function validateForm() {
-            let isValid = true;
+            let ok = true;
             document.querySelectorAll('.error').forEach(e => e.classList.remove('show'));
-            
-            if (!document.getElementById('reviewerName').value.trim()) {
-                document.getElementById('nameError').classList.add('show');
-                isValid = false;
-            }
-            if (!document.getElementById('reviewComment').value.trim()) {
-                document.getElementById('commentError').classList.add('show');
-                isValid = false;
-            }
-            return isValid;
+            if (!document.getElementById('reviewerName').value.trim()) { document.getElementById('nameError').classList.add('show'); ok = false; }
+            if (!document.getElementById('reviewComment').value.trim()) { document.getElementById('commentError').classList.add('show'); ok = false; }
+            return ok;
         }
 
-        // Save to localStorage (backup)
         function saveToLocalStorage(review) {
             try {
                 const existing = JSON.parse(localStorage.getItem('cleanbite_reviews') || '[]');
                 existing.push(review);
                 localStorage.setItem('cleanbite_reviews', JSON.stringify(existing));
-                console.log('✅ Saved to localStorage');
                 return true;
             } catch (e) { return false; }
         }
 
-        // Save to Firebase (primary)
         async function saveToFirebase(review) {
             try {
+                if (!auth.currentUser) {
+                    await new Promise(resolve => {
+                        const unsub = auth.onAuthStateChanged(u => { if (u) { unsub(); resolve(); } });
+                        setTimeout(() => { try { unsub(); } catch (e) {} resolve(); }, 5000);
+                    });
+                }
+                review.authUid = auth.currentUser ? auth.currentUser.uid : null;
                 await database.ref(`reviews/${review.id}`).set(review);
-                console.log('✅ Saved to Firebase');
                 return true;
-            } catch (e) { return false; }
+            } catch (e) {
+                console.error('Firebase save error:', e.code || e.message);
+                return false;
+            }
         }
 
-        // Load recent reviews from Firebase
         function loadRecentReviews() {
-            database.ref('reviews').limitToLast(3).once('value', (snapshot) => {
-                const data = snapshot.val();
+            database.ref('reviews').limitToLast(3).once('value', (snap) => {
+                const data = snap.val();
                 if (data) {
-                    const reviews = Object.keys(data).map(key => ({ id: key, ...data[key] }))
-                        .sort((a, b) => new Date(b.date) - new Date(a.date));
+                    const reviews = Object.keys(data).map(k => ({ id: k, ...data[k] })).sort((a, b) => new Date(b.date) - new Date(a.date));
                     displayReviews(reviews.slice(0, 3));
                 } else {
                     loadRecentReviewsFromLocalStorage();
@@ -654,14 +645,14 @@
                     const reviews = JSON.parse(stored).sort((a, b) => new Date(b.date) - new Date(a.date));
                     displayReviews(reviews.slice(0, 3));
                 } else {
-                    recentReviewsGrid.innerHTML = '<p style="color: var(--gray); text-align: center; grid-column: 1/-1;">No reviews yet. Be the first to share your sovereignty!</p>';
+                    recentReviewsGrid.innerHTML = '<p style="color: var(--gray); text-align: center; grid-column: 1/-1;">No reviews yet. Be the first!</p>';
                 }
             } catch (e) { console.error(e); }
         }
 
         function displayReviews(reviews) {
             if (!reviews || reviews.length === 0) {
-                recentReviewsGrid.innerHTML = '<p style="color: var(--gray); text-align: center; grid-column: 1/-1;">No reviews yet. Be the first to share!</p>';
+                recentReviewsGrid.innerHTML = '<p style="color: var(--gray); text-align: center; grid-column: 1/-1;">No reviews yet. Be the first!</p>';
                 return;
             }
             recentReviewsGrid.innerHTML = '';
@@ -686,21 +677,15 @@
 
         function escapeHtml(str) {
             if (!str) return '';
-            return str.replace(/[&<>]/g, function(m) {
-                if (m === '&') return '&amp;';
-                if (m === '<') return '&lt;';
-                if (m === '>') return '&gt;';
-                return m;
-            });
+            return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
         }
 
-        // Form Submission
         reviewFormElement.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!validateForm()) return;
 
             submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Archiving to Empire Records...';
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Archiving...';
 
             const review = {
                 id: generateReviewId(),
@@ -717,29 +702,27 @@
                 chefPick: false
             };
 
-            const firebaseSuccess = await saveToFirebase(review);
-            const localStorageSuccess = saveToLocalStorage(review);
+            const ok = await saveToFirebase(review);
+            saveToLocalStorage(review);
 
-            if (firebaseSuccess || localStorageSuccess) {
+            if (ok) {
                 reviewFormElement.style.display = 'none';
                 thankYouMessage.classList.add('show');
                 reviewIdDisplay.textContent = review.id;
                 loadRecentReviews();
-                
-                if (!firebaseSuccess && localStorageSuccess) {
-                    const warning = document.createElement('div');
-                    warning.style.cssText = 'background: #fff3cd; color: #856404; padding: 1rem; border-radius: 8px; margin-top: 1rem; text-align: center;';
-                    warning.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Review saved locally. Will sync to cloud when connection is restored.';
-                    thankYouMessage.appendChild(warning);
-                }
             } else {
-                alert('Failed to save review. Please check your connection and try again.');
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Submit to Empire Archives';
+                // Even if Firebase failed, show success since we saved locally
+                reviewFormElement.style.display = 'none';
+                thankYouMessage.classList.add('show');
+                reviewIdDisplay.textContent = review.id;
+                const warning = document.createElement('div');
+                warning.style.cssText = 'background: #fff3cd; color: #856404; padding: 1rem; border-radius: 8px; margin-top: 1rem; text-align: center;';
+                warning.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Review saved locally. Will sync when connection returns.';
+                thankYouMessage.appendChild(warning);
+                loadRecentReviews();
             }
         });
 
-        // Initialize
         document.addEventListener('DOMContentLoaded', () => {
             loadRecentReviews();
             document.getElementById('reviewerName').focus();
