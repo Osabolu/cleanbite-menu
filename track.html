@@ -871,9 +871,10 @@
         }
     </style>
 </head>
+</head>
 <body>
     <div class="background-glow"></div>
-    
+
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-spinner"></div>
         <p style="color: #ffd166; font-size: 1.2rem;">Connecting to CleanBite Network...</p>
@@ -892,26 +893,26 @@
             <p style="color: #aaa; margin-bottom: 30px;">
                 Find your Order ID in your confirmation email or receipt
             </p>
-            
+
             <div class="lookup-input">
-                <input type="text" id="orderIdInput" 
-                       placeholder="e.g., CB-688184-7296" 
+                <input type="text" id="orderIdInput"
+                       placeholder="e.g., CB-688184-7296"
                        autocomplete="off">
                 <button class="track-btn" id="trackOrderBtn">
                     <i class="fas fa-satellite-dish"></i> Track Order
                 </button>
             </div>
-            
+
             <div id="errorMessage" class="error-state">
                 <div class="error-icon">
                     <i class="fas fa-exclamation-triangle"></i>
                 </div>
                 <h3 style="color: #e74c3c; margin-bottom: 15px;">Order Not Found</h3>
                 <p style="color: #aaa; max-width: 500px; margin: 0 auto;">
-                    Please check your Order ID and try again. If you just placed an order, 
+                    Please check your Order ID and try again. If you just placed an order,
                     it may take a few moments to appear in our system.
                 </p>
-                
+
                 <div class="error-actions">
                     <button class="retry-button" id="retryButton">
                         <i class="fas fa-redo"></i> Try Again
@@ -934,23 +935,20 @@
                         </button>
                     </div>
                 </div>
-                
+
                 <div class="summary-grid">
                     <div class="summary-item">
                         <h4>Customer</h4>
                         <p id="customerName">Loading...</p>
                     </div>
-                    
                     <div class="summary-item">
                         <h4>Order Value</h4>
                         <p id="orderAmount">₦0</p>
                     </div>
-                    
                     <div class="summary-item">
                         <h4>Items</h4>
                         <p id="itemCount">0 items</p>
                     </div>
-                    
                     <div class="summary-item">
                         <h4>Order Time</h4>
                         <p id="orderTime">--:--</p>
@@ -963,83 +961,38 @@
                     <h2>Your Order's Journey</h2>
                     <p>From raw ingredients to sovereign fuel - tracked in real-time</p>
                 </div>
-                
                 <div class="timeline-container">
                     <div class="timeline-line"></div>
                     <div class="timeline-steps">
                         <div class="timeline-step" id="step1">
-                            <div class="step-icon-container">
-                                <div class="step-icon-bg"></div>
-                                <div class="step-icon">
-                                    <i class="fas fa-shopping-cart"></i>
-                                </div>
-                                <div class="step-glow"></div>
-                            </div>
+                            <div class="step-icon-container"><div class="step-icon-bg"></div><div class="step-icon"><i class="fas fa-shopping-cart"></i></div><div class="step-glow"></div></div>
                             <div class="step-title">Order Placed</div>
                             <div class="step-time" id="time1">Awaiting</div>
-                            <div class="step-description">
-                                Your order has been received and queued for processing.
-                            </div>
+                            <div class="step-description">Your order has been received and queued for processing.</div>
                         </div>
-                        
                         <div class="timeline-step" id="step2">
-                            <div class="step-icon-container">
-                                <div class="step-icon-bg"></div>
-                                <div class="step-icon">
-                                    <i class="fas fa-utensils"></i>
-                                </div>
-                                <div class="step-glow"></div>
-                            </div>
+                            <div class="step-icon-container"><div class="step-icon-bg"></div><div class="step-icon"><i class="fas fa-utensils"></i></div><div class="step-glow"></div></div>
                             <div class="step-title">Preparing</div>
                             <div class="step-time" id="time2">Pending</div>
-                            <div class="step-description">
-                                Payment confirmed! Kitchen has started preparing your order.
-                            </div>
+                            <div class="step-description">Payment confirmed! Kitchen has started preparing your order.</div>
                         </div>
-                        
                         <div class="timeline-step" id="step3">
-                            <div class="step-icon-container">
-                                <div class="step-icon-bg"></div>
-                                <div class="step-icon">
-                                    <i class="fas fa-fire"></i>
-                                </div>
-                                <div class="step-glow"></div>
-                            </div>
+                            <div class="step-icon-container"><div class="step-icon-bg"></div><div class="step-icon"><i class="fas fa-fire"></i></div><div class="step-glow"></div></div>
                             <div class="step-title">Incubating</div>
                             <div class="step-time" id="time3">Next</div>
-                            <div class="step-description">
-                                Your yoghurt is incubating for 24 hours to develop perfect flavor.
-                            </div>
+                            <div class="step-description">Your yoghurt is incubating for 24 hours to develop perfect flavor.</div>
                         </div>
-                        
                         <div class="timeline-step" id="step4">
-                            <div class="step-icon-container">
-                                <div class="step-icon-bg"></div>
-                                <div class="step-icon">
-                                    <i class="fas fa-check-double"></i>
-                                </div>
-                                <div class="step-glow"></div>
-                            </div>
+                            <div class="step-icon-container"><div class="step-icon-bg"></div><div class="step-icon"><i class="fas fa-check-double"></i></div><div class="step-glow"></div></div>
                             <div class="step-title">Ready for Pickup</div>
                             <div class="step-time" id="time4">Ready</div>
-                            <div class="step-description">
-                                Your order is ready for pickup!
-                            </div>
+                            <div class="step-description">Your order is ready for pickup!</div>
                         </div>
-                        
                         <div class="timeline-step" id="step5">
-                            <div class="step-icon-container">
-                                <div class="step-icon-bg"></div>
-                                <div class="step-icon">
-                                    <i class="fas fa-flag-checkered"></i>
-                                </div>
-                                <div class="step-glow"></div>
-                            </div>
+                            <div class="step-icon-container"><div class="step-icon-bg"></div><div class="step-icon"><i class="fas fa-flag-checkered"></i></div><div class="step-glow"></div></div>
                             <div class="step-title">Completed</div>
                             <div class="step-time" id="time5">Completed</div>
-                            <div class="step-description">
-                                Thank you for choosing CleanBite!
-                            </div>
+                            <div class="step-description">Thank you for choosing CleanBite!</div>
                         </div>
                     </div>
                 </div>
@@ -1047,72 +1000,45 @@
 
             <div class="status-card">
                 <div class="status-header">
-                    <div class="status-icon">
-                        <i class="fas fa-bolt"></i>
-                    </div>
+                    <div class="status-icon"><i class="fas fa-bolt"></i></div>
                     <div class="status-text">
                         <h3 id="currentStatusTitle">Current Status</h3>
-                        <p class="status-message" id="statusMessage">
-                            Connecting to kitchen systems...
-                        </p>
+                        <p class="status-message" id="statusMessage">Connecting to kitchen systems...</p>
                     </div>
                 </div>
-                
                 <div class="notification-toggle-container">
                     <label class="notification-toggle" id="notificationToggle">
                         <input type="checkbox" id="browserNotificationsToggle">
                         <span class="toggle-switch"></span>
-                        <span style="color: #ccc;">
-                            <i class="fas fa-bell"></i> Enable browser notifications
-                        </span>
+                        <span style="color: #ccc;"><i class="fas fa-bell"></i> Enable browser notifications</span>
                     </label>
                     <p style="color: #aaa; font-size: 0.9rem; margin-top: 10px; text-align: center;">
                         Get real-time updates in your browser when order status changes
                     </p>
                 </div>
-                
                 <div class="eta-card">
                     <div class="eta-header">
                         <i class="fas fa-clock"></i>
                         <h3 style="color: #ffd166;">Estimated Ready Time</h3>
                     </div>
                     <div class="eta-timer" id="etaTimer">--:--</div>
-                    <div class="eta-progress">
-                        <div class="eta-progress-fill" id="etaProgress"></div>
-                    </div>
-                    <p style="color: #aaa; text-align: center;">
-                        Updates in real-time based on kitchen operations
-                    </p>
+                    <div class="eta-progress"><div class="eta-progress-fill" id="etaProgress"></div></div>
+                    <p style="color: #aaa; text-align: center;">Updates in real-time based on kitchen operations</p>
                 </div>
             </div>
 
             <div class="kitchen-live">
                 <div class="live-header">
                     <div class="live-title">
-                        <h2 style="color: #ffd166;">
-                            <i class="fas fa-fire fa-beat"></i> Live Kitchen Feed
-                        </h2>
-                        <span class="live-badge">
-                            <i class="fas fa-circle"></i> LIVE
-                        </span>
+                        <h2 style="color: #ffd166;"><i class="fas fa-fire fa-beat"></i> Live Kitchen Feed</h2>
+                        <span class="live-badge"><i class="fas fa-circle"></i> LIVE</span>
                     </div>
-                    
                     <div class="live-stats">
-                        <div class="live-stat">
-                            <span class="number" id="prepCountLive">0</span>
-                            <span class="label">Preparing</span>
-                        </div>
-                        <div class="live-stat">
-                            <span class="number" id="incubatingCountLive">0</span>
-                            <span class="label">Incubating</span>
-                        </div>
-                        <div class="live-stat">
-                            <span class="number" id="readyCountLive">0</span>
-                            <span class="label">Ready</span>
-                        </div>
+                        <div class="live-stat"><span class="number" id="prepCountLive">0</span><span class="label">Preparing</span></div>
+                        <div class="live-stat"><span class="number" id="incubatingCountLive">0</span><span class="label">Incubating</span></div>
+                        <div class="live-stat"><span class="number" id="readyCountLive">0</span><span class="label">Ready</span></div>
                     </div>
                 </div>
-                
                 <div class="activity-feed" id="kitchenActivity">
                     <div class="activity-item" style="color: #aaa; text-align: center; padding: 20px;">
                         <i class="fas fa-sync fa-spin"></i> Listening to kitchen communications...
@@ -1125,56 +1051,33 @@
     <div id="supportModal" class="support-modal" style="display: none;">
         <div class="support-modal-content">
             <div class="support-modal-header">
-                <h3 style="color: #ffd166;">
-                    <i class="fas fa-headset"></i> CleanBite Support
-                </h3>
-                <button id="closeSupportModal" style="background: none; border: none; color: #aaa; font-size: 1.5rem; cursor: pointer;">
-                    &times;
-                </button>
+                <h3 style="color: #ffd166;"><i class="fas fa-headset"></i> CleanBite Support</h3>
+                <button id="closeSupportModal" style="background: none; border: none; color: #aaa; font-size: 1.5rem; cursor: pointer;">&times;</button>
             </div>
-            <p style="color: #ccc; margin-bottom: 25px;">
-                Need help with your order? Choose a support option below:
-            </p>
+            <p style="color: #ccc; margin-bottom: 25px;">Need help with your order? Choose a support option below:</p>
             <div class="support-options">
                 <div class="support-option" onclick="window.open('tel:+2348000000000')">
-                    <div class="support-icon">
-                        <i class="fas fa-phone"></i>
-                    </div>
-                    <div>
-                        <strong style="color: #fff;">Call Support</strong>
-                        <p style="color: #aaa; margin-top: 5px; font-size: 0.9rem;">0800-CLEANBITE</p>
-                    </div>
+                    <div class="support-icon"><i class="fas fa-phone"></i></div>
+                    <div><strong style="color: #fff;">Call Support</strong><p style="color: #aaa; margin-top: 5px; font-size: 0.9rem;">0800-CLEANBITE</p></div>
                 </div>
                 <div class="support-option" onclick="window.open('mailto:support@cleanbite.ng')">
-                    <div class="support-icon">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <div>
-                        <strong style="color: #fff;">Email Support</strong>
-                        <p style="color: #aaa; margin-top: 5px; font-size: 0.9rem;">cleanbitekitchen.official@gmail.com</p>
-                    </div>
+                    <div class="support-icon"><i class="fas fa-envelope"></i></div>
+                    <div><strong style="color: #fff;">Email Support</strong><p style="color: #aaa; margin-top: 5px; font-size: 0.9rem;">cleanbitekitchen.official@gmail.com</p></div>
                 </div>
                 <div class="support-option" onclick="window.open('https://wa.me/+2349026673033')">
-                    <div class="support-icon">
-                        <i class="fab fa-whatsapp"></i>
-                    </div>
-                    <div>
-                        <strong style="color: #fff;">WhatsApp Support</strong>
-                        <p style="color: #aaa; margin-top: 5px; font-size: 0.9rem;">+234 902 667 3033</p>
-                    </div>
+                    <div class="support-icon"><i class="fab fa-whatsapp"></i></div>
+                    <div><strong style="color: #fff;">WhatsApp Support</strong><p style="color: #aaa; margin-top: 5px; font-size: 0.9rem;">+234 902 667 3033</p></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Firebase SDK -->
+    <!-- Firebase SDKs (App + Auth + Database) -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 
-
     <script>
-    // ==================== FIREBASE CONFIG ====================
     const firebaseConfig = {
         apiKey: "AIzaSyC1WaO1WE-LFayAqLeql0BP5vD8bddgUuE",
         authDomain: "cleanbite-empire.firebaseapp.com",
@@ -1185,494 +1088,278 @@
         appId: "1:733995841314:web:d82f5452f1fff0fdfad77b"
     };
 
-    // Initialize Firebase
     firebase.initializeApp(firebaseConfig);
     const database = firebase.database();
     const auth = firebase.auth();
     auth.signInAnonymously().catch(e => console.error('Anon auth failed:', e.code, e.message));
-        
-    // ==================== STATUS CONFIGURATION ====================
+
     const STATUS_CONFIG = {
-        'pending-payment': { 
-            step: 1, 
-            title: 'Order Placed', 
-            message: 'Your order has been received. Awaiting payment verification.', 
-            icon: 'fa-shopping-cart', 
-            color: '#f59e0b'
-        },
-        'preparing': { 
-            step: 2, 
-            title: 'Preparing', 
-            message: 'Payment confirmed! Kitchen has started preparing your order.', 
-            icon: 'fa-utensils', 
-            color: '#3498db'
-        },
-        'incubating': { 
-            step: 3, 
-            title: 'Incubating', 
-            message: 'Your yoghurt is incubating for 24 hours to develop perfect flavor.', 
-            icon: 'fa-fire', 
-            color: '#e74c3c'
-        },
-        'ready': { 
-            step: 4, 
-            title: 'Ready for Pickup', 
-            message: 'Your order is ready! Please come to our Ibadan location for pickup.', 
-            icon: 'fa-check-double', 
-            color: '#2ecc71'
-        },
-        'completed': { 
-            step: 5, 
-            title: 'Completed', 
-            message: 'Thank you for choosing CleanBite Empire! Your order has been fulfilled.', 
-            icon: 'fa-flag-checkered', 
-            color: '#95a5a6'
-        },
-        'cancelled': { 
-            step: 1, 
-            title: 'Cancelled', 
-            message: 'This order has been cancelled. Please contact support for more information.', 
-            icon: 'fa-times-circle', 
-            color: '#e74c3c'
-        }
+        'pending-payment': { step: 1, title: 'Order Placed', message: 'Your order has been received. Awaiting payment verification.', icon: 'fa-shopping-cart', color: '#f59e0b' },
+        'preparing':       { step: 2, title: 'Preparing',    message: 'Payment confirmed! Kitchen has started preparing your order.', icon: 'fa-utensils', color: '#3498db' },
+        'incubating':      { step: 3, title: 'Incubating',   message: 'Your yoghurt is incubating for 24 hours to develop perfect flavor.', icon: 'fa-fire', color: '#e74c3c' },
+        'ready':           { step: 4, title: 'Ready for Pickup', message: 'Your order is ready! Please come to our Benin location for pickup.', icon: 'fa-check-double', color: '#2ecc71' },
+        'completed':       { step: 5, title: 'Completed',    message: 'Thank you for choosing CleanBite Empire! Your order has been fulfilled.', icon: 'fa-flag-checkered', color: '#95a5a6' },
+        'cancelled':       { step: 1, title: 'Cancelled',    message: 'This order has been cancelled. Please contact support for more information.', icon: 'fa-times-circle', color: '#e74c3c' }
     };
 
-    const STATUS_SEQUENCE = ['pending-payment', 'preparing', 'incubating', 'ready', 'completed'];
-    
     let currentOrderId = null;
+    let currentOrderKey = null;
     let refreshInterval = null;
-    let firebaseListener = null;
+    let orderListener = null;
 
-    // ==================== HIDE LOADING ====================
     function hideLoading() {
         const overlay = document.getElementById('loadingOverlay');
-        if (overlay) {
-            overlay.style.display = 'none';
-            console.log('✅ Loading hidden');
-        }
+        if (overlay) overlay.style.display = 'none';
     }
-
     function showLoading() {
         const overlay = document.getElementById('loadingOverlay');
-        if (overlay) {
-            overlay.style.display = 'flex';
-        }
+        if (overlay) overlay.style.display = 'flex';
     }
-
-    // Force hide loading after 3 seconds max (emergency)
     setTimeout(hideLoading, 3000);
 
-    // ==================== INITIALIZATION ====================
-    document.addEventListener('DOMContentLoaded', function() {
-        console.log('📍 TRACK.HTML initializing...');
-        
-        // Hide loading after 1 second
-        setTimeout(hideLoading, 1000);
-        
-        // Get order ID from URL
-        const urlParams = new URLSearchParams(window.location.search);
-        const orderIdFromUrl = urlParams.get('order');
-        
-        if (orderIdFromUrl) {
-            document.getElementById('orderIdInput').value = orderIdFromUrl;
-            // Use setTimeout to ensure DOM is ready
-            setTimeout(() => {
-                trackOrder(orderIdFromUrl);
-            }, 500);
-        } else {
-            hideLoading();
-        }
-        
-        setupEventListeners();
-        updateKitchenView();
-    });
+    // ── Look up the order's Firebase push key from the public index ──
+    async function resolveOrderKey(humanId) {
+        const clean = String(humanId || '').trim().replace(/\s+/g, '');
+        if (!clean) return null;
 
-    // ==================== FIXED: Find Order by ID (Async with Promise) ====================
-    function findOrderById(orderId) {
-        return new Promise((resolve) => {
-            console.log('🔍 Searching for order:', orderId);
-            
-            if (!orderId) {
-                resolve(null);
-                return;
-            }
-            
-            const cleanOrderId = orderId.toString().trim().replace(/\s+/g, '');
-            
-            // Try Firebase first
-            database.ref('orders').orderByChild('id').equalTo(cleanOrderId).once('value', (snapshot) => {
-                const data = snapshot.val();
-                
-                if (data) {
-                    // Found in Firebase
-                    const order = Object.values(data)[0];
-                    console.log('✅ Order found in Firebase:', order.id);
-                    resolve(order);
-                } else {
-                    // Try case-insensitive search in Firebase
-                    database.ref('orders').once('value', (snapshot) => {
-                        const allData = snapshot.val();
-                        if (!allData) {
-                            // Fallback to localStorage
-                            resolve(findOrderInLocalStorage(cleanOrderId));
-                            return;
-                        }
-                        
-                        const orders = Object.values(allData);
-                        
-                        // Case-insensitive match
-                        const caseInsensitiveMatch = orders.find(o => 
-                            o.id && o.id.toUpperCase() === cleanOrderId.toUpperCase()
-                        );
-                        
-                        if (caseInsensitiveMatch) {
-                            console.log('✅ Order found (case-insensitive):', caseInsensitiveMatch.id);
-                            resolve(caseInsensitiveMatch);
-                            return;
-                        }
-                        
-                        // Partial match (last 8 chars)
-                        const last8 = cleanOrderId.slice(-8);
-                        const partialMatch = orders.find(o => 
-                            o.id && (o.id.includes(last8) || o.id.slice(-8) === last8)
-                        );
-                        
-                        if (partialMatch) {
-                            console.log('✅ Order found (partial match):', partialMatch.id);
-                            resolve(partialMatch);
-                            return;
-                        }
-                        
-                        // Fallback to localStorage
-                        resolve(findOrderInLocalStorage(cleanOrderId));
-                    });
-                }
-            }).catch(error => {
-                console.error('Firebase error:', error);
-                // Fallback to localStorage on error
-                resolve(findOrderInLocalStorage(cleanOrderId));
-            });
-        });
-    }
-
-    // ==================== Fallback: Search in localStorage ====================
-    function findOrderInLocalStorage(orderId) {
-        console.log('💾 Checking localStorage for:', orderId);
-        
+        // Exact match
         try {
-            // Check individual order
-            const singleOrder = localStorage.getItem(`order_${orderId}`);
-            if (singleOrder) {
-                const order = JSON.parse(singleOrder);
-                console.log('✅ Order found in individual storage:', order.id);
-                return order;
+            const snap = await database.ref('orderLookup/' + clean).get();
+            if (snap.exists()) return snap.val();
+        } catch (e) { /* ignore */ }
+
+        // Case-insensitive fallback across the small index
+        try {
+            const idx = await database.ref('orderLookup').get();
+            if (idx.exists()) {
+                const map = idx.val();
+                const upper = clean.toUpperCase();
+                const match = Object.keys(map).find(k => k.toUpperCase() === upper);
+                if (match) return map[match];
             }
-            
-            // Check orders array
-            const ordersJson = localStorage.getItem('cleanbite_orders');
-            if (ordersJson) {
-                const orders = JSON.parse(ordersJson);
-                
-                // Exact match
-                let found = orders.find(o => o.id === orderId);
-                if (found) return found;
-                
-                // Case-insensitive
-                found = orders.find(o => o.id?.toUpperCase() === orderId.toUpperCase());
-                if (found) return found;
-                
-                // Partial match
-                const last8 = orderId.slice(-8);
-                found = orders.find(o => o.id?.includes(last8) || o.id?.slice(-8) === last8);
-                if (found) return found;
-            }
-        } catch (e) {}
-        
+        } catch (e) { /* ignore */ }
+
         return null;
     }
 
-    // ==================== FIXED: Track Order (Async/Await) ====================
+    async function findOrderById(humanId) {
+        const clean = String(humanId || '').trim().replace(/\s+/g, '');
+        if (!clean) return null;
+
+        const key = await resolveOrderKey(clean);
+        if (key) {
+            try {
+                const snap = await database.ref('orders/' + key).get();
+                if (snap.exists()) return { order: snap.val(), key };
+            } catch (e) { console.warn('Order read failed:', e.code || e.message); }
+        }
+
+        // Local fallback (same-device session)
+        const local = findOrderInLocalStorage(clean);
+        if (local) return { order: local, key: null };
+        return null;
+    }
+
+    function findOrderInLocalStorage(orderId) {
+        try {
+            const single = localStorage.getItem('order_' + orderId);
+            if (single) return JSON.parse(single);
+            const json = localStorage.getItem('cleanbite_orders');
+            if (json) {
+                const orders = JSON.parse(json);
+                let found = orders.find(o => o.id === orderId);
+                if (found) return found;
+                found = orders.find(o => o.id?.toUpperCase() === orderId.toUpperCase());
+                if (found) return found;
+            }
+        } catch (e) {}
+        return null;
+    }
+
     async function trackOrder(orderId) {
         showLoading();
         hideError();
-        
-        if (!orderId) {
-            hideLoading();
-            alert('Please enter your Order ID');
-            return;
-        }
-        
-        const order = await findOrderById(orderId);
-        
-        if (order) {
-            currentOrderId = order.id;
-            displayOrderData(order);
+
+        if (!orderId) { hideLoading(); alert('Please enter your Order ID'); return; }
+
+        const result = await findOrderById(orderId);
+        if (result) {
+            currentOrderId = result.order.id;
+            currentOrderKey = result.key;
+            displayOrderData(result.order);
             document.getElementById('trackingDisplay').style.display = 'block';
             startAutoRefresh();
-            setupFirebaseListener(order.id);
+            setupFirebaseListener();
         } else {
             showError('Order "' + orderId + '" not found. Please check your Order ID.');
         }
-        
         hideLoading();
     }
 
-    // ==================== Real-time Firebase Listener ====================
-    function setupFirebaseListener(orderId) {
-        console.log('👂 Setting up real-time listener for order:', orderId);
-        
-        // Remove existing listener
-        if (firebaseListener) {
-            database.ref('orders').off('child_changed', firebaseListener);
-        }
-        
-        // Listen for changes to this specific order
-        firebaseListener = database.ref('orders').orderByChild('id').equalTo(orderId)
-            .on('child_changed', (snapshot) => {
-                const updatedOrder = snapshot.val();
-                console.log('🔄 Real-time update received:', updatedOrder.status);
-                displayOrderData(updatedOrder);
-                showNotification(`Order status updated to: ${updatedOrder.status}`, 'info');
-            });
+    function setupFirebaseListener() {
+        if (orderListener) { try { orderListener.ref.off('value', orderListener.cb); } catch (e) {} orderListener = null; }
+        if (!currentOrderKey) return;
+
+        const ref = database.ref('orders/' + currentOrderKey);
+        const cb = ref.on('value', (snap) => {
+            if (!snap.exists()) return;
+            const updated = snap.val();
+            displayOrderData(updated);
+            showNotification('Order status updated: ' + updated.status, 'info');
+        });
+        orderListener = { ref, cb };
     }
 
-    // ==================== DISPLAY ORDER DATA ====================
     function displayOrderData(order) {
         document.getElementById('displayOrderId').textContent = order.id;
         document.getElementById('customerName').textContent = order.customerName || 'Customer';
-        
         const amount = order.totalAmount || order.total || 0;
-        document.getElementById('orderAmount').textContent = '₦' + amount.toLocaleString();
+        document.getElementById('orderAmount').textContent = '₦' + Number(amount).toLocaleString();
         document.getElementById('itemCount').textContent = (order.items?.length || 0) + ' items';
-        
         if (order.createdAt) {
-            const orderTime = new Date(order.createdAt);
-            document.getElementById('orderTime').textContent = 
-                orderTime.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            const d = new Date(order.createdAt);
+            document.getElementById('orderTime').textContent = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         }
-        
         updateTimeline(order);
         updateCurrentStatus(order);
         updateETA(order);
         updateKitchenView();
     }
 
-    // ==================== UPDATE TIMELINE ====================
     function updateTimeline(order) {
-        const statusConfig = STATUS_CONFIG[order.status] || STATUS_CONFIG['pending-payment'];
-        const currentStep = statusConfig.step;
-        
+        const cfg = STATUS_CONFIG[order.status] || STATUS_CONFIG['pending-payment'];
+        const currentStep = cfg.step;
         for (let i = 1; i <= 5; i++) {
             const step = document.getElementById('step' + i);
-            if (step) {
-                step.classList.remove('active', 'completed');
-                if (i < currentStep) {
-                    step.classList.add('completed');
-                } else if (i === currentStep) {
-                    step.classList.add('active');
-                }
-            }
+            if (!step) continue;
+            step.classList.remove('active', 'completed');
+            if (i < currentStep) step.classList.add('completed');
+            else if (i === currentStep) step.classList.add('active');
         }
     }
 
-    // ==================== UPDATE CURRENT STATUS ====================
     function updateCurrentStatus(order) {
-        const statusConfig = STATUS_CONFIG[order.status] || STATUS_CONFIG['pending-payment'];
-        
-        let displayTitle = statusConfig.title;
-        let displayMessage = statusConfig.message;
-        
+        const cfg = STATUS_CONFIG[order.status] || STATUS_CONFIG['pending-payment'];
+        let title = cfg.title, msg = cfg.message;
         if (order.paymentStatus === 'pending' && order.status === 'pending-payment') {
-            displayTitle = 'Awaiting Payment Verification';
-            displayMessage = 'Your payment is being verified. The kitchen will start preparation once payment is confirmed.';
+            title = 'Awaiting Payment Verification';
+            msg = 'Your payment is being verified. The kitchen will start preparation once payment is confirmed.';
         }
-        
-        document.getElementById('currentStatusTitle').textContent = displayTitle;
-        document.getElementById('statusMessage').textContent = displayMessage;
+        document.getElementById('currentStatusTitle').textContent = title;
+        document.getElementById('statusMessage').textContent = msg;
     }
 
-    // ==================== UPDATE ETA ====================
     function updateETA(order) {
         const etaTimer = document.getElementById('etaTimer');
         const etaProgress = document.getElementById('etaProgress');
         if (!etaTimer || !etaProgress) return;
-        
-        if (order.status === 'ready') {
-            etaTimer.textContent = 'READY NOW';
-            etaProgress.style.width = '100%';
-            return;
+
+        if (order.status === 'ready') { etaTimer.textContent = 'READY NOW'; etaProgress.style.width = '100%'; return; }
+        if (order.status === 'completed') { etaTimer.textContent = 'COMPLETED'; etaProgress.style.width = '100%'; return; }
+
+        let start;
+        if (order.status === 'pending-payment' && order.createdAt) start = new Date(order.createdAt);
+        else if (order.status === 'preparing' && (order.preparingStarted || order.verifiedAt)) start = new Date(order.preparingStarted || order.verifiedAt);
+        else if (order.status === 'incubating' && order.incubatingStarted) start = new Date(order.incubatingStarted);
+        else start = new Date(order.updatedAt || order.createdAt || Date.now());
+
+        const elapsed = Math.floor((Date.now() - start) / 60000);
+
+        if (order.status === 'pending-payment') { etaTimer.textContent = 'Pending Payment'; etaProgress.style.width = '0%'; }
+        else if (order.status === 'preparing') {
+            const left = Math.max(0, 30 - elapsed);
+            if (left <= 0) { etaTimer.textContent = 'Starting Incubation...'; etaProgress.style.width = '100%'; }
+            else { etaTimer.textContent = left + 'm'; etaProgress.style.width = ((elapsed / 30) * 100) + '%'; }
         }
-        
-        if (order.status === 'completed') {
-            etaTimer.textContent = 'COMPLETED';
-            etaProgress.style.width = '100%';
-            return;
-        }
-        
-        let statusStartTime;
-        if (order.status === 'pending-payment' && order.createdAt) {
-            statusStartTime = new Date(order.createdAt);
-        } else if (order.status === 'preparing' && (order.preparingStarted || order.verifiedAt)) {
-            statusStartTime = new Date(order.preparingStarted || order.verifiedAt);
-        } else if (order.status === 'incubating' && order.incubatingStarted) {
-            statusStartTime = new Date(order.incubatingStarted);
-        } else {
-            statusStartTime = new Date(order.updatedAt || order.createdAt);
-        }
-        
-        const now = new Date();
-        const elapsedMinutes = Math.floor((now - statusStartTime) / (60 * 1000));
-        
-        if (order.status === 'pending-payment') {
-            etaTimer.textContent = 'Pending Payment';
-            etaProgress.style.width = '0%';
-        } else if (order.status === 'preparing') {
-            const minutesLeft = Math.max(0, 30 - elapsedMinutes);
-            if (minutesLeft <= 0) {
-                etaTimer.textContent = 'Starting Incubation...';
-                etaProgress.style.width = '100%';
-            } else {
-                etaTimer.textContent = minutesLeft + 'm';
-                etaProgress.style.width = ((elapsedMinutes / 30) * 100) + '%';
-            }
-        } else if (order.status === 'incubating') {
-            const minutesLeft = Math.max(0, 1380 - elapsedMinutes);
-            if (minutesLeft <= 0) {
-                etaTimer.textContent = 'Ready Soon';
-                etaProgress.style.width = '100%';
-            } else {
-                const hours = Math.floor(minutesLeft / 60);
-                const mins = minutesLeft % 60;
-                etaTimer.textContent = hours + 'h ' + mins + 'm';
-                
-                const totalElapsed = elapsedMinutes + 30;
-                etaProgress.style.width = ((totalElapsed / 1440) * 100) + '%';
+        else if (order.status === 'incubating') {
+            const left = Math.max(0, 1380 - elapsed);
+            if (left <= 0) { etaTimer.textContent = 'Ready Soon'; etaProgress.style.width = '100%'; }
+            else {
+                const h = Math.floor(left / 60), m = left % 60;
+                etaTimer.textContent = h + 'h ' + m + 'm';
+                etaProgress.style.width = (((elapsed + 30) / 1440) * 100) + '%';
             }
         }
     }
 
-    // ==================== UPDATE KITCHEN VIEW ====================
     function updateKitchenView() {
-        database.ref('orders').once('value', (snapshot) => {
-            const data = snapshot.val();
+        database.ref('kitchenFeed').once('value', (snap) => {
+            const data = snap.val();
             if (!data) return;
-            
-            const orders = Object.values(data);
-            
-            document.getElementById('prepCountLive').textContent = 
-                orders.filter(o => o.paymentStatus === 'verified' && o.status === 'preparing').length;
-            document.getElementById('incubatingCountLive').textContent = 
-                orders.filter(o => o.paymentStatus === 'verified' && o.status === 'incubating').length;
-            document.getElementById('readyCountLive').textContent = 
-                orders.filter(o => o.paymentStatus === 'verified' && o.status === 'ready').length;
-        });
+            const feed = Object.values(data);
+            document.getElementById('prepCountLive').textContent = feed.filter(o => o.status === 'preparing').length;
+            document.getElementById('incubatingCountLive').textContent = feed.filter(o => o.status === 'incubating').length;
+            document.getElementById('readyCountLive').textContent = feed.filter(o => o.status === 'ready').length;
+        }).catch(() => {});
     }
 
-    // ==================== EVENT LISTENERS ====================
     function setupEventListeners() {
-        const trackBtn = document.getElementById('trackOrderBtn');
-        const orderInput = document.getElementById('orderIdInput');
-        const retryBtn = document.getElementById('retryButton');
-        
-        if (trackBtn) {
-            trackBtn.addEventListener('click', function() {
-                const orderId = orderInput.value.trim();
-                if (orderId) {
-                    trackOrder(orderId);
-                } else {
-                    alert('Please enter your Order ID');
-                }
-            });
-        }
-        
-        if (orderInput) {
-            orderInput.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    trackBtn.click();
-                }
-            });
-        }
-        
-        if (retryBtn) {
-            retryBtn.addEventListener('click', function() {
-                const orderId = orderInput.value.trim();
-                if (orderId) trackOrder(orderId);
-            });
-        }
-        
+        const btn = document.getElementById('trackOrderBtn');
+        const input = document.getElementById('orderIdInput');
+        const retry = document.getElementById('retryButton');
+
+        if (btn) btn.addEventListener('click', () => {
+            const id = input.value.trim();
+            if (id) trackOrder(id); else alert('Please enter your Order ID');
+        });
+        if (input) input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); btn.click(); }
+        });
+        if (retry) retry.addEventListener('click', () => {
+            const id = input.value.trim();
+            if (id) trackOrder(id);
+        });
+
         document.getElementById('copyOrderIdBtn')?.addEventListener('click', copyOrderId);
         document.getElementById('supportButton')?.addEventListener('click', showSupportModal);
         document.getElementById('closeSupportModal')?.addEventListener('click', hideSupportModal);
     }
 
     function copyOrderId() {
-        const orderId = document.getElementById('displayOrderId').textContent;
-        const copyBtn = document.getElementById('copyOrderIdBtn');
-        
-        navigator.clipboard.writeText(orderId).then(function() {
-            copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
-            copyBtn.classList.add('copied');
-            setTimeout(function() {
-                copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy ID';
-                copyBtn.classList.remove('copied');
-            }, 2000);
-        }).catch(function() {
-            alert('Failed to copy');
-        });
+        const id = document.getElementById('displayOrderId').textContent;
+        const btn = document.getElementById('copyOrderIdBtn');
+        navigator.clipboard.writeText(id).then(() => {
+            btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy"></i> Copy ID'; btn.classList.remove('copied'); }, 2000);
+        }).catch(() => alert('Failed to copy'));
     }
 
-    function showError(message) {
-        const errorEl = document.getElementById('errorMessage');
-        const display = document.getElementById('trackingDisplay');
-        
-        if (errorEl) {
-            errorEl.style.display = 'block';
-            const errorText = errorEl.querySelector('p');
-            if (errorText) {
-                errorText.textContent = message;
-            }
-        }
-        
-        if (display) {
-            display.style.display = 'none';
-        }
+    function showError(msg) {
+        const err = document.getElementById('errorMessage');
+        const disp = document.getElementById('trackingDisplay');
+        if (err) { err.style.display = 'block'; const p = err.querySelector('p'); if (p) p.textContent = msg; }
+        if (disp) disp.style.display = 'none';
     }
-
-    function hideError() {
-        const errorEl = document.getElementById('errorMessage');
-        if (errorEl) {
-            errorEl.style.display = 'none';
-        }
-    }
-
-    function showSupportModal() {
-        document.getElementById('supportModal').style.display = 'flex';
-    }
-
-    function hideSupportModal() {
-        document.getElementById('supportModal').style.display = 'none';
-    }
-
-    function showNotification(message, type = 'info') {
-        // Simple alert for now
-        console.log('🔔', message);
-    }
+    function hideError() { const e = document.getElementById('errorMessage'); if (e) e.style.display = 'none'; }
+    function showSupportModal() { document.getElementById('supportModal').style.display = 'flex'; }
+    function hideSupportModal() { document.getElementById('supportModal').style.display = 'none'; }
+    function showNotification(msg) { console.log('🔔', msg); }
 
     function startAutoRefresh() {
         if (refreshInterval) clearInterval(refreshInterval);
         refreshInterval = setInterval(async () => {
             if (currentOrderId) {
-                const order = await findOrderById(currentOrderId);
-                if (order) displayOrderData(order);
+                const r = await findOrderById(currentOrderId);
+                if (r) { currentOrderKey = r.key || currentOrderKey; displayOrderData(r.order); }
             }
             updateKitchenView();
         }, 5000);
     }
 
-    console.log('📍 FIXED TRACKING PAGE LOADED');
+    document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(hideLoading, 1000);
+        const params = new URLSearchParams(window.location.search);
+        const fromUrl = params.get('order');
+        if (fromUrl) {
+            document.getElementById('orderIdInput').value = fromUrl;
+            setTimeout(() => trackOrder(fromUrl), 500);
+        } else {
+            hideLoading();
+        }
+        setupEventListeners();
+        updateKitchenView();
+    });
     </script>
 </body>
 </html>
-
-
