@@ -3,63 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Share your CleanBite Empire experience. Leave a review and let others know how our premium Nigerian yoghurt honoured your sovereignty. Your voice builds our empire.">
-    <title>Share Your Sovereignty | CleanBite Empire</title>
+    <title>CleanBite Empire | Leave a Review</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-    
     <style>
         :root {
-            --primary: #ffd700;
-            --primary-dark: #e6c200;
+            --primary: #D4AF37;
+            --primary-dark: #b49450;
+            --dark: #0a1a2b;
+            --card: #142435;
+            --text: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.6);
             --success: #2ecc71;
-            --warning: #f39c12;
-            --danger: #e74c3c;
-            --info: #3498db;
-            --dark: #2c3e50;
-            --light: #ecf0f1;
-            --gray: #95a5a6;
-            --white: #ffffff;
-            --shadow: 0 10px 30px rgba(0,0,0,0.1);
-            --border-radius: 16px;
+            --border: rgba(255, 255, 255, 0.1);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
-            color: var(--light);
+            background: var(--dark);
+            color: var(--text);
             min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: center;
-            padding: 40px 20px;
+            align-items: flex-start;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(212, 175, 55, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(212, 175, 55, 0.08), transparent 25%);
         }
 
-        .review-wrapper {
+        .container {
             width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .review-container {
-            width: 100%;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border-radius: 32px;
-            border: 1px solid rgba(255, 215, 0, 0.2);
-            padding: 50px;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
-            animation: fadeIn 0.6s ease;
+            max-width: 600px;
+            margin-top: 40px;
+            animation: fadeIn 0.5s ease;
         }
 
         @keyframes fadeIn {
@@ -69,664 +48,499 @@
 
         .header {
             text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .empire-logo {
-            font-size: 2.8rem;
-            font-weight: 700;
-            color: var(--white);
-            margin-bottom: 15px;
-            letter-spacing: 1px;
-        }
-
-        .empire-logo span {
-            color: var(--primary);
-            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
-        }
-
-        .review-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: rgba(255, 215, 0, 0.1);
-            padding: 8px 20px;
-            border-radius: 40px;
-            margin-bottom: 20px;
-            border: 1px solid rgba(255, 215, 0, 0.3);
-        }
-
-        .review-badge i, .review-badge span {
-            color: var(--primary);
-            font-weight: 600;
-            font-size: 0.9rem;
-            letter-spacing: 1px;
-        }
-
-        .header h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--primary) 0%, #f9c74f 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 15px;
-        }
-
-        .header p {
-            color: var(--gray);
-            font-size: 1.1rem;
-            max-width: 600px;
-            margin: 0 auto;
-            line-height: 1.6;
-        }
-
-        .view-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-            padding: 10px 20px;
-            border-radius: 40px;
-            background: rgba(255, 215, 0, 0.05);
-            border: 1px solid rgba(255, 215, 0, 0.2);
-            transition: all 0.3s ease;
-        }
-
-        .view-link:hover {
-            background: rgba(255, 215, 0, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .review-form {
-            max-width: 800px;
-            margin: 0 auto 50px;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 25px;
-        }
-
-        .form-group {
-            margin-bottom: 25px;
-        }
-
-        .form-group.full-width {
-            grid-column: span 2;
-        }
-
-        label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 10px;
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        input, textarea, select {
-            width: 100%;
-            padding: 16px 20px;
-            background: rgba(255, 255, 255, 0.07);
-            border: 2px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            color: var(--white);
-            font-size: 1rem;
-            transition: all 0.3s;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        input:focus, textarea:focus, select:focus {
-            outline: none;
-            border-color: var(--primary);
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        .rating-group {
-            text-align: center;
-            background: rgba(255, 255, 255, 0.03);
-            padding: 30px;
-            border-radius: 24px;
-            border: 1px solid rgba(255, 215, 0, 0.1);
-            margin-bottom: 25px;
-        }
-
-        .stars-container {
-            display: inline-flex;
-            gap: 15px;
-            font-size: 3.5rem;
-            margin: 20px 0;
-        }
-
-        .star {
-            color: rgba(255, 255, 255, 0.2);
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .star:hover, .star.active {
-            color: var(--primary);
-            transform: scale(1.2);
-        }
-
-        .rating-value {
-            display: inline-block;
-            background: var(--primary);
-            color: var(--dark);
-            padding: 5px 15px;
-            border-radius: 30px;
-            font-weight: 700;
-            margin-top: 10px;
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 18px 30px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: var(--dark);
-            border: none;
-            border-radius: 50px;
-            font-size: 1.2rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .submit-btn:hover:not(:disabled) {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.3);
-        }
-
-        .submit-btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        .thank-you {
-            text-align: center;
-            padding: 60px 20px;
-            display: none;
-            animation: scaleIn 0.5s ease;
-        }
-
-        @keyframes scaleIn {
-            from { transform: scale(0.9); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-
-        .thank-you.show {
-            display: block;
-        }
-
-        .success-icon {
-            width: 100px;
-            height: 100px;
-            background: linear-gradient(135deg, var(--success), #27ae60);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 30px;
-            font-size: 3rem;
-            color: white;
-        }
-
-        .thank-you h2 {
-            font-size: 2.5rem;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 20px;
-        }
-
-        .review-id {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 20px;
-            border-radius: 16px;
-            display: inline-block;
-            margin-top: 20px;
-        }
-
-        .review-id span {
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 1.2rem;
-        }
-
-        .action-buttons {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            margin-top: 40px;
-            flex-wrap: wrap;
-        }
-
-        .action-btn {
-            padding: 15px 35px;
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--light);
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .action-btn.primary {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: var(--dark);
-            border: none;
-        }
-
-        .action-btn:hover {
-            transform: translateY(-3px);
-        }
-
-        .recent-reviews-section {
-            margin-top: 60px;
-            padding: 40px;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 24px;
-            border: 1px solid rgba(255, 215, 0, 0.1);
-        }
-
-        .section-title {
-            text-align: center;
             margin-bottom: 30px;
         }
 
-        .section-title h3 {
-            font-size: 1.8rem;
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .header h1 span { color: var(--primary); }
+        
+        .header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .stars-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .star {
+            font-size: 40px;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .star.active { color: var(--primary); }
+
+        .rating-value {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
             color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .error {
+            display: none;
+            color: #ff8a80;
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+        .error.show { display: block; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            border-radius: 12px;
+            border: none;
+            background: var(--primary);
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #thankYouMessage {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        #thankYouMessage.show { display: block; }
+
+        #thankYouMessage i {
+            font-size: 80px;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+
+        #thankYouMessage h2 {
+            font-size: 1.8rem;
             margin-bottom: 10px;
+        }
+
+        #thankYouMessage p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .review-id-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px dashed var(--border);
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .btn-back:hover { background: rgba(255, 255, 255, 0.1); }
+
+        .recent-reviews {
+            margin-top: 40px;
+        }
+
+        .recent-reviews h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            text-align: center;
+            color: var(--text-muted);
         }
 
         .reviews-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            margin-bottom: 30px;
+            grid-template-columns: 1fr;
+            gap: 15px;
         }
 
         .review-card {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 25px;
-            border-radius: 20px;
-            border-left: 4px solid var(--primary);
-            transition: all 0.3s ease;
-        }
-
-        .review-card:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
         }
 
         .review-stars {
             color: var(--primary);
-            font-size: 1.2rem;
-            margin-bottom: 15px;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
         }
 
         .review-text {
-            color: var(--light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
             font-style: italic;
-            line-height: 1.6;
-            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
         }
 
         .review-author {
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            color: var(--gray);
-            font-size: 0.9rem;
-            flex-wrap: wrap;
-            gap: 10px;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
         }
 
         .author-name {
             display: flex;
             align-items: center;
-            gap: 8px;
-        }
-
-        .author-name i {
+            gap: 6px;
+            font-weight: 600;
             color: var(--primary);
         }
 
-        .error {
-            color: var(--danger);
-            font-size: 0.85rem;
-            margin-top: 5px;
-            display: none;
-        }
-
-        .error.show {
-            display: block;
-        }
-
-        @media (max-width: 992px) {
-            .review-container { padding: 40px 30px; }
-            .form-grid { grid-template-columns: 1fr; }
-            .form-group.full-width { grid-column: span 1; }
-            .header h1 { font-size: 2rem; }
-        }
-
-        @media (max-width: 768px) {
-            body { padding: 20px 15px; }
-            .review-container { padding: 30px 20px; }
-            .stars-container { font-size: 2.5rem; gap: 10px; }
-            .reviews-grid { grid-template-columns: 1fr; }
-            .recent-reviews-section { padding: 30px 20px; }
-        }
     </style>
 </head>
-</head>
 <body>
-    <div class="review-wrapper">
-        <div class="review-container">
-            <div class="header">
-                <div class="empire-logo">Clean<span>Bite</span> Empire</div>
-                <div class="review-badge">
-                    <i class="fas fa-crown"></i>
-                    <span>SOVEREIGN VOICES</span>
+
+<div class="container">
+    <div class="header">
+        <h1>CLEAN<span>BITE</span></h1>
+        <p>Share your experience with us</p>
+    </div>
+
+    <div class="card">
+        <form id="reviewFormElement">
+            <input type="hidden" id="rating" value="5">
+            <input type="hidden" id="orderId" value="">
+
+            <div class="form-group" style="text-align: center; margin-bottom: 10px;">
+                <label>How was your experience?</label>
+                <div class="stars-container">
+                    <span class="star active" data-rating="1">★</span>
+                    <span class="star active" data-rating="2">★</span>
+                    <span class="star active" data-rating="3">★</span>
+                    <span class="star active" data-rating="4">★</span>
+                    <span class="star active" data-rating="5">★</span>
                 </div>
-                <h1>Share Your Sovereignty</h1>
-                <p>Your voice builds our empire. Share how CleanBite honored your sovereignty.</p>
-                <a href="review-dashboard.html" class="view-link">
-                    <i class="fas fa-crown"></i> View Sovereign Testimonials
-                </a>
+                <div class="rating-value" id="ratingValue">5 Stars (Maximum Honor)</div>
             </div>
 
-            <div id="reviewForm" class="review-form">
-                <form id="reviewFormElement">
-                    <input type="hidden" id="orderId" value="">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label><i class="fas fa-user-circle"></i> Your Name *</label>
-                            <input type="text" id="reviewerName" placeholder="Enter your sovereign name" required>
-                            <div class="error" id="nameError">Please enter your name</div>
-                        </div>
-                        <div class="form-group">
-                            <label><i class="fas fa-envelope"></i> Email (Optional)</label>
-                            <input type="email" id="reviewerEmail" placeholder="your@email.com">
-                        </div>
-                    </div>
-
-                    <div class="rating-group">
-                        <label><i class="fas fa-star"></i> Empire Rating *</label>
-                        <div class="stars-container" id="ratingStars">
-                            <span class="star" data-rating="1">☆</span>
-                            <span class="star" data-rating="2">☆</span>
-                            <span class="star" data-rating="3">☆</span>
-                            <span class="star" data-rating="4">☆</span>
-                            <span class="star" data-rating="5">☆</span>
-                        </div>
-                        <input type="hidden" id="rating" value="5">
-                        <div class="rating-value" id="ratingValue">5 Stars (Maximum Honor)</div>
-                        <div class="error" id="ratingError">Please honor us with your rating</div>
-                    </div>
-
-                    <div class="form-group full-width">
-                        <label><i class="fas fa-comment-alt"></i> Your Experience *</label>
-                        <textarea id="reviewComment" placeholder="How did CleanBite honor your sovereignty? Share the details of your experience..." required></textarea>
-                        <div class="error" id="commentError">Please share your sovereign experience</div>
-                    </div>
-
-                    <div class="form-group full-width">
-                        <label><i class="fas fa-map-marked-alt"></i> Empire Territory (Optional)</label>
-                        <input type="text" id="reviewerLocation" placeholder="e.g., Lagos, Abuja, Ibadan">
-                    </div>
-
-                    <button type="submit" class="submit-btn" id="submitBtn">
-                        <i class="fas fa-paper-plane"></i> Submit to Empire Archives
-                    </button>
-                </form>
+            <div class="form-group">
+                <label for="reviewerName">Your Name *</label>
+                <input type="text" id="reviewerName" placeholder="e.g. John Doe" required>
+                <div class="error" id="nameError">Please enter your name.</div>
             </div>
 
-            <div id="thankYouMessage" class="thank-you">
-                <div class="success-icon"><i class="fas fa-check"></i></div>
-                <h2>Sovereignty Recorded!</h2>
-                <p>Your testimonial has been added to the Empire Archives. Thank you for honoring the CleanBite covenant.</p>
-                <div class="review-id">Testimonial ID: <span id="reviewIdDisplay">CB-REV-000000</span></div>
-                <div class="action-buttons">
-                    <a href="index.html" class="action-btn"><i class="fas fa-home"></i> Return to Empire</a>
-                    <a href="review-dashboard.html" class="action-btn primary"><i class="fas fa-crown"></i> View All Testimonials</a>
-                </div>
+            <div class="form-group">
+                <label for="reviewerEmail">Email Address (Optional)</label>
+                <input type="email" id="reviewerEmail" placeholder="your@email.com">
             </div>
 
-            <div class="recent-reviews-section">
-                <div class="section-title">
-                    <h3><i class="fas fa-comments"></i> Recent Sovereign Voices</h3>
-                    <p>Hear from fellow patrons who honored the CleanBite covenant</p>
-                </div>
-                <div class="reviews-grid" id="recentReviewsGrid">
-                    <p style="color: var(--gray); text-align: center; grid-column: 1/-1;">Loading testimonials...</p>
-                </div>
-                <div class="view-all-link" style="text-align: center;">
-                    <a href="review-dashboard.html" style="display: inline-flex; align-items: center; gap: 8px; color: var(--primary); text-decoration: none;">
-                        <i class="fas fa-crown"></i> View All Testimonials <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
+            <div class="form-group">
+                <label for="reviewerLocation">Location (Optional)</label>
+                <input type="text" id="reviewerLocation" placeholder="e.g. Benin City">
             </div>
+
+            <div class="form-group">
+                <label for="reviewComment">Your Review *</label>
+                <textarea id="reviewComment" rows="4" placeholder="Tell us what you loved about the yoghurt..." required></textarea>
+                <div class="error" id="commentError">Please write a review.</div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+                <i class="fas fa-paper-plane"></i> Submit Review
+            </button>
+        </form>
+
+        <div id="thankYouMessage">
+            <i class="fas fa-check-circle"></i>
+            <h2>Thank You!</h2>
+            <p>Your review has been successfully submitted to the Empire.</p>
+            <div class="review-id-box" id="reviewIdDisplay">CB-REV-000000</div>
+            <a href="reviews.html" class="btn-back"><i class="fas fa-arrow-left"></i> View All Reviews</a>
         </div>
     </div>
 
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <div class="recent-reviews">
+        <h3>Recent Reviews</h3>
+        <div class="reviews-grid" id="recentReviewsGrid">
+            <p style="color: var(--text-muted); text-align: center;">Loading reviews...</p>
+        </div>
+    </div>
+</div>
 
-    <script>
-        const firebaseConfig = {
-            apiKey: "AIzaSyC1WaO1WE-LFayAqLeql0BP5vD8bddgUuE",
-            authDomain: "cleanbite-empire.firebaseapp.com",
-            databaseURL: "https://cleanbite-empire-default-rtdb.firebaseio.com",
-            projectId: "cleanbite-empire",
-            storageBucket: "cleanbite-empire.firebasestorage.app",
-            messagingSenderId: "733995841314",
-            appId: "1:733995841314:web:d82f5452f1fff0fdfad77b"
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyC1WaO1WE-LFayAqLeql0BP5vD8bddgUuE",
+        authDomain: "cleanbite-empire.firebaseapp.com",
+        databaseURL: "https://cleanbite-empire-default-rtdb.firebaseio.com",
+        projectId: "cleanbite-empire",
+        storageBucket: "cleanbite-empire.firebasestorage.app",
+        messagingSenderId: "733995841314",
+        appId: "1:733995841314:web:d82f5452f1fff0fdfad77b"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+    const auth = firebase.auth();
+    auth.signInAnonymously().catch(e => console.error('Anon auth failed:', e.code, e.message));
+
+    const reviewFormElement = document.getElementById('reviewFormElement');
+    const thankYouMessage = document.getElementById('thankYouMessage');
+    const reviewIdDisplay = document.getElementById('reviewIdDisplay');
+    const stars = document.querySelectorAll('.star');
+    const ratingInput = document.getElementById('rating');
+    const ratingValue = document.getElementById('ratingValue');
+    const submitBtn = document.getElementById('submitBtn');
+    const recentReviewsGrid = document.getElementById('recentReviewsGrid');
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const orderId = urlParams.get('order') || '';
+    if (orderId) document.getElementById('orderId').value = orderId;
+
+    function generateReviewId() {
+        const ts = Date.now().toString().slice(-6);
+        const rnd = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+        return `CB-REV-${ts}-${rnd}`;
+    }
+
+    function setRating(rating) {
+        ratingInput.value = rating;
+        ratingValue.textContent = rating === 5 ? '5 Stars (Maximum Honor)' :
+                                 rating === 4 ? '4 Stars (Great Honor)' :
+                                 rating === 3 ? '3 Stars (Good Honor)' :
+                                 rating === 2 ? '2 Stars (Partial Honor)' : '1 Star (Needs Honor)';
+        stars.forEach((star, i) => {
+            if (i < rating) { star.textContent = '★'; star.classList.add('active'); }
+            else { star.textContent = '☆'; star.classList.remove('active'); }
+        });
+    }
+    setRating(5);
+
+    stars.forEach(star => {
+        star.addEventListener('click', () => setRating(parseInt(star.dataset.rating)));
+        star.addEventListener('mouseover', () => {
+            const r = parseInt(star.dataset.rating);
+            stars.forEach((s, i) => s.style.color = i < r ? '#ffd700' : 'rgba(255,255,255,0.2)');
+        });
+        star.addEventListener('mouseout', () => {
+            const cur = parseInt(ratingInput.value);
+            stars.forEach((s, i) => s.style.color = i < cur ? '#ffd700' : 'rgba(255,255,255,0.2)');
+        });
+    });
+
+    function validateForm() {
+        let ok = true;
+        document.querySelectorAll('.error').forEach(e => e.classList.remove('show'));
+        if (!document.getElementById('reviewerName').value.trim()) { document.getElementById('nameError').classList.add('show'); ok = false; }
+        if (!document.getElementById('reviewComment').value.trim()) { document.getElementById('commentError').classList.add('show'); ok = false; }
+        return ok;
+    }
+
+    function saveToLocalStorage(review) {
+        try {
+            const existing = JSON.parse(localStorage.getItem('cleanbite_reviews') || '[]');
+            existing.push(review);
+            localStorage.setItem('cleanbite_reviews', JSON.stringify(existing));
+            return true;
+        } catch (e) { return false; }
+    }
+
+    async function saveToFirebase(review) {
+        try {
+            if (!auth.currentUser) {
+                await new Promise(resolve => {
+                    const unsub = auth.onAuthStateChanged(u => { if (u) { unsub(); resolve(); } });
+                    setTimeout(() => { try { unsub(); } catch (e) {} resolve(); }, 5000);
+                });
+            }
+            review.authUid = auth.currentUser ? auth.currentUser.uid : null;
+            await database.ref(`reviews/${review.id}`).set(review);
+            return true;
+        } catch (e) {
+            console.error('Firebase save error:', e.code || e.message);
+            return false;
+        }
+    }
+
+    function loadRecentReviews() {
+        database.ref('reviews').limitToLast(3).once('value', (snap) => {
+            const data = snap.val();
+            if (data) {
+                const reviews = Object.keys(data).map(k => ({ id: k, ...data[k] })).sort((a, b) => new Date(b.date) - new Date(a.date));
+                displayReviews(reviews.slice(0, 3));
+            } else {
+                loadRecentReviewsFromLocalStorage();
+            }
+        }).catch(() => loadRecentReviewsFromLocalStorage());
+    }
+
+    function loadRecentReviewsFromLocalStorage() {
+        try {
+            const stored = localStorage.getItem('cleanbite_reviews');
+            if (stored) {
+                const reviews = JSON.parse(stored).sort((a, b) => new Date(b.date) - new Date(a.date));
+                displayReviews(reviews.slice(0, 3));
+            } else {
+                recentReviewsGrid.innerHTML = '<p style="color: var(--text-muted); text-align: center; grid-column: 1/-1;">No reviews yet. Be the first!</p>';
+            }
+        } catch (e) { console.error(e); }
+    }
+
+    function displayReviews(reviews) {
+        if (!reviews || reviews.length === 0) {
+            recentReviewsGrid.innerHTML = '<p style="color: var(--text-muted); text-align: center; grid-column: 1/-1;">No reviews yet. Be the first!</p>';
+            return;
+        }
+        recentReviewsGrid.innerHTML = '';
+        reviews.forEach(review => {
+            let starsHtml = '';
+            for (let i = 1; i <= 5; i++) starsHtml += i <= review.rating ? '★' : '☆';
+            const comment = (review.comment || '').length > 120 ? (review.comment || '').substring(0, 120) + '...' : (review.comment || '');
+            const date = new Date(review.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            card.innerHTML = `
+                <div class="review-stars">${starsHtml}</div>
+                <div class="review-text">"${escapeHtml(comment)}"</div>
+                <div class="review-author">
+                    <span class="author-name"><i class="fas fa-user-circle"></i> ${escapeHtml(review.name)}${review.location ? ` · ${escapeHtml(review.location)}` : ''}</span>
+                    <span class="review-date">${date}</span>
+                </div>
+            `;
+            recentReviewsGrid.appendChild(card);
+        });
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
+    }
+
+    reviewFormElement.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!validateForm()) return;
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Archiving...';
+
+        const review = {
+            id: generateReviewId(),
+            orderId: orderId || undefined,
+            name: document.getElementById('reviewerName').value.trim(),
+            email: document.getElementById('reviewerEmail').value.trim() || undefined,
+            rating: parseInt(ratingInput.value),
+            comment: document.getElementById('reviewComment').value.trim(),
+            location: document.getElementById('reviewerLocation').value.trim() || undefined,
+            date: new Date().toISOString(),
+            createdAt: new Date().toISOString(),
+            approved: true,
+            helpful: 0,
+            chefPick: false
         };
 
-        firebase.initializeApp(firebaseConfig);
-        const database = firebase.database();
-        const auth = firebase.auth();
-        auth.signInAnonymously().catch(e => console.error('Anon auth failed:', e.code, e.message));
+        const ok = await saveToFirebase(review);
+        saveToLocalStorage(review);
 
-        const reviewFormElement = document.getElementById('reviewFormElement');
-        const thankYouMessage = document.getElementById('thankYouMessage');
-        const reviewIdDisplay = document.getElementById('reviewIdDisplay');
-        const stars = document.querySelectorAll('.star');
-        const ratingInput = document.getElementById('rating');
-        const ratingValue = document.getElementById('ratingValue');
-        const submitBtn = document.getElementById('submitBtn');
-        const recentReviewsGrid = document.getElementById('recentReviewsGrid');
-
-        const urlParams = new URLSearchParams(window.location.search);
-        const orderId = urlParams.get('order') || '';
-        document.getElementById('orderId').value = orderId;
-
-        function generateReviewId() {
-            const ts = Date.now().toString().slice(-6);
-            const rnd = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
-            return `CB-REV-${ts}-${rnd}`;
-        }
-
-        function setRating(rating) {
-            ratingInput.value = rating;
-            ratingValue.textContent = rating === 5 ? '5 Stars (Maximum Honor)' :
-                                     rating === 4 ? '4 Stars (Great Honor)' :
-                                     rating === 3 ? '3 Stars (Good Honor)' :
-                                     rating === 2 ? '2 Stars (Partial Honor)' : '1 Star (Needs Honor)';
-            stars.forEach((star, i) => {
-                if (i < rating) { star.textContent = '★'; star.classList.add('active'); }
-                else { star.textContent = '☆'; star.classList.remove('active'); }
-            });
-        }
-        setRating(5);
-
-        stars.forEach(star => {
-            star.addEventListener('click', () => setRating(parseInt(star.dataset.rating)));
-            star.addEventListener('mouseover', () => {
-                const r = parseInt(star.dataset.rating);
-                stars.forEach((s, i) => s.style.color = i < r ? '#ffd700' : 'rgba(255,255,255,0.2)');
-            });
-            star.addEventListener('mouseout', () => {
-                const cur = parseInt(ratingInput.value);
-                stars.forEach((s, i) => s.style.color = i < cur ? '#ffd700' : 'rgba(255,255,255,0.2)');
-            });
-        });
-
-        function validateForm() {
-            let ok = true;
-            document.querySelectorAll('.error').forEach(e => e.classList.remove('show'));
-            if (!document.getElementById('reviewerName').value.trim()) { document.getElementById('nameError').classList.add('show'); ok = false; }
-            if (!document.getElementById('reviewComment').value.trim()) { document.getElementById('commentError').classList.add('show'); ok = false; }
-            return ok;
-        }
-
-        function saveToLocalStorage(review) {
-            try {
-                const existing = JSON.parse(localStorage.getItem('cleanbite_reviews') || '[]');
-                existing.push(review);
-                localStorage.setItem('cleanbite_reviews', JSON.stringify(existing));
-                return true;
-            } catch (e) { return false; }
-        }
-
-        async function saveToFirebase(review) {
-            try {
-                if (!auth.currentUser) {
-                    await new Promise(resolve => {
-                        const unsub = auth.onAuthStateChanged(u => { if (u) { unsub(); resolve(); } });
-                        setTimeout(() => { try { unsub(); } catch (e) {} resolve(); }, 5000);
-                    });
-                }
-                review.authUid = auth.currentUser ? auth.currentUser.uid : null;
-                await database.ref(`reviews/${review.id}`).set(review);
-                return true;
-            } catch (e) {
-                console.error('Firebase save error:', e.code || e.message);
-                return false;
-            }
-        }
-
-        function loadRecentReviews() {
-            database.ref('reviews').limitToLast(3).once('value', (snap) => {
-                const data = snap.val();
-                if (data) {
-                    const reviews = Object.keys(data).map(k => ({ id: k, ...data[k] })).sort((a, b) => new Date(b.date) - new Date(a.date));
-                    displayReviews(reviews.slice(0, 3));
-                } else {
-                    loadRecentReviewsFromLocalStorage();
-                }
-            }).catch(() => loadRecentReviewsFromLocalStorage());
-        }
-
-        function loadRecentReviewsFromLocalStorage() {
-            try {
-                const stored = localStorage.getItem('cleanbite_reviews');
-                if (stored) {
-                    const reviews = JSON.parse(stored).sort((a, b) => new Date(b.date) - new Date(a.date));
-                    displayReviews(reviews.slice(0, 3));
-                } else {
-                    recentReviewsGrid.innerHTML = '<p style="color: var(--gray); text-align: center; grid-column: 1/-1;">No reviews yet. Be the first!</p>';
-                }
-            } catch (e) { console.error(e); }
-        }
-
-        function displayReviews(reviews) {
-            if (!reviews || reviews.length === 0) {
-                recentReviewsGrid.innerHTML = '<p style="color: var(--gray); text-align: center; grid-column: 1/-1;">No reviews yet. Be the first!</p>';
-                return;
-            }
-            recentReviewsGrid.innerHTML = '';
-            reviews.forEach(review => {
-                let starsHtml = '';
-                for (let i = 1; i <= 5; i++) starsHtml += i <= review.rating ? '★' : '☆';
-                const comment = (review.comment || '').length > 120 ? (review.comment || '').substring(0, 120) + '...' : (review.comment || '');
-                const date = new Date(review.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-                const card = document.createElement('div');
-                card.className = 'review-card';
-                card.innerHTML = `
-                    <div class="review-stars">${starsHtml}</div>
-                    <div class="review-text">"${escapeHtml(comment)}"</div>
-                    <div class="review-author">
-                        <span class="author-name"><i class="fas fa-user-circle"></i> ${escapeHtml(review.name)}${review.location ? ` · ${escapeHtml(review.location)}` : ''}</span>
-                        <span class="review-date">${date}</span>
-                    </div>
-                `;
-                recentReviewsGrid.appendChild(card);
-            });
-        }
-
-        function escapeHtml(str) {
-            if (!str) return '';
-            return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
-        }
-
-        reviewFormElement.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!validateForm()) return;
-
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Archiving...';
-
-            const review = {
-                id: generateReviewId(),
-                orderId: orderId || undefined,
-                name: document.getElementById('reviewerName').value.trim(),
-                email: document.getElementById('reviewerEmail').value.trim() || undefined,
-                rating: parseInt(ratingInput.value),
-                comment: document.getElementById('reviewComment').value.trim(),
-                location: document.getElementById('reviewerLocation').value.trim() || undefined,
-                date: new Date().toISOString(),
-                createdAt: new Date().toISOString(),
-                approved: true,
-                helpful: 0,
-                chefPick: false
-            };
-
-            const ok = await saveToFirebase(review);
-            saveToLocalStorage(review);
-
-            if (ok) {
-                reviewFormElement.style.display = 'none';
-                thankYouMessage.classList.add('show');
-                reviewIdDisplay.textContent = review.id;
-                loadRecentReviews();
-            } else {
-                // Even if Firebase failed, show success since we saved locally
-                reviewFormElement.style.display = 'none';
-                thankYouMessage.classList.add('show');
-                reviewIdDisplay.textContent = review.id;
-                const warning = document.createElement('div');
-                warning.style.cssText = 'background: #fff3cd; color: #856404; padding: 1rem; border-radius: 8px; margin-top: 1rem; text-align: center;';
-                warning.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Review saved locally. Will sync when connection returns.';
-                thankYouMessage.appendChild(warning);
-                loadRecentReviews();
-            }
-        });
-
-        document.addEventListener('DOMContentLoaded', () => {
+        if (ok) {
+            reviewFormElement.style.display = 'none';
+            thankYouMessage.classList.add('show');
+            reviewIdDisplay.textContent = review.id;
             loadRecentReviews();
-            document.getElementById('reviewerName').focus();
-        });
-    </script>
+        } else {
+            reviewFormElement.style.display = 'none';
+            thankYouMessage.classList.add('show');
+            reviewIdDisplay.textContent = review.id;
+            const warning = document.createElement('div');
+            warning.style.cssText = 'background: #fff3cd; color: #856404; padding: 1rem; border-radius: 8px; margin-top: 1rem; text-align: center;';
+            warning.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Review saved locally. Will sync when connection returns.';
+            thankYouMessage.appendChild(warning);
+            loadRecentReviews();
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        loadRecentReviews();
+        document.getElementById('reviewerName').focus();
+    });
+</script>
 </body>
 </html>
