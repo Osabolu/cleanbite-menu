@@ -745,16 +745,15 @@ body{padding-bottom:96px;overflow-x:hidden}
 </div>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script>
 const firebaseConfig={apiKey:"AIzaSyC1WaO1WE-LFayAqLeql0BP5vD8bddgUuE",authDomain:"cleanbite-empire.firebaseapp.com",databaseURL:"https://cleanbite-empire-default-rtdb.firebaseio.com",projectId:"cleanbite-empire",storageBucket:"cleanbite-empire.firebasestorage.app",messagingSenderId:"733995841314",appId:"1:733995841314:web:d82f5452f1fff0fdfad77b"};
 firebase.initializeApp(firebaseConfig);
 const database=firebase.database();
 
-
 /* ==================== FIREBASE ADMIN AUTH ==================== */
-
 const auth = firebase.auth();
 const ADMIN_UID = 'dhMDwR34qKYJSs6I9SNY1XDPBFp2';
 
@@ -773,8 +772,7 @@ async function handleLogin(e) {
     e.preventDefault();
     hideLoginError();
 
-    const email = (document.getElementById('loginEmail')?.value || '')
-        .trim().toLowerCase();
+    const email = (document.getElementById('loginEmail')?.value || '').trim().toLowerCase();
     const password = document.getElementById('loginPassword')?.value || '';
     const btn = document.getElementById('loginSubmitBtn');
 
@@ -802,17 +800,10 @@ async function handleLogin(e) {
 
     } catch (error) {
         console.error('Admin sign-in failed:', error);
-
         let message = 'Sign-in failed. Check your email and password.';
-
-        if (error.code === 'auth/network-request-failed') {
-            message = 'Network connection failed.';
-        } else if (error.message?.includes('not authorised')) {
-            message = error.message;
-        }
-
+        if (error.code === 'auth/network-request-failed') message = 'Network connection failed.';
+        else if (error.message?.includes('not authorised')) message = error.message;
         showLoginError(message);
-
     } finally {
         if (btn) {
             btn.disabled = false;
@@ -826,16 +817,12 @@ async function handleLogin(e) {
 function unlockApp(email) {
     const login = document.getElementById('loginScreen');
     const app = document.getElementById('adminApp');
-
     if (login) login.style.display = 'none';
     if (app) app.classList.add('authed');
 
     const navName = document.getElementById('navUserName');
     if (navName) {
-        navName.textContent = (email || 'Admin')
-            .split('@')[0]
-            .replace(/[._-]/g, ' ')
-            .replace(/\b\w/g, c => c.toUpperCase());
+        navName.textContent = (email || 'Admin').split('@')[0].replace(/[._-]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     }
 
     if (!window.__adminBooted) {
@@ -846,19 +833,11 @@ function unlockApp(email) {
 
 async function lockApp() {
     window.__adminBooted = false;
-
-    try {
-        await auth.signOut();
-    } catch (error) {
-        console.error('Sign-out failed:', error);
-    }
-
+    try { await auth.signOut(); } catch (error) { console.error('Sign-out failed:', error); }
     document.getElementById('loginScreen')?.style.setProperty('display', 'flex');
     document.getElementById('adminApp')?.classList.remove('authed');
-
     const field = document.getElementById('loginPassword');
     if (field) field.value = '';
-
     hideLoginError();
 }
 
@@ -867,30 +846,26 @@ auth.onAuthStateChanged(user => {
         unlockApp(user.email || 'Admin');
         return;
     }
-
     window.__adminBooted = false;
-
-    if (user && user.uid !== ADMIN_UID) {
-        auth.signOut();
-    }
-
+    if (user && user.uid !== ADMIN_UID) auth.signOut();
     document.getElementById('loginScreen')?.style.setProperty('display', 'flex');
     document.getElementById('adminApp')?.classList.remove('authed');
 });
 
 /* ==================== EXISTING ADMIN STARTUP ==================== */
-
 function bootAdminApp() {
     initAudio();
     initBroadcastSystem();
     loadDashboardContent();
     initTabs();
     loadOrdersFromFirebase();
+    initOrderNotifications(); // Replaces checkForNewOrders
     checkOrderProgressions();
     setTimeout(archiveCancelledOrders, 3000);
+    setInterval(checkOrderProgressions, 60 * 1000);
+    setInterval(archiveCancelledOrders, 60 * 1000);
     console.log('✅ Admin Dashboard Ready');
 }
-
 
 /* GLOBALS */
 let allOrders=[];let archivedOrders=[];let allCustomers=new Map();let currentVerificationOrder=null;let currentStatusOrder=null;let broadcastChannel=null;let audioCtx=null;let activeTab='dashboard';let lastArchivedCount=0;
@@ -936,11 +911,64 @@ function broadcastToOrderPage(type,message,orderId,customerName){const activity=
 function getBroadcastIcon(t){const i={payment_verified:'fa-check-circle',payment_rejected:'fa-times-circle',order_created:'fa-cart-plus',status_change:'fa-sync-alt',order_completed:'fa-flag-checkered',order_archived:'fa-box-archive'};return i[t]||'fa-bell'}
 function getBroadcastColor(t){const c={payment_verified:'#2ecc71',payment_rejected:'#e74c3c',order_created:'#9b59b6',status_change:'#3498db',order_completed:'#3498db',order_archived:'#8b5cf6'};return c[t]||'#95a5a6'}
 
-function checkForNewOrders(){if(allOrders.length>lastOrderCount){allOrders.slice(lastOrderCount).forEach(order=>{if(order.paymentStatus==='pending'&&order.status==='pending-payment'){playNotificationSound();showNotification(`💰 New order from ${order.customerName||'Customer'}`,'warning');addActivityToFeed({...})}})}lastOrderCount=allOrders.length}
+/* MIRROR HELPERS */
+window.writeOrderUpdate = async function(firebaseKey, orderChanges) {
+    const updates = {};
+    for (const k in orderChanges) {
+        updates[`orders/${firebaseKey}/${k}`] = orderChanges[k];
+    }
+    const mirrorKeys = ['status', 'paymentStatus', 'updatedAt', 'verifiedAt', 'rejectedAt', 'completedAt', 'cancelledAt'];
+    for (let i = 0; i < mirrorKeys.length; i++) {
+        const k = mirrorKeys[i];
+        if (k in orderChanges) updates[`kitchenFeed/${firebaseKey}/${k}`] = orderChanges[k];
+    }
+    await database.ref().update(updates);
+};
+
+window.deleteOrderEverywhere = async function(firebaseKey) {
+    const updates = {};
+    updates[`orders/${firebaseKey}`] = null;
+    updates[`kitchenFeed/${firebaseKey}`] = null;
+    await database.ref().update(updates);
+};
+
 function processCustomers(){allCustomers.clear();allOrders.forEach(order=>{if(!order.customerPhone)return;const key=order.customerPhone;if(!allCustomers.has(key))allCustomers.set(key,{name:order.customerName||'Unknown',phone:order.customerPhone,email:order.customerEmail||'N/A',totalOrders:0,totalSpent:0,orders:[],lastOrder:null,firstOrder:null,smsConsent:order.smsConsent!==false});const c=allCustomers.get(key);c.totalOrders++;c.totalSpent+=order.total||order.totalAmount||0;c.orders.push({id:order.id,date:order.createdAt||order.timestamp,amount:order.total||order.totalAmount,status:order.status,paymentStatus:order.paymentStatus,items:order.items||[],deliveryNotes:order.deliveryNotes||null});const d=new Date(order.createdAt||order.timestamp||0);if(!c.firstOrder||d<new Date(c.firstOrder))c.firstOrder=order.createdAt||order.timestamp;if(!c.lastOrder||d>new Date(c.lastOrder))c.lastOrder=order.createdAt||order.timestamp})}
-let lastOrderCount=0;
-function checkForNewOrders(){if(allOrders.length>lastOrderCount){allOrders.slice(lastOrderCount).forEach(order=>{if(order.paymentStatus==='pending'&&order.status==='pending-payment'){playNotificationSound();showNotification(`💰 New order from ${order.customerName||'Customer'}`,'warning');addActivityToFeed({message:`🛒 New order ${order.id.slice(-8)} from ${order.customerName||'Customer'}`,orderId:order.id,customerName:order.customerName,icon:'fa-cart-plus',color:'#9b59b6'})}})}lastOrderCount=allOrders.length}
+
+function initOrderNotifications() {
+    let booted = false;
+    database.ref('orders').on('child_added', function(snapshot) {
+        if (!booted) return;
+        const order = snapshot.val();
+        if (order && order.paymentStatus === 'pending' && order.status === 'pending-payment') {
+            playNotificationSound();
+            showNotification(`💰 New order from ${order.customerName || 'Customer'} — ₦${(order.total || 0).toLocaleString()}`, 'warning');
+            addActivityToFeed({
+                message: `🛒 New order ${String(order.id || '').slice(-8)} from ${order.customerName || 'Customer'}`,
+                orderId: order.id, customerName: order.customerName,
+                icon: 'fa-cart-plus', color: '#9b59b6'
+            });
+        }
+    });
+    setTimeout(function() { booted = true; }, 1500);
+}
+
 function addActivityToFeed(activity){const feed=document.getElementById('activityFeed');if(!feed)return;const el=document.createElement('div');el.className='activity-item';el.style.borderLeftColor=activity.color||'#3498db';el.innerHTML=`<div class="activity-icon" style="color:${activity.color||'#3498db'};"><i class="fas ${activity.icon||'fa-bell'}"></i></div><div class="activity-content"><div class="activity-message">${activity.message}</div><div class="activity-time"><i class="far fa-clock"></i> Just now ${activity.customerName?`<span class="activity-customer"><i class="fas fa-user"></i> ${activity.customerName}</span>`:''}${activity.orderId?`<span class="activity-order"><i class="fas fa-hashtag"></i> ${activity.orderId.slice(-8)}</span>`:''}</div></div>`;if(feed.firstChild)feed.insertBefore(el,feed.firstChild);else feed.appendChild(el);while(feed.children.length>30)feed.removeChild(feed.lastChild)}
+
+function loadOrdersFromFirebase(){
+    database.ref('orders').on('value',snapshot=>{
+        const data=snapshot.val();
+        allOrders=data?Object.keys(data).map(key=>({...data[key],firebaseKey:key})):[];
+        window.allOrders = allOrders; // Bridge for window scoped functions
+        processCustomers();
+        updateAllDisplays();
+    });
+    database.ref('cancelled_orders_archive').on('value',snapshot=>{
+        const data=snapshot.val();
+        archivedOrders=data?Object.keys(data).map(key=>({...data[key],archiveKey:key})):[];
+        updateArchivedOrders();
+        updateSidebarBadges();
+    });
+}
 
 async function archiveCancelledOrders(){
 const now=Date.now();
@@ -951,14 +979,13 @@ for(const order of candidates){
 try{
 const t=order.cancelledAt||order.rejectedAt||order.updatedAt||order.createdAt;
 await database.ref(`cancelled_orders_archive/${order.firebaseKey}`).set({...order,archivedAt:new Date().toISOString(),deletedFromActiveAt:new Date().toISOString(),originalCancelledAt:t,retentionHours:24});
-await database.ref(`orders/${order.firebaseKey}`).remove();
+await window.deleteOrderEverywhere(order.firebaseKey);
 count++;
 addActivityToFeed({message:`📦 Cancelled order ${order.id.slice(-8)} archived & removed after 24h`,orderId:order.id,customerName:order.customerName,icon:'fa-box-archive',color:'#8b5cf6'});
 }catch(e){console.error('Archive failed',order.id,e)}
 }
 if(count>0)showNotification(`${count} cancelled order(s) archived after 24h`,'info');
 }
-setInterval(archiveCancelledOrders,60*1000);
 
 function updateArchivedOrders(){const container=document.getElementById('archivedOrdersList');if(!container)return;const f=document.getElementById('archivedMonthFilter')?.value;let list=[...archivedOrders];if(f&&f!=='all'){const[y,m]=f.split('-');list=list.filter(o=>{const d=new Date(o.archivedAt||o.originalCancelledAt);return d.getFullYear()==y&&(d.getMonth()+1)==m})}list.sort((a,b)=>new Date(b.archivedAt)-new Date(a.archivedAt));const c=document.getElementById('archivedCount');if(c)c.textContent=list.length;const b=document.getElementById('archivedBadge');if(b)b.textContent=archivedOrders.length;if(list.length===0){container.innerHTML=`<div class="empty-queue"><i class="fas fa-box-archive"></i><p>No archived cancelled orders yet</p><span style="color:var(--gray);">Orders cancelled &gt;24h ago appear here</span></div>`;return}container.innerHTML=list.map(renderArchivedCard).join('')}
 
@@ -995,21 +1022,135 @@ function applyFilters(){updateAllDisplays()}
 function resetFilters(){document.getElementById('mainFilter').value='all';document.getElementById('dateFilter').value='all';document.getElementById('searchInput').value='';document.getElementById('customerSearch').value='';document.getElementById('customerStatusFilter').value='all';document.getElementById('customerOrdersFilter').value='all';updateAllDisplays()}
 
 window.openVerifyModal=function(orderId){const o=allOrders.find(x=>x.id===orderId);if(!o)return;currentVerificationOrder=orderId;document.getElementById('verifyOrderId').textContent=o.id;document.getElementById('verifyCustomerName').textContent=o.customerName||'Customer';document.getElementById('verifyAmount').textContent=`₦${(o.total||o.totalAmount||0).toLocaleString()}`;document.getElementById('verifyMethod').textContent=o.paymentMethod||'Bank Transfer';document.getElementById('verificationNotes').value='';document.getElementById('verifyModal').classList.add('active')};
-document.getElementById('confirmVerification')?.addEventListener('click',function(){const btn=this;if(!currentVerificationOrder)return;const o=allOrders.find(x=>x.id===currentVerificationOrder);if(!o||!o.firebaseKey){showNotification('Order not found','error');closeModal('verifyModal');return}const orig=btn.innerHTML;btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Verifying...';const t=setTimeout(()=>{btn.disabled=false;btn.innerHTML=orig;showNotification('Verification timed out','warning')},5000);database.ref(`orders/${o.firebaseKey}`).update({paymentStatus:'verified',status:'preparing',verifiedAt:new Date().toISOString(),updatedAt:new Date().toISOString(),preparingStarted:new Date().toISOString()}).then(()=>{clearTimeout(t);playApprovalSound();const msg=`💰 Payment verified for order ${o.id.slice(-8)}`;addActivityToFeed({message:msg,orderId:o.id,customerName:o.customerName,icon:'fa-check-circle',color:'#2ecc71'});broadcastToOrderPage('payment_verified',msg,o.id,o.customerName);showNotification('Payment verified successfully','success');closeModal('verifyModal');btn.disabled=false;btn.innerHTML=orig}).catch(err=>{clearTimeout(t);console.error(err);showNotification('Error verifying payment','error');btn.disabled=false;btn.innerHTML=orig})});
+
+document.getElementById('confirmVerification')?.addEventListener('click', async function(){
+    const btn=this; if(!currentVerificationOrder)return;
+    const o=allOrders.find(x=>x.id===currentVerificationOrder); if(!o||!o.firebaseKey){showNotification('Order not found','error');closeModal('verifyModal');return}
+    const orig=btn.innerHTML; btn.disabled=true; btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Verifying...';
+    try {
+        const now=new Date().toISOString();
+        await window.writeOrderUpdate(o.firebaseKey,{paymentStatus:'verified',status:'preparing',verifiedAt:now,updatedAt:now,preparingStarted:now,verifiedBy:ADMIN_UID});
+        playApprovalSound();
+        const msg=`💰 Payment verified for order ${o.id.slice(-8)}`;
+        addActivityToFeed({message:msg,orderId:o.id,customerName:o.customerName,icon:'fa-check-circle',color:'#2ecc71'});
+        broadcastToOrderPage('payment_verified',msg,o.id,o.customerName);
+        showNotification('Payment verified successfully','success'); closeModal('verifyModal');
+    } catch(err) {
+        console.error(err); showNotification('Error verifying payment','error');
+    } finally {
+        btn.disabled=false; btn.innerHTML=orig;
+    }
+});
 
 window.openRejectModal=function(orderId){const o=allOrders.find(x=>x.id===orderId);if(!o)return;currentVerificationOrder=orderId;document.getElementById('rejectOrderId').textContent=o.id;document.getElementById('rejectCustomerName').textContent=o.customerName||'Customer';document.getElementById('rejectAmount').textContent=`₦${(o.total||o.totalAmount||0).toLocaleString()}`;document.getElementById('rejectionReason').value='';document.getElementById('rejectModal').classList.add('active')};
-document.getElementById('confirmRejection')?.addEventListener('click',function(){const btn=this;if(!currentVerificationOrder)return;const reason=document.getElementById('rejectionReason').value.trim();if(!reason){showNotification('Please provide a rejection reason','warning');return}const o=allOrders.find(x=>x.id===currentVerificationOrder);if(!o||!o.firebaseKey){showNotification('Order not found','error');closeModal('rejectModal');return}const orig=btn.innerHTML;btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Rejecting...';const t=setTimeout(()=>{btn.disabled=false;btn.innerHTML=orig;showNotification('Rejection timed out','warning')},5000);const now=new Date().toISOString();database.ref(`orders/${o.firebaseKey}`).update({paymentStatus:'rejected',status:'cancelled',rejectionReason:reason,rejectedAt:now,cancelledAt:now,updatedAt:now}).then(()=>{clearTimeout(t);const msg=`❌ Payment rejected for order ${o.id.slice(-8)}`;addActivityToFeed({message:msg,orderId:o.id,customerName:o.customerName,icon:'fa-times-circle',color:'#e74c3c'});broadcastToOrderPage('payment_rejected',msg,o.id,o.customerName);showNotification('Payment rejected — auto-archives in 24h','warning');closeModal('rejectModal');btn.disabled=false;btn.innerHTML=orig}).catch(err=>{clearTimeout(t);console.error(err);showNotification('Error rejecting payment','error');btn.disabled=false;btn.innerHTML=orig})});
+
+document.getElementById('confirmRejection')?.addEventListener('click', async function(){
+    const btn=this; if(!currentVerificationOrder)return;
+    const reason=document.getElementById('rejectionReason').value.trim(); if(!reason){showNotification('Please provide a rejection reason','warning');return}
+    const o=allOrders.find(x=>x.id===currentVerificationOrder); if(!o||!o.firebaseKey){showNotification('Order not found','error');closeModal('rejectModal');return}
+    const orig=btn.innerHTML; btn.disabled=true; btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Rejecting...';
+    try {
+        const now=new Date().toISOString();
+        await window.writeOrderUpdate(o.firebaseKey,{paymentStatus:'rejected',status:'cancelled',rejectionReason:reason,rejectedAt:now,cancelledAt:now,updatedAt:now,rejectedBy:ADMIN_UID});
+        const msg=`❌ Payment rejected for order ${o.id.slice(-8)}`;
+        addActivityToFeed({message:msg,orderId:o.id,customerName:o.customerName,icon:'fa-times-circle',color:'#e74c3c'});
+        broadcastToOrderPage('payment_rejected',msg,o.id,o.customerName);
+        showNotification('Payment rejected — auto-archives in 24h','warning'); closeModal('rejectModal');
+    } catch(err) {
+        console.error(err); showNotification('Error rejecting payment','error');
+    } finally {
+        btn.disabled=false; btn.innerHTML=orig;
+    }
+});
 
 window.openStatusModal=function(orderId){const o=allOrders.find(x=>x.id===orderId);if(!o)return;currentStatusOrder=orderId;document.getElementById('statusOrderId').textContent=o.id;document.getElementById('statusCustomerName').textContent=o.customerName||'Customer';document.getElementById('currentStatus').innerHTML=`<span class="status-badge ${o.status}" style="background:${getStatusColor(o.status)}20;color:${getStatusColor(o.status)};">${o.status?.replace('-',' ')||'pending'}</span>`;const statuses=['preparing','incubating','ready','completed'];document.getElementById('statusOptions').innerHTML=statuses.map(s=>`<label class="status-option" style="background:${o.status===s?'var(--cleanbite-gold-light)':'white'};"><input type="radio" name="status" value="${s}" ${o.status===s?'checked':''}><span class="status-badge ${s}" style="background:${getStatusColor(s)}20;color:${getStatusColor(s)};"><i class="fas ${getStatusIcon(s)}"></i> ${s}</span>${o.status===s?'<span style="margin-left:auto;color:var(--cleanbite-gold);"><i class="fas fa-check-circle"></i> Current</span>':''}</label>`).join('');document.getElementById('statusModal').classList.add('active')};
 
-document.getElementById('confirmUpdate')?.addEventListener('click',function(){const btn=this;if(!currentStatusOrder)return;const sel=document.querySelector('input[name="status"]:checked');if(!sel){showNotification('Please select a status','warning');return}const ns=sel.value;const o=allOrders.find(x=>x.id===currentStatusOrder);if(!o||!o.firebaseKey){showNotification('Order not found','error');closeModal('statusModal');return}const orig=btn.innerHTML;btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Updating...';const updates={status:ns,updatedAt:new Date().toISOString()};if(ns==='preparing'&&!o.preparingStarted)updates.preparingStarted=new Date().toISOString();if(ns==='incubating'&&!o.incubatingStarted)updates.incubatingStarted=new Date().toISOString();if(ns==='ready'&&!o.readyAt)updates.readyAt=new Date().toISOString();if(ns==='completed')updates.completedAt=new Date().toISOString();const t=setTimeout(()=>{btn.disabled=false;btn.innerHTML=orig;showNotification('Update timed out','warning')},5000);database.ref(`orders/${o.firebaseKey}`).update(updates).then(()=>{clearTimeout(t);playApprovalSound();let msg='';if(ns==='preparing')msg=`👨‍🍳 Order ${o.id.slice(-8)} started preparation`;if(ns==='incubating')msg=`⏱️ Order ${o.id.slice(-8)} moved to incubating`;if(ns==='ready')msg=`✅ Order ${o.id.slice(-8)} is READY`;if(ns==='completed')msg=`📦 Order ${o.id.slice(-8)} completed`;if(msg){addActivityToFeed({message:msg,orderId:o.id,customerName:o.customerName,icon:'fa-sync-alt',color:'#3498db'});broadcastToOrderPage('status_change',msg,o.id,o.customerName)}showNotification(`Order updated to ${ns}`,'success');closeModal('statusModal');btn.disabled=false;btn.innerHTML=orig}).catch(err=>{clearTimeout(t);console.error(err);showNotification('Error updating status','error');btn.disabled=false;btn.innerHTML=orig})});
+document.getElementById('confirmUpdate')?.addEventListener('click', async function(){
+    const btn=this; if(!currentStatusOrder)return;
+    const sel=document.querySelector('input[name="status"]:checked'); if(!sel){showNotification('Please select a status','warning');return}
+    const ns=sel.value; const o=allOrders.find(x=>x.id===currentStatusOrder);
+    if(!o||!o.firebaseKey){showNotification('Order not found','error');closeModal('statusModal');return}
+    const orig=btn.innerHTML; btn.disabled=true; btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Updating...';
+    try {
+        const now=new Date().toISOString();
+        const changes={status:ns,updatedAt:now};
+        if(ns==='preparing'&&!o.preparingStarted)changes.preparingStarted=now;
+        if(ns==='incubating'&&!o.incubatingStarted)changes.incubatingStarted=now;
+        if(ns==='ready'&&!o.readyAt)changes.readyAt=now;
+        if(ns==='completed')changes.completedAt=now;
+        await window.writeOrderUpdate(o.firebaseKey,changes);
+        playApprovalSound();
+        let msg='';
+        if(ns==='preparing')msg=`👨‍🍳 Order ${o.id.slice(-8)} started preparation`;
+        if(ns==='incubating')msg=`⏱️ Order ${o.id.slice(-8)} moved to incubating`;
+        if(ns==='ready')msg=`✅ Order ${o.id.slice(-8)} is READY`;
+        if(ns==='completed')msg=`📦 Order ${o.id.slice(-8)} completed`;
+        if(msg){
+            addActivityToFeed({message:msg,orderId:o.id,customerName:o.customerName,icon:'fa-sync-alt',color:'#3498db'});
+            broadcastToOrderPage('status_change',msg,o.id,o.customerName)
+        }
+        showNotification(`Order updated to ${ns}`,'success'); closeModal('statusModal');
+    } catch(err) {
+        console.error(err); showNotification('Error updating status','error');
+    } finally {
+        btn.disabled=false; btn.innerHTML=orig;
+    }
+});
 
-window.completeOrderManually=function(orderId){const o=allOrders.find(x=>x.id===orderId);if(!o||!o.firebaseKey){showNotification('Order not found','error');return}if(!confirm(`Mark order ${orderId.slice(-8)} as COMPLETED?`))return;const btn=event?.target;const orig=btn?.innerHTML;if(btn){btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i>'}const t=setTimeout(()=>{if(btn){btn.disabled=false;btn.innerHTML=orig}showNotification('Completion timed out','warning')},5000);database.ref(`orders/${o.firebaseKey}`).update({status:'completed',completedAt:new Date().toISOString(),updatedAt:new Date().toISOString()}).then(()=>{clearTimeout(t);playApprovalSound();const msg=`🏁 Order ${orderId.slice(-8)} completed`;addActivityToFeed({message:msg,orderId:o.id,customerName:o.customerName,icon:'fa-flag-checkered',color:'#3498db'});broadcastToOrderPage('order_completed',msg,o.id,o.customerName);showNotification('Order completed','success');if(btn){btn.disabled=false;btn.innerHTML=orig}}).catch(err=>{clearTimeout(t);console.error(err);showNotification('Error completing order','error');if(btn){btn.disabled=false;btn.innerHTML=orig}})};
+window.completeOrderManually=async function(orderId){
+    const o=allOrders.find(x=>x.id===orderId); if(!o||!o.firebaseKey){showNotification('Order not found','error');return}
+    if(!confirm(`Mark order ${orderId.slice(-8)} as COMPLETED?`))return;
+    const btn=event?.target; const orig=btn?.innerHTML; if(btn){btn.disabled=true;btn.innerHTML='<i class="fas fa-spinner fa-spin"></i>'}
+    try {
+        const now=new Date().toISOString();
+        await window.writeOrderUpdate(o.firebaseKey,{status:'completed',completedAt:now,updatedAt:now});
+        playApprovalSound();
+        const msg=`🏁 Order ${orderId.slice(-8)} completed`;
+        addActivityToFeed({message:msg,orderId:o.id,customerName:o.customerName,icon:'fa-flag-checkered',color:'#3498db'});
+        broadcastToOrderPage('order_completed',msg,o.id,o.customerName);
+        showNotification('Order completed','success');
+    } catch(err) {
+        console.error(err); showNotification('Error completing order','error');
+    } finally {
+        if(btn){btn.disabled=false;btn.innerHTML=orig}
+    }
+};
 
 window.viewCustomerDetails=function(phone){const c=allCustomers.get(phone);if(!c)return;const sorted=[...c.orders].sort((a,b)=>new Date(b.date)-new Date(a.date));const detailed=sorted.map(s=>allOrders.find(o=>o.id===s.id)||s);document.getElementById('customerModalBody').innerHTML=`<div class="customer-profile"><div class="customer-avatar-large"><i class="fas fa-user-circle"></i></div><div class="customer-name-large">${c.name}</div><div class="customer-phone-large"><i class="fas fa-phone-alt"></i> ${c.phone}</div></div><div class="customer-stats-grid"><div class="stat-box"><div class="stat-value">${c.totalOrders}</div><div class="stat-label">Orders</div></div><div class="stat-box"><div class="stat-value">₦${(c.totalSpent/1000).toFixed(1)}k</div><div class="stat-label">Spent</div></div><div class="stat-box"><div class="stat-value">${c.orders.reduce((s,o)=>s+(o.items?.length||0),0)}</div><div class="stat-label">Items</div></div></div><div class="customer-contact-details"><div class="contact-item"><i class="fas fa-envelope"></i><span>${c.email}</span></div><div class="contact-item"><i class="fas fa-calendar-alt"></i><span>First: ${c.firstOrder?new Date(c.firstOrder).toLocaleDateString():'N/A'}</span></div><div class="contact-item"><i class="fas fa-clock"></i><span>Last: ${c.lastOrder?new Date(c.lastOrder).toLocaleDateString():'N/A'}</span></div></div><div class="order-history-title"><i class="fas fa-history"></i> Order History (${c.orders.length})</div><div class="order-history-list">${detailed.length>0?detailed.map(o=>`<div class="order-history-item"><div class="order-header"><span class="order-id">${o.id}</span><span class="order-status-badge ${o.status||'pending'}">${(o.status||'pending').replace('-',' ')}</span><span class="order-date"><i class="far fa-calendar"></i> ${new Date(o.date||o.createdAt).toLocaleDateString()}</span></div>${o.items?`<div class="order-items-preview">${o.items.map(i=>`<div class="order-item"><span class="item-name"><span class="item-quantity">${i.quantity}x</span> ${i.name}</span><span class="item-price">₦${(i.price*i.quantity).toLocaleString()}</span></div>`).join('')}</div>`:''}${renderDeliveryNotes(o)}<div class="order-total-row"><span class="order-total-label">Total:</span><span class="order-total-amount">₦${(o.amount||o.total||0).toLocaleString()}</span></div>${o.status==='cancelled'&&o.rejectionReason?`<div class="cancelled-reason-badge"><i class="fas fa-exclamation-circle"></i> ${o.rejectionReason}</div>`:''}</div>`).join(''):`<div class="no-orders"><i class="fas fa-shopping-cart"></i><p>No orders</p></div>`}</div>`;document.getElementById('customerModal').classList.add('active')};
 
-function checkOrderProgressions(){database.ref('orders').once('value',snap=>{const data=snap.val();if(!data)return;const now=new Date();const list=Object.entries(data).map(([k,o])=>({...o,firebaseKey:k}));let updates=[];list.forEach(o=>{if(o.paymentStatus!=='verified')return;if(['ready','completed','cancelled'].includes(o.status))return;if(o.status==='preparing'){const s=new Date(o.preparingStarted||o.verifiedAt||o.updatedAt);if(isNaN(s))return;if(now-s>=30*60*1000){updates.push(database.ref(`orders/${o.firebaseKey}`).update({status:'incubating',incubatingStarted:now.toISOString(),updatedAt:now.toISOString()}).then(()=>{const msg=`⏱️ Order ${o.id.slice(-8)} moved to incubating`;addActivityToFeed({message:msg,orderId:o.id,customerName:o.customerName,icon:'fa-clock',color:'#f39c12'});broadcastToOrderPage('status_change',msg,o.id,o.customerName)}))}}else if(o.status==='incubating'){const s=new Date(o.incubatingStarted||o.updatedAt);if(isNaN(s))return;if(now-s>=23*3600000){updates.push(database.ref(`orders/${o.firebaseKey}`).update({status:'ready',readyAt:now.toISOString(),updatedAt:now.toISOString()}).then(()=>{const msg=`✅ Order ${o.id.slice(-8)} is READY`;addActivityToFeed({message:msg,orderId:o.id,customerName:o.customerName,icon:'fa-check-circle',color:'#2ecc71'});broadcastToOrderPage('status_change',msg,o.id,o.customerName)}))}}});Promise.all(updates).then(()=>{if(updates.length>0)console.log(`✅ ${updates.length} auto-progressions`)})}).catch(err=>console.error('Progression check failed:',err))}
-setInterval(checkOrderProgressions,60*1000);
+function checkOrderProgressions(){
+    database.ref('orders').once('value',snap=>{
+        const data=snap.val(); if(!data)return;
+        const now=new Date(); const list=Object.entries(data).map(([k,o])=>({...o,firebaseKey:k}));
+        const promises=[];
+        list.forEach(o=>{
+            if(o.paymentStatus!=='verified')return;
+            if(['ready','completed','cancelled'].includes(o.status))return;
+            if(o.status==='preparing'){
+                const s=new Date(o.preparingStarted||o.verifiedAt||o.updatedAt); if(isNaN(s))return;
+                if(now-s>=30*60*1000){
+                    const t=now.toISOString();
+                    promises.push(window.writeOrderUpdate(o.firebaseKey,{status:'incubating',incubatingStarted:t,updatedAt:t}).then(()=>{
+                        const msg=`⏱️ Order ${o.id.slice(-8)} moved to incubating`;
+                        addActivityToFeed({message:msg,orderId:o.id,customerName:o.customerName,icon:'fa-clock',color:'#f39c12'});
+                        broadcastToOrderPage('status_change',msg,o.id,o.customerName)
+                    }))
+                }
+            } else if(o.status==='incubating'){
+                const s=new Date(o.incubatingStarted||o.updatedAt); if(isNaN(s))return;
+                if(now-s>=23*3600000){
+                    const t=now.toISOString();
+                    promises.push(window.writeOrderUpdate(o.firebaseKey,{status:'ready',readyAt:t,updatedAt:t}).then(()=>{
+                        const msg=`✅ Order ${o.id.slice(-8)} is READY`;
+                        addActivityToFeed({message:msg,orderId:o.id,customerName:o.customerName,icon:'fa-check-circle',color:'#2ecc71'});
+                        broadcastToOrderPage('status_change',msg,o.id,o.customerName)
+                    }))
+                }
+            }
+        });
+        Promise.all(promises).then(()=>{if(promises.length>0)console.log(`✅ ${promises.length} auto-progressions`)})
+    }).catch(err=>console.error('Progression check failed:',err))
+}
 
 function loadDashboardContent(){
 document.getElementById('mainContent').innerHTML=`
@@ -1086,12 +1227,6 @@ document.getElementById('closeStatusModal')?.addEventListener('click',()=>closeM
 document.getElementById('cancelUpdate')?.addEventListener('click',()=>closeModal('statusModal'));
 document.getElementById('closeCustomerModal')?.addEventListener('click',()=>closeModal('customerModal'));
 document.querySelectorAll('.modal').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)})});
-
-window.addEventListener('DOMContentLoaded',()=>{
-const restored=restoreFromLocal();
-if(restored){unlockApp(restored.email)}
-else if(isAuthed()){const raw=JSON.parse(sessionStorage.getItem(SESSION_KEY));unlockApp(raw.email)}
-});
 </script>
 </body>
 </html>
