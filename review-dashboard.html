@@ -176,6 +176,7 @@
         }
     </style>
 </head>
+</head>
 <body>
     <nav class="nav-bar">
         <div class="nav-container">
@@ -222,6 +223,10 @@
         </div>
     </div>
 
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
     <script>
         const firebaseConfig = {
             apiKey: "AIzaSyC1WaO1WE-LFayAqLeql0BP5vD8bddgUuE",
@@ -235,182 +240,146 @@
 
         firebase.initializeApp(firebaseConfig);
         const database = firebase.database();
+        const auth = firebase.auth();
+        auth.signInAnonymously().catch(e => {
+            console.error('Anon auth failed:', e.code, e.message);
+            const el = document.getElementById('connectionStatus');
+            if (el) { el.innerHTML = '🔴 Offline Mode • Showing cached reviews'; el.className = 'connection-status offline'; }
+        });
 
         let allReviews = [];
+        let helpfulCounts = {};
         let currentFilter = 'all';
 
-        // Helper functions
         function saveToLocalStorage() {
             localStorage.setItem('cleanbite_reviews', JSON.stringify(allReviews));
+            localStorage.setItem('cleanbite_review_helpful', JSON.stringify(helpfulCounts));
         }
-
         function loadFromLocalStorage() {
-            const stored = localStorage.getItem('cleanbite_reviews');
-            return stored ? JSON.parse(stored) : [];
+            const s = localStorage.getItem('cleanbite_reviews');
+            return s ? JSON.parse(s) : [];
         }
-
+        function loadHelpfulFromLocalStorage() {
+            try { const s = localStorage.getItem('cleanbite_review_helpful'); return s ? JSON.parse(s) : {}; }
+            catch (e) { return {}; }
+        }
         function escapeHtml(str) {
             if (!str) return '';
-            return str.replace(/[&<>]/g, function(m) {
-                if (m === '&') return '&amp;';
-                if (m === '<') return '&lt;';
-                if (m === '>') return '&gt;';
-                return m;
-            });
+            return str.replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
         }
 
-        // Merge local reviews with Firebase (KEEP local reviews, don't overwrite!)
+        async function loadHelpfulCounts() {
+            try {
+                const snap = await database.ref('reviewHelpful').once('value');
+                const data = snap.val() || {};
+                helpfulCounts = {};
+                Object.keys(data).forEach(id => { helpfulCounts[id] = Number(data[id]?.count) || 0; });
+            } catch (e) {
+                helpfulCounts = loadHelpfulFromLocalStorage();
+            }
+        }
+
         async function mergeWithFirebase() {
             const localReviews = loadFromLocalStorage();
-            const firebaseSnapshot = await database.ref('reviews').once('value');
-            const firebaseReviews = firebaseSnapshot.val() || {};
-            
-            // Create a map of existing Firebase reviews by ID
-            const firebaseMap = new Map();
-            Object.keys(firebaseReviews).forEach(key => {
-                firebaseMap.set(key, { id: key, ...firebaseReviews[key] });
-            });
-            
-            // Start with local reviews
-            const mergedMap = new Map();
-            
-            // Add all local reviews first
-            localReviews.forEach(review => {
-                mergedMap.set(review.id, review);
-            });
-            
-            // Add all Firebase reviews (overwrites if same ID)
-            firebaseMap.forEach((review, id) => {
-                mergedMap.set(id, review);
-            });
-            
-            // Convert back to array
-            allReviews = Array.from(mergedMap.values());
-            
-            // Sync any local-only reviews to Firebase
-            for (const review of localReviews) {
-                if (!firebaseMap.has(review.id)) {
-                    console.log(`📤 Syncing local review to Firebase: ${review.name}`);
-                    await database.ref(`reviews/${review.id}`).set(review);
-                }
-            }
-            
-            // Save merged data back to localStorage
+            const snap = await database.ref('reviews').once('value');
+            const fb = snap.val() || {};
+            const fbMap = new Map();
+            Object.keys(fb).forEach(k => fbMap.set(k, { id: k, ...fb[k] }));
+            const merged = new Map();
+            localReviews.forEach(r => merged.set(r.id, r));
+            fbMap.forEach((r, id) => merged.set(id, r));
+            allReviews = Array.from(merged.values());
             saveToLocalStorage();
+            await loadHelpfulCounts();
             updateStats();
             applyFilterAndSort();
-            
-            console.log(`✅ Loaded ${allReviews.length} total reviews (${localReviews.length} local + ${firebaseMap.size} firebase)`);
         }
 
-        // Listen for real-time updates from Firebase (but MERGE, don't replace)
         function listenToFirebase() {
-            database.ref('reviews').on('value', async (snapshot) => {
-                const firebaseData = snapshot.val() || {};
-                const firebaseMap = new Map();
-                Object.keys(firebaseData).forEach(key => {
-                    firebaseMap.set(key, { id: key, ...firebaseData[key] });
-                });
-                
-                // Get current local reviews
-                const currentLocal = loadFromLocalStorage();
-                const localMap = new Map();
-                currentLocal.forEach(review => {
-                    localMap.set(review.id, review);
-                });
-                
-                // Merge: Firebase takes priority, but keep all local ones
-                const mergedMap = new Map();
-                
-                // Add all local first
-                localMap.forEach((review, id) => {
-                    mergedMap.set(id, review);
-                });
-                
-                // Add/overwrite with Firebase
-                firebaseMap.forEach((review, id) => {
-                    mergedMap.set(id, review);
-                });
-                
-                allReviews = Array.from(mergedMap.values());
+            database.ref('reviews').on('value', (snap) => {
+                const fb = snap.val() || {};
+                const fbMap = new Map();
+                Object.keys(fb).forEach(k => fbMap.set(k, { id: k, ...fb[k] }));
+                const local = loadFromLocalStorage();
+                const merged = new Map();
+                local.forEach(r => merged.set(r.id, r));
+                fbMap.forEach((r, id) => merged.set(id, r));
+                allReviews = Array.from(merged.values());
                 saveToLocalStorage();
                 updateStats();
                 applyFilterAndSort();
-                
-                // Update connection status
-                document.getElementById('connectionStatus').innerHTML = '🟢 Connected to Empire Database • Live Updates Active';
-                document.getElementById('connectionStatus').className = 'connection-status';
-                
-                console.log(`🔄 Real-time update: ${allReviews.length} total reviews`);
-            }, (error) => {
-                console.error('Firebase error:', error);
-                document.getElementById('connectionStatus').innerHTML = '🔴 Offline Mode • Showing cached reviews';
-                document.getElementById('connectionStatus').className = 'connection-status offline';
-                
-                // Fall back to localStorage only
+                const el = document.getElementById('connectionStatus');
+                if (el) { el.innerHTML = '🟢 Connected to Empire Database • Live Updates Active'; el.className = 'connection-status'; }
+            }, (err) => {
+                console.error('Firebase error:', err);
+                const el = document.getElementById('connectionStatus');
+                if (el) { el.innerHTML = '🔴 Offline Mode • Showing cached reviews'; el.className = 'connection-status offline'; }
                 allReviews = loadFromLocalStorage();
+                helpfulCounts = loadHelpfulFromLocalStorage();
                 updateStats();
                 applyFilterAndSort();
             });
+
+            database.ref('reviewHelpful').on('value', (snap) => {
+                const data = snap.val() || {};
+                helpfulCounts = {};
+                Object.keys(data).forEach(id => { helpfulCounts[id] = Number(data[id]?.count) || 0; });
+                saveToLocalStorage();
+                applyFilterAndSort();
+            }, () => {});
         }
 
         function updateStats() {
             const total = allReviews.length;
             if (total === 0) {
-                document.getElementById('avgRating').textContent = '0';
-                document.getElementById('totalReviews').textContent = '0';
-                document.getElementById('fiveStarReviews').textContent = '0%';
-                document.getElementById('happyCustomers').textContent = '0';
+                ['avgRating', 'totalReviews', 'fiveStarReviews', 'happyCustomers'].forEach(id => {
+                    document.getElementById(id).textContent = id === 'fiveStarReviews' ? '0%' : '0';
+                });
                 return;
             }
             const sum = allReviews.reduce((s, r) => s + (r.rating || 0), 0);
             const avg = (sum / total).toFixed(1);
-            const fiveStarCount = allReviews.filter(r => r.rating === 5).length;
-            const uniqueCustomers = new Set(allReviews.map(r => r.name)).size;
+            const five = allReviews.filter(r => r.rating === 5).length;
+            const unique = new Set(allReviews.map(r => r.name)).size;
             document.getElementById('avgRating').textContent = avg;
             document.getElementById('totalReviews').textContent = total;
-            document.getElementById('fiveStarReviews').textContent = Math.round((fiveStarCount / total) * 100) + '%';
-            document.getElementById('happyCustomers').textContent = uniqueCustomers;
+            document.getElementById('fiveStarReviews').textContent = Math.round((five / total) * 100) + '%';
+            document.getElementById('happyCustomers').textContent = unique;
         }
 
         function applyFilterAndSort() {
-            let filtered = [...allReviews];
-            if (currentFilter === '5') filtered = filtered.filter(r => r.rating === 5);
-            else if (currentFilter === '4') filtered = filtered.filter(r => r.rating >= 4);
-            filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
-            renderReviews(filtered);
+            let f = [...allReviews];
+            if (currentFilter === '5') f = f.filter(r => r.rating === 5);
+            else if (currentFilter === '4') f = f.filter(r => r.rating >= 4);
+            f.sort((a, b) => new Date(b.date) - new Date(a.date));
+            renderReviews(f);
         }
 
         function renderReviews(reviews) {
             const grid = document.getElementById('reviewsGrid');
-            const emptyState = document.getElementById('emptyState');
-            
-            if (reviews.length === 0) {
-                emptyState.style.display = 'block';
-                grid.innerHTML = '';
-                return;
-            }
-            
-            emptyState.style.display = 'none';
-            grid.innerHTML = reviews.map(review => {
-                const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
-                const date = review.date ? new Date(review.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recently';
-                const verified = review.orderId ? '<span><i class="fas fa-check-circle"></i> Verified</span>' : '';
-                
+            const empty = document.getElementById('emptyState');
+            if (reviews.length === 0) { empty.style.display = 'block'; grid.innerHTML = ''; return; }
+            empty.style.display = 'none';
+            grid.innerHTML = reviews.map(r => {
+                const rating = Number(r.rating) || 0;
+                const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+                const date = r.date ? new Date(r.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recently';
+                const verified = r.orderId ? '<span><i class="fas fa-check-circle"></i> Verified</span>' : '';
+                const helpful = helpfulCounts[r.id] || 0;
                 return `
                     <div class="review-card">
                         <div class="review-header">
                             <div class="reviewer-info">
-                                <h3><i class="fas fa-user-circle"></i> ${escapeHtml(review.name)}</h3>
-                                <div class="reviewer-location"><i class="fas fa-map-marker-alt"></i> ${escapeHtml(review.location || 'Nigeria')}</div>
+                                <h3><i class="fas fa-user-circle"></i> ${escapeHtml(r.name)}</h3>
+                                <div class="reviewer-location"><i class="fas fa-map-marker-alt"></i> ${escapeHtml(r.location || 'Nigeria')}</div>
                             </div>
                             <div class="review-stars">${stars}</div>
                         </div>
-                        <div class="review-content">"${escapeHtml(review.comment || review.text)}"</div>
+                        <div class="review-content">"${escapeHtml(r.comment || r.text)}"</div>
                         <div class="review-footer">
                             <div><i class="far fa-calendar"></i> ${date} ${verified}</div>
-                            <button class="helpful-btn" onclick="markHelpful('${review.id}')">
-                                <i class="far fa-thumbs-up"></i> Helpful (${review.helpful || 0})
+                            <button class="helpful-btn" onclick="markHelpful('${r.id}')">
+                                <i class="far fa-thumbs-up"></i> Helpful (${helpful})
                             </button>
                         </div>
                     </div>
@@ -419,15 +388,14 @@
         }
 
         window.markHelpful = async function(reviewId) {
-            const review = allReviews.find(r => r.id === reviewId);
-            if (review) {
-                const newCount = (review.helpful || 0) + 1;
-                review.helpful = newCount;
-                await database.ref(`reviews/${reviewId}/helpful`).set(newCount);
-                saveToLocalStorage();
-                updateStats();
-                applyFilterAndSort();
-            }
+            const current = helpfulCounts[reviewId] || 0;
+            const next = current + 1;
+            helpfulCounts[reviewId] = next;
+            saveToLocalStorage();
+            applyFilterAndSort();
+            try {
+                await database.ref(`reviewHelpful/${reviewId}`).set({ count: next, lastBumpedAt: new Date().toISOString() });
+            } catch (e) { console.warn('Helpful sync failed:', e.code || e.message); }
         };
 
         function setupFilters() {
@@ -441,26 +409,25 @@
             });
         }
 
-        // Mobile menu
         const navToggle = document.getElementById('navToggle');
         const navMenu = document.getElementById('navMenu');
-        if (navToggle && navMenu) {
-            navToggle.addEventListener('click', () => navMenu.classList.toggle('active'));
-        }
+        if (navToggle && navMenu) navToggle.addEventListener('click', () => navMenu.classList.toggle('active'));
 
-        // Initialize
         document.addEventListener('DOMContentLoaded', async () => {
             setupFilters();
-            
-            // First, show local reviews immediately
             allReviews = loadFromLocalStorage();
+            helpfulCounts = loadHelpfulFromLocalStorage();
             updateStats();
             applyFilterAndSort();
-            
-            // Then merge with Firebase (keeps local reviews)
-            await mergeWithFirebase();
-            
-            // Then listen for real-time updates
+
+            if (!auth.currentUser) {
+                await new Promise(resolve => {
+                    const unsub = auth.onAuthStateChanged(u => { if (u) { unsub(); resolve(); } });
+                    setTimeout(() => { try { unsub(); } catch (e) {} resolve(); }, 5000);
+                });
+            }
+
+            try { await mergeWithFirebase(); } catch (e) { console.warn(e); }
             listenToFirebase();
         });
     </script>
