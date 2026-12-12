@@ -1169,7 +1169,9 @@
 
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
 
     <script>
     // ==================== FIREBASE CONFIG ====================
@@ -1186,7 +1188,9 @@
     // Initialize Firebase
     firebase.initializeApp(firebaseConfig);
     const database = firebase.database();
-    
+    const auth = firebase.auth();
+    auth.signInAnonymously().catch(e => console.error('Anon auth failed:', e.code, e.message));
+        
     // ==================== STATUS CONFIGURATION ====================
     const STATUS_CONFIG = {
         'pending-payment': { 
