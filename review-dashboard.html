@@ -8,6 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
     
     <style>
@@ -176,7 +177,6 @@
         }
     </style>
 </head>
-</head>
 <body>
     <nav class="nav-bar">
         <div class="nav-container">
@@ -222,10 +222,6 @@
             <a href="review.html" class="btn"><i class="fas fa-pencil-alt"></i> Write Your Testimonial</a>
         </div>
     </div>
-
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 
     <script>
         const firebaseConfig = {
@@ -394,7 +390,9 @@
             saveToLocalStorage();
             applyFilterAndSort();
             try {
-                await database.ref(`reviewHelpful/${reviewId}`).set({ count: next, lastBumpedAt: new Date().toISOString() });
+                await database.ref(`reviewHelpful/${reviewId}/count`).transaction(currentCount => {
+                    return (currentCount || 0) + 1;
+                });
             } catch (e) { console.warn('Helpful sync failed:', e.code || e.message); }
         };
 
