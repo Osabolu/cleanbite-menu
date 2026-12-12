@@ -1564,16 +1564,16 @@
                 updates['kitchenFeed/' + order.firebaseKey] = feedEntry;
                 updates['orderLookup/' + order.id] = order.firebaseKey;
 
-                if (phoneKey) {
-                    updates['careCustomers/yogurt/' + phoneKey + '/name'] = order.customerName || '';
-                    updates['careCustomers/yogurt/' + phoneKey + '/phone'] = order.customerPhone || '';
-                    updates['careCustomers/yogurt/' + phoneKey + '/email'] = order.customerEmail || '';
-                    updates['careCustomers/yogurt/' + phoneKey + '/lastOrderId'] = order.id;
-                    updates['careCustomers/yogurt/' + phoneKey + '/lastOrderAt'] = order.createdAt;
-                    updates['careCustomers/yogurt/' + phoneKey + '/smsConsent'] = !!order.smsConsent;
-                    updates['careCustomers/yogurt/' + phoneKey + '/createdAt'] =
-                        updates['careCustomers/yogurt/' + phoneKey + '/createdAt'] || order.createdAt;
-                }
+                        if (phoneKey) {
+            const base = 'careCustomers/yogurt/' + phoneKey + '/';
+            updates[base + 'name'] = order.customerName || '';
+            updates[base + 'phone'] = order.customerPhone || '';
+            updates[base + 'email'] = order.customerEmail || '';
+            updates[base + 'lastOrderId'] = order.id;
+            updates[base + 'lastOrderAt'] = order.createdAt;
+            updates[base + 'smsConsent'] = !!order.smsConsent;
+            updates[base + 'createdAt'] = order.createdAt;
+        }
 
                 const timeout = setTimeout(() => resolve({ success: false, timeout: true, order }), 5000);
                 window.database.ref().update(updates)
