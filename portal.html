@@ -4,319 +4,249 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>CleanBite | Portal & Scanner</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
   :root{
-    --gold:#D4AF37; --gold-light:rgba(212,175,55,.15);
-    --dark:#0a1a2b; --slate:#1e293b; --gray:#64748b;
-    --light-gray:#e2e8f0; --offwhite:#f8fafc;
-    --success:#10b981; --warning:#f59e0b; --danger:#ef4444; --info:#3b82f6;
-    --white:#fff; --radius:20px; --shadow:0 20px 50px rgba(0,0,0,.12);
+    --gold:#D4AF37;
+    --dark:#0a1a2b;
+    --success:#10b981;
+    --danger:#ef4444;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html,body{max-width:100%;overflow-x:hidden}
   body{
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-    background:
-      radial-gradient(circle at 12% 15%, rgba(212,175,55,.10), transparent 45%),
-      radial-gradient(circle at 88% 85%, rgba(59,130,246,.08), transparent 45%),
-      linear-gradient(135deg,#0a1a2b 0%,#142435 55%,#0a1a2b 100%);
-    color:var(--white); min-height:100vh; line-height:1.55; padding:20px 14px 40px;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    background:#0a1a2b;
+    color:#fff;
+    min-height:100vh;
+    padding:20px 14px 40px;
   }
   .hidden{display:none !important}
 
   /* TOP BAR */
   .top-bar{max-width:1200px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:center;padding:0 8px;gap:14px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;-webkit-user-select:none}
-  .brand i{font-size:30px;background:linear-gradient(135deg,#f5e6a8,#D4AF37 55%,#b49450);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 12px rgba(212,175,55,.35));pointer-events:none}
+  .brand-icon{font-size:28px;color:var(--gold);pointer-events:none}
   .brand h1{font-size:1.35rem;font-weight:800;letter-spacing:.5px;color:#fff;pointer-events:none}
   .brand h1 span{color:var(--gold)}
   
   .auth-btn{
-    display:none;
-    background:rgba(16,185,129,.15);border:1.5px solid rgba(16,185,129,.4);
+    display:none; background:rgba(16,185,129,.15);border:1.5px solid rgba(16,185,129,.4);
     color:#86efac;padding:10px 18px;border-radius:12px;font-family:inherit;
-    font-weight:600;font-size:.85rem;cursor:pointer;transition:all .2s;
-    align-items:center;gap:8px;
+    font-weight:600;font-size:.85rem;cursor:pointer;align-items:center;gap:8px;
   }
   .auth-btn.show{display:inline-flex}
 
-  /* SLIDER */
-  .slider{max-width:1200px;margin:0 auto;position:relative;overflow:hidden;border-radius:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,0,0,.5);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%)}
-  .slider-track{display:flex;width:300%;transition:transform .7s cubic-bezier(.4,0,.2,1);will-change:transform}
-  .slider-track.show-attendance{transform:translateX(-33.333%)}
-  .slider-track.show-records{transform:translateX(-66.666%)}
-  .panel{width:33.333%;padding:34px 34px 40px;flex-shrink:0;min-height:600px}
+  /* MAIN */
+  .main-container{max-width:680px;margin:0 auto}
+  .main-container.admin-mode{max-width:1200px}
+  .card-box{
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+    border-radius:24px;padding:32px 26px;
+  }
 
-  /* HEADERS */
   .panel-header{text-align:center;margin-bottom:26px}
-  .panel-header .icon-badge{display:inline-flex;width:64px;height:64px;border-radius:18px;align-items:center;justify-content:center;background:linear-gradient(135deg, rgba(212,175,55,.2), rgba(212,175,55,.05));border:1px solid rgba(212,175,55,.35);color:var(--gold);font-size:26px;margin-bottom:14px;box-shadow:0 8px 24px rgba(212,175,55,.2)}
   .panel-header h2{font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:6px}
   .panel-header h2 span{color:var(--gold)}
   .panel-header p{font-size:.88rem;color:rgba(255,255,255,.65);max-width:480px;margin:0 auto}
 
-  /* SCANNER UI */
-  .scanner-layout { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; min-height:500px; text-align:center; }
-  .scanner-code { font-size: 8rem; font-weight: 900; color: var(--gold); letter-spacing: 1rem; line-height: 1; text-shadow: 0 0 60px rgba(212,175,55,0.4); font-variant-numeric: tabular-nums; margin: 20px 0; margin-right: -1rem; }
-  .scanner-bar { width: 80%; max-width: 400px; height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin-top: 20px; }
-  .scanner-fill { height: 100%; background: var(--gold); width: 100%; transition: width 1s linear; }
+  /* SCANNER */
+  .scanner-layout{text-align:center;padding:20px 0}
+  .scanner-code{
+    font-size:8rem;font-weight:900;color:var(--gold);letter-spacing:1rem;line-height:1;
+    text-shadow:0 0 60px rgba(212,175,55,.4);margin:20px 0;margin-right:-1rem;
+    font-variant-numeric:tabular-nums;
+  }
+  .scanner-bar{width:80%;max-width:400px;height:8px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden;margin:20px auto 0;}
+  .scanner-fill{height:100%;background:var(--gold);width:100%;transition:width 1s linear;}
 
-  /* CLOCK IN UI */
+  /* PIN INPUT */
   .pin-input-box{max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-  .pin-input-box .form-field input{text-align:center;font-family:'Courier New',monospace;letter-spacing:8px;font-weight:800;font-size:1.6rem;padding:16px;border-radius:14px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);color:#fff;outline:none;transition:all .2s ease}
-  .pin-input-box .form-field input:focus{border-color:var(--gold);background:rgba(212,175,55,.06)}
+  .pin-input-box input{
+    width:100%;padding:16px;border-radius:14px;background:rgba(255,255,255,.05);
+    border:1.5px solid rgba(255,255,255,.1);color:#fff;text-align:center;
+    font-family:monospace;letter-spacing:8px;font-weight:800;font-size:1.6rem;outline:none;
+  }
+  .pin-input-box input:focus{border-color:var(--gold);background:rgba(212,175,55,.06);}
 
   /* FORMS */
-  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .form-field{display:flex;flex-direction:column;gap:6px}
-  .form-field.full{grid-column:1/-1}
+  .form-field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
   .form-field label{font-size:.72rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,.7)}
-  .form-field .input-wrap{position:relative}
-  .form-field .input-wrap>i{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:rgba(212,175,55,.75);font-size:14px;pointer-events:none}
-  .form-field input,.form-field select,.form-field textarea{width:100%;padding:13px 16px 13px 44px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:12px;color:#fff;font-family:inherit;font-size:.92rem;outline:none;transition:all .2s ease}
-  .form-field textarea{resize:vertical;min-height:70px;padding-left:44px}
-  .form-field select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='3'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px}
-  .form-field select option{background:#0a1a2b;color:#fff}
-  .form-field input::placeholder,.form-field textarea::placeholder{color:rgba(255,255,255,.3)}
-  .form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:rgba(212,175,55,.75);background:rgba(212,175,55,.06);box-shadow:0 0 0 3px rgba(212,175,55,.12)}
+  .form-field input,.form-field select{
+    width:100%;padding:13px 16px;background:rgba(255,255,255,.05);
+    border:1.5px solid rgba(255,255,255,.1);border-radius:12px;color:#fff;
+    font-family:inherit;font-size:.92rem;outline:none;
+  }
+  .form-field input:focus,.form-field select:focus{border-color:var(--gold);}
+  .form-field select option{background:#0a1a2b;}
 
   /* BUTTONS */
-  .btn{padding:14px 24px;border:none;border-radius:14px;font-family:inherit;font-weight:700;font-size:.95rem;letter-spacing:.3px;cursor:pointer;transition:all .25s ease;display:inline-flex;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden}
-  .btn-primary{background:linear-gradient(135deg,#f5e6a8 0%,#D4AF37 50%,#b49450 100%);color:#0a1a2b;width:100%;margin-top:8px;box-shadow:0 12px 28px rgba(212,175,55,.32)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(212,175,55,.42)}
-  .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
-  .btn-secondary{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.15)}
-  .btn-secondary:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
-  .btn-ghost{background:transparent;color:rgba(255,255,255,.7);padding:10px 16px;font-size:.85rem;border:1px solid rgba(255,255,255,.1)}
-  .btn-ghost:hover{background:rgba(255,255,255,.06);color:#fff}
+  .btn{padding:14px 24px;border:none;border-radius:14px;font-family:inherit;font-weight:700;font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;}
+  .btn-primary{background:var(--gold);color:#0a1a2b;width:100%;}
+  .btn-secondary{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.15);width:100%;}
+  .btn-ghost{background:transparent;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.1);width:100%;}
+  .btn:disabled{opacity:.6;cursor:not-allowed;}
+
+  /* TABS */
+  .panel-toggle{display:flex;gap:8px;margin-bottom:20px;}
+  .panel-toggle button{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;font-weight:600;}
+  .panel-toggle button.active{background:var(--gold);color:#0a1a2b;border-color:var(--gold);}
 
   /* RECORDS */
-  .records-search{display:flex;gap:10px;margin-bottom:18px}
-  .records-search .form-field{flex:1}
-  .record-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 18px;transition:all .2s ease;margin-bottom:10px}
-  .record-card:hover{background:rgba(212,175,55,.08);border-color:rgba(212,175,55,.35)}
-  .record-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .record-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px;margin-bottom:10px;}
+  .record-head{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+  .record-avatar{width:48px;height:48px;border-radius:50%;background:rgba(212,175,55,.2);border:2px solid rgba(212,175,55,.4);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:18px;font-weight:800;flex-shrink:0;background-size:cover;background-position:center;}
+  .record-info h4{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:2px;}
+  .record-info p{font-size:.72rem;color:rgba(255,255,255,.55);font-family:monospace;}
+  .record-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+  .record-stat{background:rgba(255,255,255,.04);border-radius:8px;padding:8px;text-align:center;}
+  .record-stat .rl{font-size:.55rem;text-transform:uppercase;color:rgba(255,255,255,.5);font-weight:700;}
+  .record-stat .rv{font-size:.85rem;font-weight:800;color:#fff;}
+  .record-stat.pin .rv{color:var(--gold);font-family:monospace;}
+
+  /* MODAL */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(10,26,43,.9);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;}
+  .modal-backdrop.show{display:flex;}
+  .modal-card{background:#142435;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:30px 26px;max-width:420px;width:100%;}
+  .modal-card h3{color:var(--gold);font-size:1.2rem;font-weight:800;margin-bottom:16px;}
+  .modal-card input{width:100%;padding:14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);color:#fff;font-family:inherit;font-size:1rem;outline:none;margin-bottom:14px;}
+  .modal-actions{display:flex;gap:10px;justify-content:flex-end;}
+  .modal-actions button{padding:12px 20px;border-radius:12px;border:none;font-family:inherit;font-weight:700;cursor:pointer;}
+  .btn-cancel{background:rgba(255,255,255,.08);color:#fff;}
+  .btn-login{background:var(--gold);color:#0a1a2b;}
+
+  .error-box{position:fixed;top:0;left:0;right:0;background:#ef4444;color:#fff;padding:16px;text-align:center;font-weight:600;z-index:99999;font-family:monospace;font-size:.85rem;word-break:break-word;}
   
-  .record-avatar {
-    width: 48px; height: 48px; border-radius: 50%;
-    background: linear-gradient(135deg, rgba(212,175,55,.25), rgba(212,175,55,.08));
-    border: 2px solid rgba(212,175,55,.35);
-    display: flex; align-items: center; justify-content: center;
-    color: var(--gold); font-size: 18px; flex-shrink: 0; font-weight: 800;
-    background-size: cover; background-position: center;
-  }
-
-  .record-info{flex:1;min-width:0}
-  .record-info h4{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:2px}
-  .record-info p{font-size:.72rem;color:rgba(255,255,255,.55);font-family:monospace}
-  .record-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-  .record-stat{background:rgba(255,255,255,.04);border-radius:8px;padding:8px 4px;text-align:center}
-  .record-stat .rl{font-size:.55rem;text-transform:uppercase;letter-spacing:.3px;color:rgba(255,255,255,.5);font-weight:700;margin-bottom:2px}
-  .record-stat .rv{font-size:.85rem;font-weight:800;color:#fff}
-  .record-stat.good .rv{color:#34d399}
-  .record-stat.present .rv{color:#fbbf24}
-  .record-stat.pin .rv{color:var(--gold);font-family:monospace}
-
-  .record-actions{margin-top:12px;display:flex;gap:8px}
-  .record-actions button{padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#fff;font-family:inherit;font-weight:600;font-size:.75rem;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px}
-  .record-actions button:hover{background:rgba(255,255,255,.12)}
-  .record-actions .btn-reset{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.4);color:#fca5a5}
-
-  /* BADGE PREVIEW */
-  .badge-preview{background:#fff;color:var(--dark);border-radius:16px;padding:24px;margin-top:20px;text-align:center}
-  .badge-preview h3{font-size:1.2rem;margin-bottom:8px;color:var(--gold)}
-  .badge-preview .id-line{font-family:monospace;font-size:1.1rem;font-weight:800;margin-bottom:4px}
-  .badge-preview .pin-line{font-family:monospace;font-size:1.6rem;font-weight:900;color:var(--gold);letter-spacing:4px;margin:12px 0}
-  .badge-preview .qr-box{display:inline-block;padding:10px;background:#fff;border-radius:10px;margin:12px 0}
-
-  /* MODALS & TOASTS */
-  .modal-backdrop{position:fixed;inset:0;background:rgba(10,26,43,.85);backdrop-filter:blur(8px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .28s ease}
-  .modal-backdrop.show{opacity:1;visibility:visible}
-  .modal-card{background:linear-gradient(135deg,#142435 0%,#0a1a2b 100%);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:34px 30px;max-width:420px;width:100%;box-shadow:0 30px 60px rgba(0,0,0,.5);transform:translateY(14px);transition:transform .3s}
-  .modal-backdrop.show .modal-card{transform:translateY(0)}
-  .modal-card h3{color:var(--gold);font-size:1.3rem;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:10px}
-  .modal-card p{font-size:.85rem;color:rgba(255,255,255,.6);margin-bottom:20px}
-  .modal-card input{width:100%;padding:14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);color:#fff;font-family:inherit;font-size:1rem;outline:none;margin-bottom:16px}
-  .modal-card input:focus{border-color:var(--gold)}
-  .modal-actions{display:flex;gap:10px;justify-content:flex-end}
-  .modal-actions button{padding:12px 20px;border-radius:12px;border:none;font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer;transition:.2s}
-  .modal-actions .btn-cancel{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15)}
-  .modal-actions .btn-login{background:var(--gold);color:var(--dark)}
-  
-  .toast-host{position:fixed;top:24px;right:24px;z-index:99999;display:flex;flex-direction:column;gap:10px}
-  .toast{background:#fff;border-radius:14px;padding:16px 20px;min-width:280px;box-shadow:0 20px 50px rgba(0,0,0,.18);border-left:5px solid var(--gold);display:flex;align-items:flex-start;gap:12px;animation:toastIn .45s forwards}
-  .toast.success{border-left-color:var(--success)}
-  .toast.error{border-left-color:var(--danger)}
-  .toast.warning{border-left-color:var(--warning)}
-  .toast i{font-size:20px;flex-shrink:0;margin-top:2px}
-  .toast .toast-body{flex:1}
-  .toast .toast-title{font-weight:700;font-size:.88rem;color:var(--slate);margin-bottom:3px}
-  .toast .toast-msg{font-size:.8rem;color:var(--gray);line-height:1.4}
-  @keyframes toastIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+  .badge-preview{background:#fff;color:#0a1a2b;border-radius:16px;padding:24px;margin-top:20px;text-align:center;}
+  .badge-preview h3{color:var(--gold);margin-bottom:8px;}
+  .badge-preview .id-line{font-family:monospace;font-size:1.1rem;font-weight:800;}
+  .badge-preview .pin-line{font-family:monospace;font-size:1.6rem;font-weight:900;color:var(--gold);letter-spacing:4px;margin:12px 0;}
 
   @media (max-width:820px){
-    .panel{padding:28px 20px 32px;min-height:auto}
-    .form-grid{grid-template-columns:1fr}
-    .slider-track{width:300%}
-    .record-stats{grid-template-columns:1fr 1fr}
-    .scanner-code { font-size: 5rem; letter-spacing: 0.5rem; margin-right: -0.5rem;}
+    .scanner-code{font-size:5rem;letter-spacing:0.5rem;margin-right:-0.5rem;}
   }
 </style>
 </head>
 <body>
 
+<!-- ERROR DISPLAY (hidden by default) -->
+<div id="errorBox" class="error-box hidden"></div>
+
 <!-- LOADING -->
-<div class="loading-overlay" id="loadingOverlay" style="position:fixed;inset:0;background:#0a1a2b;z-index:999999;display:flex;align-items:center;justify-content:center;">
-  <div class="loading-spinner" style="width:64px;height:64px;border-radius:50%;border:3px solid rgba(212,175,55,.2);border-top-color:var(--gold);animation:spin 1s linear infinite"></div>
+<div id="loadingOverlay" style="position:fixed;inset:0;background:#0a1a2b;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+  <div style="width:60px;height:60px;border-radius:50%;border:3px solid rgba(212,175,55,.2);border-top-color:#D4AF37;animation:spin 1s linear infinite"></div>
+  <p style="color:rgba(255,255,255,.7);margin-top:20px;">Loading Portal...</p>
 </div>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
 
 <!-- TOP BAR -->
 <div class="top-bar">
-  <!-- The 5-tap trigger is here -->
   <div class="brand" id="brandTrigger">
-    <i class="fas fa-crown"></i>
+    <div class="brand-icon">👑</div>
     <h1>CLEAN<span>BITE</span></h1>
   </div>
-  <!-- Only shows when admin is logged in -->
-  <button class="auth-btn" id="authBtn">
-    <i class="fas fa-check-circle"></i> Admin Mode
-  </button>
+  <button class="auth-btn" id="authBtn">Admin Mode</button>
 </div>
 
-<!-- MAIN SLIDER -->
-<div class="slider" style="display:none;" id="mainSlider">
-  <div class="slider-track" id="sliderTrack">
+<!-- MAIN CONTENT -->
+<div class="main-container" id="mainContainer">
 
-    <!-- PANEL 1: THE SCANNER (Landing Page) -->
-    <div class="panel" id="scannerPanel">
+  <!-- SCANNER (landing) -->
+  <div id="scannerSection">
+    <div class="card-box">
       <div class="scanner-layout">
-        <div class="panel-header" style="margin-bottom:0">
-          <div class="icon-badge"><i class="fas fa-qrcode"></i></div>
+        <div class="panel-header">
           <h2>Clock <span>In</span> Code</h2>
           <p>Look at this screen, then enter this 4-digit code on your phone.</p>
         </div>
-        
         <div class="scanner-code" id="otpCode">----</div>
-        
-        <div class="scanner-bar">
-          <div class="scanner-fill" id="progressBar"></div>
-        </div>
-        <p style="font-size:.75rem;color:rgba(255,255,255,.4);margin-top:12px;letter-spacing:1px;">EXPIRES IN 60 SECONDS</p>
+        <div class="scanner-bar"><div class="scanner-fill" id="progressBar"></div></div>
+        <p style="font-size:.75rem;color:rgba(255,255,255,.4);margin-top:12px;">EXPIRES IN 60 SECONDS</p>
       </div>
     </div>
+  </div>
 
-    <!-- PANEL 2: WORKER CLOCK IN (Where they type PIN) -->
-    <div class="panel" id="workerPanel">
+  <!-- WORKER CLOCK IN -->
+  <div id="workerSection" class="hidden">
+    <div class="card-box">
       <div class="panel-header">
-        <div class="icon-badge"><i class="fas fa-clock"></i></div>
         <h2>Worker <span>Clock In</span></h2>
         <p>Enter your 5-digit PIN, then the 4-digit code shown on the tablet.</p>
       </div>
-
       <div id="step1Pin">
         <div class="pin-input-box">
-          <div class="form-field">
-            <label>Your Secret PIN</label>
-            <input type="password" id="pinInput" placeholder="•••••" maxlength="5" inputmode="numeric" autocomplete="off">
-          </div>
-          <button type="button" class="btn btn-primary" id="verifyPinBtn"><i class="fas fa-arrow-right"></i> Continue</button>
+          <input type="password" id="pinInput" placeholder="•••••" maxlength="5" inputmode="numeric" autocomplete="off">
+          <button class="btn btn-primary" id="verifyPinBtn">Continue</button>
+          <button class="btn btn-ghost" id="backToScannerBtn">Back</button>
         </div>
       </div>
-
       <div id="step2Code" class="hidden">
         <div class="pin-input-box">
-          <div class="form-field">
-            <label>Tablet Code (4 digits)</label>
-            <input type="text" id="tabletCodeInput" placeholder="0000" maxlength="4" inputmode="numeric" autocomplete="off">
-          </div>
-          <button type="button" class="btn btn-primary" id="verifyCodeBtn"><i class="fas fa-check"></i> Clock In</button>
-          <button type="button" class="btn btn-ghost" id="backToPinBtn" style="width:100%;">Back</button>
+          <input type="text" id="tabletCodeInput" placeholder="0000" maxlength="4" inputmode="numeric" autocomplete="off">
+          <button class="btn btn-primary" id="verifyCodeBtn">Clock In</button>
+          <button class="btn btn-ghost" id="backToPinBtn">Back</button>
         </div>
       </div>
-
       <div id="resultView" class="hidden"></div>
     </div>
-
-    <!-- PANEL 3: ADMIN (Records & Employment) -->
-    <div class="panel" id="adminPanel">
-      <div class="panel-toggle" style="margin-bottom:20px;">
-        <button class="active" data-panel="employment"><i class="fas fa-user-plus"></i> Employment</button>
-        <button data-panel="records"><i class="fas fa-clipboard-list"></i> Records</button>
-      </div>
-
-      <!-- Employment -->
-      <div id="employmentPanel">
-        <div class="panel-header" style="margin-bottom:14px;">
-          <h2>New <span>Employment</span></h2>
-        </div>
-        <form id="employmentForm" autocomplete="off">
-          <div class="form-grid">
-            <div class="form-field full">
-              <label>Full Name *</label>
-              <div class="input-wrap"><i class="fas fa-user"></i><input type="text" id="empFullName" placeholder="e.g. Emmanuel" required></div>
-            </div>
-            <div class="form-field">
-              <label>Phone Number *</label>
-              <div class="input-wrap"><i class="fas fa-phone-alt"></i><input type="tel" id="empPhone" placeholder="08012345678" required></div>
-            </div>
-            <div class="form-field">
-              <label>Role *</label>
-              <div class="input-wrap"><i class="fas fa-briefcase"></i>
-                <select id="empRole" required>
-                  <option value="">Select role...</option>
-                  <option>Production</option><option>Packaging</option><option>Delivery</option>
-                  <option>Sales</option><option>Cleaning</option><option>Supervisor</option><option>Other</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-field">
-              <label>Start Date *</label>
-              <div class="input-wrap"><i class="fas fa-calendar"></i><input type="date" id="empStartDate" required></div>
-            </div>
-            <div class="form-field">
-              <label for="empPhoto">Worker Photo (Optional)</label>
-              <div class="input-wrap" style="padding: 8px 12px; border: 1.5px dashed rgba(255,255,255,0.2); border-radius: 12px; cursor: pointer;">
-                 <input type="file" id="empPhoto" accept="image/*" style="padding: 0; border: none; background: transparent; color: white; cursor: pointer; font-size:0.75rem;">
-              </div>
-            </div>
-          </div>
-          <button type="submit" class="btn btn-primary" id="empSubmitBtn" style="margin-top:20px;">
-            <i class="fas fa-id-card"></i> Generate ID & PIN
-          </button>
-        </form>
-        <div id="badgePreviewContainer"></div>
-      </div>
-
-      <!-- Records -->
-      <div id="recordsPanel" class="hidden">
-        <div class="panel-header" style="margin-bottom:14px;">
-          <h2>Worker <span>Records</span></h2>
-        </div>
-        <div class="records-search">
-          <div class="form-field">
-            <div class="input-wrap"><i class="fas fa-search"></i><input type="text" id="recordsSearch" placeholder="Search..." autocomplete="off"></div>
-          </div>
-          <button type="button" class="btn btn-ghost" id="refreshRecordsBtn"><i class="fas fa-sync-alt"></i></button>
-        </div>
-        <div id="recordsList"></div>
-      </div>
-    </div>
-
   </div>
+
+  <!-- ADMIN SECTION -->
+  <div id="adminSection" class="hidden">
+    <div class="panel-toggle">
+      <button class="active" data-panel="employment">Employment</button>
+      <button data-panel="records">Records</button>
+    </div>
+    <div class="card-box" id="employmentPanel">
+      <div class="panel-header">
+        <h2>New <span>Employment</span></h2>
+      </div>
+      <form id="employmentForm" autocomplete="off">
+        <div class="form-field">
+          <label>Full Name *</label>
+          <input type="text" id="empFullName" placeholder="Name" required>
+        </div>
+        <div class="form-field">
+          <label>Phone *</label>
+          <input type="tel" id="empPhone" placeholder="Phone" required>
+        </div>
+        <div class="form-field">
+          <label>Role *</label>
+          <select id="empRole" required>
+            <option value="">Select role...</option>
+            <option>Production</option><option>Sales</option><option>Delivery</option><option>Cleaning</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Start Date *</label>
+          <input type="date" id="empStartDate" required>
+        </div>
+        <div class="form-field">
+          <label>Photo (Optional)</label>
+          <input type="file" id="empPhoto" accept="image/*" style="padding:10px;">
+        </div>
+        <button type="submit" class="btn btn-primary" id="empSubmitBtn">Generate ID & PIN</button>
+      </form>
+      <div id="badgePreviewContainer"></div>
+    </div>
+    <div class="card-box hidden" id="recordsPanel">
+      <div class="panel-header">
+        <h2>Worker <span>Records</span></h2>
+      </div>
+      <input type="text" id="recordsSearch" placeholder="Search by name or ID..." style="width:100%;padding:12px;border-radius:10px;background:rgba(255,255,255,.1);border:none;color:#fff;margin-bottom:15px;">
+      <div id="recordsList"></div>
+    </div>
+  </div>
+
 </div>
 
-<!-- Admin Login Modal -->
+<!-- LOGIN MODAL -->
 <div class="modal-backdrop" id="loginModal">
   <div class="modal-card">
-    <h3><i class="fas fa-lock"></i> Admin Access</h3>
-    <p>Enter password to unlock admin controls.</p>
+    <h3>🔒 Admin Access</h3>
     <input type="password" id="adminPassword" placeholder="Admin password" autocomplete="current-password">
-    <div class="err" id="loginErr" style="color:#fca5a5;font-size:.85rem;margin-bottom:14px;display:none;">Incorrect password</div>
+    <div id="loginErr" style="color:#fca5a5;font-size:.85rem;margin-bottom:14px;display:none;">Incorrect password</div>
     <div class="modal-actions">
       <button class="btn-cancel" id="cancelLoginBtn">Cancel</button>
       <button class="btn-login" id="confirmLoginBtn">Login</button>
@@ -324,478 +254,371 @@
   </div>
 </div>
 
-<div class="toast-host" id="toastHost"></div>
-
 <script>
-/* ==================== FIREBASE ==================== */
-const firebaseConfig = {
-  apiKey: "AIzaSyC1WaO1WE-LFayAqLeql0BP5vD8bddgUuE",
-  authDomain: "cleanbite-empire.firebaseapp.com",
-  databaseURL: "https://cleanbite-empire-default-rtdb.firebaseio.com",
-  projectId: "cleanbite-empire",
-  storageBucket: "cleanbite-empire.firebasestorage.app",
-  messagingSenderId: "733995841314",
-  appId: "1:733995841314:web:d82f5452f1fff0fdfad77b"
-};
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
-const auth = firebase.auth();
-const ADMIN_UID = 'dhMDwR34qKYJSs6I9SNY1XDPBFp2';
-const ADMIN_EMAIL = 'cleanbitekitchen.official@gmail.com';
-
-/* ==================== HELPERS ==================== */
-const $ = id => document.getElementById(id);
-const now = () => new Date();
-const todayKey = () => now().toISOString().slice(0,10);
-const escapeHtml = t => { const d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; };
-
-function toast(msg, type = 'info', title = '') {
-  const host = $('toastHost');
-  const icons = {success:'fa-check-circle', warning:'fa-exclamation-triangle', error:'fa-times-circle', info:'fa-info-circle'};
-  const titles = {success:'Success', warning:'Warning', error:'Error', info:'Info'};
-  const el = document.createElement('div');
-  el.className = 'toast ' + type;
-  el.innerHTML = `<i class="fas ${icons[type]}"></i><div class="toast-body"><div class="toast-title">${title || titles[type]}</div><div class="toast-msg">${escapeHtml(msg)}</div></div>`;
-  host.appendChild(el);
-  setTimeout(() => { el.classList.add('leaving'); setTimeout(() => el.remove(), 400); }, 4000);
+// Show all errors on screen
+function showError(msg) {
+  var box = document.getElementById('errorBox');
+  if (box) {
+    box.textContent = 'ERROR: ' + msg;
+    box.classList.remove('hidden');
+  }
+  var load = document.getElementById('loadingOverlay');
+  if (load) load.style.display = 'none';
 }
-
-function getRemark(time) { return time.getHours() < 8 ? 'Good' : 'Present'; }
-
-/* ==================== 5-TAP ADMIN TRIGGER ==================== */
-let tapCount = 0;
-let tapTimer;
-
-$('brandTrigger').addEventListener('click', () => {
-  tapCount++;
-  clearTimeout(tapTimer);
-  tapTimer = setTimeout(() => { tapCount = 0; }, 1000); // Reset after 1s
-
-  if (tapCount >= 5) {
-    tapCount = 0;
-    if (!isAdmin) {
-      $('loginModal').classList.add('show');
-      setTimeout(() => $('adminPassword').focus(), 100);
-    }
-  }
+window.addEventListener('error', function(e) {
+  showError(e.message + ' at line ' + e.lineno);
+});
+window.addEventListener('unhandledrejection', function(e) {
+  showError('Promise: ' + (e.reason && e.reason.message ? e.reason.message : e.reason));
 });
 
-/* ==================== AUTH STATE ==================== */
-let isAdmin = false;
-let isAnonymous = false;
+// Main code wrapped in try/catch
+try {
+  var firebaseConfig = {
+    apiKey: "AIzaSyC1WaO1WE-LFayAqLeql0BP5vD8bddgUuE",
+    authDomain: "cleanbite-empire.firebaseapp.com",
+    databaseURL: "https://cleanbite-empire-default-rtdb.firebaseio.com",
+    projectId: "cleanbite-empire",
+    storageBucket: "cleanbite-empire.firebasestorage.app",
+    messagingSenderId: "733995841314",
+    appId: "1:733995841314:web:d82f5452f1fff0fdfad77b"
+  };
+  firebase.initializeApp(firebaseConfig);
+  var db = firebase.database();
+  var auth = firebase.auth();
+  var ADMIN_UID = 'dhMDwR34qKYJSs6I9SNY1XDPBFp2';
+  var ADMIN_EMAIL = 'cleanbitekitchen.official@gmail.com';
 
-auth.onAuthStateChanged(user => {
-  if (user && user.uid === ADMIN_UID) {
-    isAdmin = true;
-    $('authBtn').classList.add('show');
-    $('mainSlider').style.display = 'block';
-    // Slide to admin panel
-    $('sliderTrack').style.transform = 'translateX(-66.666%)';
-    loadRecords();
-  } else if (user && user.isAnonymous) {
-    isAnonymous = true;
-    isAdmin = false;
-    $('authBtn').classList.remove('show');
-    $('mainSlider').style.display = 'block';
-    // Slide to scanner panel (landing)
-    $('sliderTrack').style.transform = 'translateX(0)';
-    startScanner();
-  } else {
-    auth.signInAnonymously().catch(err => console.warn(err));
-  }
-  $('loadingOverlay').style.display = 'none';
-});
+  var $ = function(id) { return document.getElementById(id); };
+  var now = function() { return new Date(); };
+  var todayKey = function() { return now().toISOString().slice(0,10); };
+  var escapeHtml = function(t) { var d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; };
 
-// Logout
-$('authBtn').addEventListener('click', () => {
-  if (confirm('Log out of admin mode?')) {
-    auth.signOut();
-    $('sliderTrack').style.transform = 'translateX(0)';
-  }
-});
+  function getRemark(time) { return time.getHours() < 8 ? 'Good' : 'Present'; }
 
-/* ==================== ADMIN LOGIN ==================== */
-$('cancelLoginBtn').addEventListener('click', () => {
-  $('loginModal').classList.remove('show');
-  $('adminPassword').value = '';
-  $('loginErr').style.display = 'none';
-});
-
-$('confirmLoginBtn').addEventListener('click', doAdminLogin);
-$('adminPassword').addEventListener('keypress', e => { if (e.key === 'Enter') doAdminLogin(); });
-
-async function doAdminLogin() {
-  const pass = $('adminPassword').value;
-  if (!pass) return;
-  const btn = $('confirmLoginBtn');
-  btn.disabled = true; btn.textContent = '...';
-  $('loginErr').style.display = 'none';
-
-  try {
-    await auth.signInWithEmailAndPassword(ADMIN_EMAIL, pass);
-    $('loginModal').classList.remove('show');
-    $('adminPassword').value = '';
-    toast('Admin mode activated', 'success');
-  } catch (err) {
-    $('loginErr').style.display = 'block';
-    $('adminPassword').value = '';
-  } finally {
-    btn.disabled = false; btn.textContent = 'Login';
-  }
-}
-
-/* ==================== SCANNER LOGIC ==================== */
-let currentCode = null;
-let rotationInterval = null;
-let progressInterval = null;
-let timeLeft = 60;
-
-function generateRandomCode() { return Math.floor(1000 + Math.random() * 9000).toString(); }
-
-async function createNewCode() {
-  if (!isAnonymous && !isAdmin) return;
-  const newCode = generateRandomCode();
-  const nowMs = Date.now();
-  
-  try {
-    currentCode = newCode;
-    $('otpCode').textContent = newCode;
-    timeLeft = 60;
-    $('progressBar').style.width = '100%';
-    
-    await db.ref('portalAuth/' + newCode).set({
-      code: newCode, createdAt: nowMs, expiresAt: nowMs + 60000
+  // 5-tap trigger
+  var tapCount = 0;
+  var tapTimer = null;
+  var brandEl = $('brandTrigger');
+  if (brandEl) {
+    brandEl.addEventListener('click', function() {
+      tapCount++;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(function() { tapCount = 0; }, 1000);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        if (!isAdmin) {
+          $('loginModal').classList.add('show');
+          setTimeout(function() { $('adminPassword').focus(); }, 100);
+        }
+      }
     });
-    cleanupOldCodes();
-  } catch (err) {
-    console.error('Failed to write code:', err);
   }
-}
 
-async function cleanupOldCodes() {
-  const cutoff = Date.now() - (5 * 60 * 1000);
-  try {
-    const snapshot = await db.ref('portalAuth').orderByChild('createdAt').endAt(cutoff).once('value');
-    const updates = {};
-    snapshot.forEach(child => { updates[child.key] = null; });
-    if (Object.keys(updates).length > 0) await db.ref('portalAuth').update(updates);
-  } catch (e) {}
-}
+  var isAdmin = false;
+  var isAnonymous = false;
 
-function startScanner() {
-  if (rotationInterval) clearInterval(rotationInterval);
-  if (progressInterval) clearInterval(progressInterval);
-  if (!$('otpCode').textContent || $('otpCode').textContent === '----') createNewCode();
+  auth.onAuthStateChanged(function(user) {
+    try {
+      if (user && user.uid === ADMIN_UID) {
+        isAdmin = true;
+        $('authBtn').classList.add('show');
+        $('scannerSection').classList.add('hidden');
+        $('workerSection').classList.add('hidden');
+        $('adminSection').classList.remove('hidden');
+        $('mainContainer').classList.add('admin-mode');
+        loadRecords();
+      } else if (user && user.isAnonymous) {
+        isAnonymous = true;
+        isAdmin = false;
+        $('authBtn').classList.remove('show');
+        $('scannerSection').classList.remove('hidden');
+        $('workerSection').classList.add('hidden');
+        $('adminSection').classList.add('hidden');
+        $('mainContainer').classList.remove('admin-mode');
+        startScanner();
+      } else {
+        auth.signInAnonymously().catch(function(err) { showError('Anonymous auth: ' + err.message); });
+      }
+      $('loadingOverlay').style.display = 'none';
+    } catch (err) { showError('onAuthStateChanged: ' + err.message); }
+  });
 
-  progressInterval = setInterval(() => {
-    timeLeft--;
-    if (timeLeft < 0) timeLeft = 0;
-    const pct = (timeLeft / 60) * 100;
-    $('progressBar').style.width = pct + '%';
-    $('progressBar').style.background = pct < 20 ? '#ef4444' : '#D4AF37';
-  }, 1000);
-
-  rotationInterval = setInterval(createNewCode, 60000);
-}
-
-/* ==================== NAVIGATION TABS ==================== */
-document.querySelectorAll('.panel-toggle button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.panel-toggle button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    if (btn.dataset.panel === 'employment') {
-      $('employmentPanel').classList.remove('hidden');
-      $('recordsPanel').classList.add('hidden');
-    } else {
-      $('employmentPanel').classList.add('hidden');
-      $('recordsPanel').classList.remove('hidden');
-      loadRecords();
+  $('authBtn').addEventListener('click', function() {
+    if (confirm('Log out of admin mode?')) {
+      auth.signOut();
     }
   });
-});
 
-/* ==================== EMPLOYMENT ==================== */
-function generateCandidateId() {
-  let digits = '';
-  for (let i = 0; i < 7; i++) digits += Math.floor(Math.random() * 10);
-  return 'CB-' + digits;
-}
-
-async function generateUniqueId() {
-  for (let i = 0; i < 15; i++) {
-    const id = generateCandidateId();
-    const snap = await db.ref('workers/' + id).once('value');
-    if (!snap.exists()) return id;
-  }
-  throw new Error('Could not generate ID');
-}
-
-async function generateUniquePin() {
-  for (let i = 0; i < 15; i++) {
-    const pin = Math.floor(10000 + Math.random() * 90000).toString();
-    const snap = await db.ref('worker_passes/' + pin).once('value');
-    if (!snap.exists()) return pin;
-  }
-  throw new Error('Could not generate PIN');
-}
-
-$('employmentForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (!isAdmin) { toast('Admin only', 'error'); return; }
-
-  const name = $('empFullName').value.trim();
-  const phone = $('empPhone').value.trim();
-  const role = $('empRole').value;
-  const start = $('empStartDate').value;
-  if (!name || !phone || !role || !start) { toast('Fill all fields', 'warning'); return; }
-
-  const btn = $('empSubmitBtn');
-  btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
-
-  try {
-    const workerId = await generateUniqueId();
-    const pin = await generateUniquePin();
-    
-    let photoData = '';
-    const photoFile = $('empPhoto').files[0];
-    if (photoFile) {
-        photoData = await new Promise((res, rej) => {
-            const r = new FileReader();
-            r.onload = e => res(e.target.result);
-            r.onerror = e => rej(e);
-            r.readAsDataURL(photoFile);
-        });
+  // Switch to worker mode from scanner (via a click on the scanner)
+  $('scannerSection').addEventListener('click', function() {
+    if (!isAdmin) {
+      $('scannerSection').classList.add('hidden');
+      $('workerSection').classList.remove('hidden');
     }
+  });
+  $('backToScannerBtn').addEventListener('click', function() {
+    $('workerSection').classList.add('hidden');
+    $('scannerSection').classList.remove('hidden');
+  });
 
-    const worker = {
-      id: workerId, pin: pin, name, phone,
-      role, startDate: start, photo: photoData,
-      registeredAt: now().toISOString()
-    };
+  // Admin login
+  $('cancelLoginBtn').addEventListener('click', function() {
+    $('loginModal').classList.remove('show');
+    $('adminPassword').value = '';
+    $('loginErr').style.display = 'none';
+  });
+  $('confirmLoginBtn').addEventListener('click', doAdminLogin);
+  $('adminPassword').addEventListener('keypress', function(e) { if (e.key === 'Enter') doAdminLogin(); });
 
-    await db.ref('workers/' + workerId).set(worker);
-    await db.ref('worker_passes/' + pin).set({ workerId: workerId });
-
-    showBadgePreview(worker);
-    toast('Worker registered', 'success');
-    $('employmentForm').reset();
-    $('empStartDate').value = todayKey();
-  } catch (err) {
-    toast('Failed: ' + err.message, 'error');
-  } finally {
-    btn.disabled = false; btn.innerHTML = '<i class="fas fa-id-card"></i> Generate ID & PIN';
-  }
-});
-
-function showBadgePreview(worker) {
-  const box = $('badgePreviewContainer');
-  box.innerHTML = `
-    <div class="badge-preview">
-      <h3><i class="fas fa-id-card"></i> Worker Badge</h3>
-      <div class="id-line">${escapeHtml(worker.id)}</div>
-      <div class="pin-line">${escapeHtml(worker.pin)}</div>
-      <div class="qr-box" id="qrPreview"></div>
-      <p><strong>${escapeHtml(worker.name)}</strong> · ${escapeHtml(worker.role)}</p>
-      <button class="btn btn-primary" onclick="printBadge()" style="margin-top:16px;">
-        <i class="fas fa-print"></i> Print Badge
-      </button>
-    </div>
-  `;
-  new QRCode($('qrPreview'), { text: worker.id, width: 150, height: 150, colorDark: "#0a1a2b", colorLight: "#ffffff" });
-  window._currentBadge = worker;
-}
-
-function printBadge() {
-  const w = window._currentBadge;
-  if (!w) return;
-  const canvas = $('qrPreview')?.querySelector('canvas');
-  const img = $('qrPreview')?.querySelector('img');
-  const qrSrc = canvas ? canvas.toDataURL() : (img ? img.src : '');
-
-  const win = window.open('', '_blank');
-  win.document.write(`
-    <html><head><title>Badge - ${w.id}</title>
-    <style>
-      body{font-family:Inter,sans-serif;text-align:center;padding:40px;}
-      .card{border:2px solid #0a1a2b;border-radius:14px;padding:24px;max-width:340px;margin:0 auto;}
-      h2{margin:0 0 4px;color:#D4AF37;}
-      img{width:180px;height:180px;margin:12px 0;border:1px solid #000;padding:6px;}
-      .id{font-family:monospace;font-size:20px;font-weight:800;}
-      .pin{font-family:monospace;font-size:32px;font-weight:900;color:#D4AF37;letter-spacing:6px;margin:8px 0;}
-      .name{font-size:14px;font-weight:700;margin-top:12px;}
-    </style></head><body>
-      <div class="card">
-        <h2>CLEANBITE</h2>
-        <img src="${qrSrc}">
-        <div class="id">${w.id}</div>
-        <div class="pin">${w.pin}</div>
-        <div class="name">${w.name}</div>
-      </div>
-      <script>window.onload=()=>{setTimeout(()=>window.print(),300)}<\/script>
-    </body></html>
-  `);
-  win.document.close();
-}
-
-/* ==================== CLOCK IN (Worker) ==================== */
-let verifiedWorker = null;
-
-$('verifyPinBtn').addEventListener('click', async () => {
-  const pin = $('pinInput').value.trim();
-  if (pin.length !== 5) { toast('PIN must be 5 digits', 'warning'); return; }
-  const btn = $('verifyPinBtn');
-  btn.disabled = true; btn.innerHTML = '...';
-
-  try {
-    const snap = await db.ref('worker_passes/' + pin).once('value');
-    const passData = snap.val();
-    if (!passData) {
-      toast('Invalid PIN', 'error');
-      $('pinInput').value = '';
-      return;
-    }
-    const wSnap = await db.ref('workers/' + passData.workerId).once('value');
-    verifiedWorker = wSnap.val();
-    $('step1Pin').classList.add('hidden');
-    $('step2Code').classList.remove('hidden');
-    $('tabletCodeInput').focus();
-  } catch (err) {
-    toast('Error', 'error');
-  } finally {
-    btn.disabled = false; btn.innerHTML = '<i class="fas fa-arrow-right"></i> Continue';
-  }
-});
-
-$('verifyCodeBtn').addEventListener('click', async () => {
-  const code = $('tabletCodeInput').value.trim();
-  if (code.length !== 4) { toast('Code must be 4 digits', 'warning'); return; }
-  if (!verifiedWorker) { toast('Verify PIN first', 'error'); return; }
-
-  const btn = $('verifyCodeBtn');
-  btn.disabled = true; btn.innerHTML = '...';
-
-  try {
-    const snap = await db.ref('portalAuth/' + code).once('value');
-    const authData = snap.val();
-    if (!authData) { toast('Invalid code', 'error'); return; }
-    if (Date.now() > authData.expiresAt) { toast('Code expired', 'error'); return; }
-
-    const signTime = now();
-    const remark = getRemark(signTime);
-    
-    await db.ref('attendance/' + todayKey() + '/' + verifiedWorker.id).set({
-      name: verifiedWorker.name, workerId: verifiedWorker.id,
-      date: todayKey(), time: signTime.toISOString(),
-      remark, timestamp: signTime.getTime()
+  function doAdminLogin() {
+    var pass = $('adminPassword').value;
+    if (!pass) return;
+    var btn = $('confirmLoginBtn');
+    btn.disabled = true; btn.textContent = '...';
+    $('loginErr').style.display = 'none';
+    auth.signInWithEmailAndPassword(ADMIN_EMAIL, pass).then(function() {
+      $('loginModal').classList.remove('show');
+      $('adminPassword').value = '';
+    }).catch(function(err) {
+      $('loginErr').style.display = 'block';
+      $('adminPassword').value = '';
+    }).then(function() {
+      btn.disabled = false; btn.textContent = 'Login';
     });
-
-    $('step1Pin').classList.add('hidden');
-    $('step2Code').classList.add('hidden');
-    const res = $('resultView');
-    res.classList.remove('hidden');
-    res.innerHTML = `
-      <div style="text-align:center;padding:20px 0;">
-        <i class="fas fa-check-circle" style="font-size:60px;color:var(--success);margin-bottom:16px;"></i>
-        <h2 style="color:var(--success);margin-bottom:8px;">Welcome, ${escapeHtml(verifiedWorker.name.split(' ')[0])}!</h2>
-        <p style="color:rgba(255,255,255,.7);margin-bottom:20px;">Clocked in at ${signTime.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</p>
-        <button class="btn btn-secondary" onclick="location.reload()" style="width:100%;">Done</button>
-      </div>
-    `;
-  } catch (err) {
-    toast('Error', 'error');
-  } finally {
-    btn.disabled = false; btn.innerHTML = '<i class="fas fa-check"></i> Clock In';
   }
-});
 
-$('backToPinBtn').addEventListener('click', () => {
-  $('step2Code').classList.add('hidden');
-  $('step1Pin').classList.remove('hidden');
-  $('pinInput').value = '';
-  verifiedWorker = null;
-});
+  // Scanner
+  var rotationInterval = null;
+  var progressInterval = null;
+  var timeLeft = 60;
 
-/* ==================== RECORDS ==================== */
-async function loadRecords() {
-  if (!isAdmin) return;
-  const list = $('recordsList');
-  list.innerHTML = '<div style="text-align:center;padding:20px;"><i class="fas fa-spinner fa-spin"></i></div>';
+  function generateRandomCode() { return Math.floor(1000 + Math.random() * 9000).toString(); }
 
-  try {
-    const wSnap = await db.ref('workers').once('value');
-    const workers = wSnap.val() || {};
-    if (Object.keys(workers).length === 0) {
-      list.innerHTML = '<div style="text-align:center;padding:20px;color:rgba(255,255,255,.5);">No workers yet.</div>';
-      return;
-    }
-    const aSnap = await db.ref('attendance').once('value');
-    const attendance = aSnap.val() || {};
-    
-    let html = '';
-    Object.values(workers).sort((a,b) => (a.name||'').localeCompare(b.name||'')).forEach(w => {
-        let present = 0, good = 0;
-        Object.keys(attendance).forEach(day => {
-          if (attendance[day][w.id]) {
-            if (attendance[day][w.id].remark === 'Good') good++;
+  function createNewCode() {
+    if (!isAnonymous && !isAdmin) return;
+    var newCode = generateRandomCode();
+    var nowMs = Date.now();
+    if ($('otpCode')) $('otpCode').textContent = newCode;
+    timeLeft = 60;
+    if ($('progressBar')) $('progressBar').style.width = '100%';
+    db.ref('portalAuth/' + newCode).set({ code: newCode, createdAt: nowMs, expiresAt: nowMs + 60000 }).catch(function(e) { console.warn(e); });
+    db.ref('portalAuth').orderByChild('createdAt').endAt(nowMs - 300000).once('value').then(function(snap) {
+      var updates = {};
+      snap.forEach(function(child) { updates[child.key] = null; });
+      if (Object.keys(updates).length > 0) db.ref('portalAuth').update(updates);
+    });
+  }
+
+  function startScanner() {
+    if (rotationInterval) clearInterval(rotationInterval);
+    if (progressInterval) clearInterval(progressInterval);
+    if (!$('otpCode').textContent || $('otpCode').textContent === '----') createNewCode();
+    progressInterval = setInterval(function() {
+      timeLeft--;
+      if (timeLeft < 0) timeLeft = 0;
+      var pct = (timeLeft / 60) * 100;
+      if ($('progressBar')) {
+        $('progressBar').style.width = pct + '%';
+        $('progressBar').style.background = pct < 20 ? '#ef4444' : '#D4AF37';
+      }
+    }, 1000);
+    rotationInterval = setInterval(createNewCode, 60000);
+  }
+
+  // Tabs
+  document.querySelectorAll('.panel-toggle button').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.panel-toggle button').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      if (btn.dataset.panel === 'employment') {
+        $('employmentPanel').classList.remove('hidden');
+        $('recordsPanel').classList.add('hidden');
+      } else {
+        $('employmentPanel').classList.add('hidden');
+        $('recordsPanel').classList.remove('hidden');
+        loadRecords();
+      }
+    });
+  });
+
+  // Employment
+  function generateCandidateId() {
+    var digits = '';
+    for (var i = 0; i < 7; i++) digits += Math.floor(Math.random() * 10);
+    return 'CB-' + digits;
+  }
+  function generateUniqueId() {
+    return new Promise(function(resolve, reject) {
+      var attempts = 0;
+      function tryOnce() {
+        if (attempts >= 15) { reject(new Error('ID fail')); return; }
+        attempts++;
+        var id = generateCandidateId();
+        db.ref('workers/' + id).once('value').then(function(snap) {
+          if (!snap.exists()) resolve(id);
+          else tryOnce();
+        }).catch(reject);
+      }
+      tryOnce();
+    });
+  }
+  function generateUniquePin() {
+    return new Promise(function(resolve, reject) {
+      var attempts = 0;
+      function tryOnce() {
+        if (attempts >= 15) { reject(new Error('PIN fail')); return; }
+        attempts++;
+        var pin = Math.floor(10000 + Math.random() * 90000).toString();
+        db.ref('worker_passes/' + pin).once('value').then(function(snap) {
+          if (!snap.exists()) resolve(pin);
+          else tryOnce();
+        }).catch(reject);
+      }
+      tryOnce();
+    });
+  }
+
+  $('employmentForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!isAdmin) { alert('Admin only'); return; }
+    var name = $('empFullName').value.trim();
+    var phone = $('empPhone').value.trim();
+    var role = $('empRole').value;
+    var start = $('empStartDate').value;
+    if (!name || !phone || !role || !start) { alert('Fill all fields'); return; }
+    var btn = $('empSubmitBtn');
+    btn.disabled = true; btn.textContent = 'Generating...';
+    var workerId, pin;
+    generateUniqueId().then(function(id) {
+      workerId = id;
+      return generateUniquePin();
+    }).then(function(p) {
+      pin = p;
+      var photoFile = $('empPhoto').files[0];
+      if (photoFile) {
+        return new Promise(function(res, rej) {
+          var reader = new FileReader();
+          reader.onload = function(ev) { res(ev.target.result); };
+          reader.onerror = rej;
+          reader.readAsDataURL(photoFile);
+        });
+      }
+      return '';
+    }).then(function(photoData) {
+      var worker = { id: workerId, pin: pin, name: name, phone: phone, role: role, startDate: start, photo: photoData, registeredAt: now().toISOString() };
+      return db.ref('workers/' + workerId).set(worker).then(function() {
+        return db.ref('worker_passes/' + pin).set({ workerId: workerId });
+      }).then(function() { return worker; });
+    }).then(function(worker) {
+      var box = $('badgePreviewContainer');
+      box.innerHTML = '<div class="badge-preview"><h3>Worker Badge</h3><div class="id-line">' + worker.id + '</div><div class="pin-line">' + worker.pin + '</div><p><strong>' + worker.name + '</strong> · ' + worker.role + '</p></div>';
+      alert('Worker registered! ID: ' + worker.id + ' PIN: ' + worker.pin);
+      $('employmentForm').reset();
+      $('empStartDate').value = todayKey();
+    }).catch(function(err) {
+      alert('Failed: ' + err.message);
+    }).then(function() {
+      btn.disabled = false; btn.textContent = 'Generate ID & PIN';
+    });
+  });
+
+  // Clock In
+  var verifiedWorker = null;
+
+  $('verifyPinBtn').addEventListener('click', function() {
+    var pin = $('pinInput').value.trim();
+    if (pin.length !== 5) { alert('PIN must be 5 digits'); return; }
+    var btn = $('verifyPinBtn');
+    btn.disabled = true;
+    db.ref('worker_passes/' + pin).once('value').then(function(snap) {
+      var passData = snap.val();
+      if (!passData) { alert('Invalid PIN'); $('pinInput').value = ''; btn.disabled = false; return; }
+      return db.ref('workers/' + passData.workerId).once('value');
+    }).then(function(wSnap) {
+      if (!wSnap) return;
+      verifiedWorker = wSnap.val();
+      $('step1Pin').classList.add('hidden');
+      $('step2Code').classList.remove('hidden');
+      $('tabletCodeInput').focus();
+      btn.disabled = false;
+    }).catch(function(err) { alert('Error: ' + err.message); btn.disabled = false; });
+  });
+
+  $('verifyCodeBtn').addEventListener('click', function() {
+    var code = $('tabletCodeInput').value.trim();
+    if (code.length !== 4) { alert('Code must be 4 digits'); return; }
+    if (!verifiedWorker) { alert('Verify PIN first'); return; }
+    var btn = $('verifyCodeBtn');
+    btn.disabled = true;
+    db.ref('portalAuth/' + code).once('value').then(function(snap) {
+      var authData = snap.val();
+      if (!authData) { alert('Invalid code'); btn.disabled = false; return; }
+      if (Date.now() > authData.expiresAt) { alert('Code expired'); btn.disabled = false; return; }
+      var signTime = now();
+      return db.ref('attendance/' + todayKey() + '/' + verifiedWorker.id).set({
+        name: verifiedWorker.name, workerId: verifiedWorker.id, date: todayKey(),
+        time: signTime.toISOString(), remark: getRemark(signTime), timestamp: signTime.getTime()
+      }).then(function() {
+        $('step1Pin').classList.add('hidden');
+        $('step2Code').classList.add('hidden');
+        $('resultView').classList.remove('hidden');
+        $('resultView').innerHTML = '<div style="text-align:center;padding:20px 0;"><div style="font-size:60px;margin-bottom:16px;">✓</div><h2 style="color:#10b981;">Welcome, ' + escapeHtml(verifiedWorker.name.split(' ')[0]) + '!</h2><button class="btn btn-secondary" onclick="location.reload()" style="width:100%;margin-top:20px;">Done</button></div>';
+        btn.disabled = false;
+      });
+    }).catch(function(err) { alert('Error: ' + err.message); btn.disabled = false; });
+  });
+
+  $('backToPinBtn').addEventListener('click', function() {
+    $('step2Code').classList.add('hidden');
+    $('step1Pin').classList.remove('hidden');
+    $('pinInput').value = '';
+    verifiedWorker = null;
+  });
+
+  // Records
+  function loadRecords() {
+    if (!isAdmin) return;
+    var list = $('recordsList');
+    list.innerHTML = '<p style="text-align:center;padding:20px;">Loading...</p>';
+    var allWorkers = {};
+    var allAttendance = {};
+    db.ref('workers').once('value').then(function(snap) {
+      allWorkers = snap.val() || {};
+      return db.ref('attendance').once('value');
+    }).then(function(snap) {
+      allAttendance = snap.val() || {};
+      var html = '';
+      Object.keys(allWorkers).forEach(function(key) {
+        var w = allWorkers[key];
+        var present = 0, good = 0;
+        Object.keys(allAttendance).forEach(function(day) {
+          if (allAttendance[day][w.id]) {
+            if (allAttendance[day][w.id].remark === 'Good') good++;
             else present++;
           }
         });
-        const initials = (w.name||'??').split(' ').map(n=>n[0]).slice(0,2).join('').toUpperCase();
-        const avatarStyle = w.photo ? `background-image: url('${w.photo}'); background-size: cover; background-position: center; color: transparent;` : '';
-
-        html += `
-          <div class="record-card">
-            <div class="record-head">
-              <div class="record-avatar" style="${avatarStyle}">${avatarStyle ? '' : initials}</div>
-              <div class="record-info">
-                <h4>${escapeHtml(w.name)}</h4>
-                <p>${escapeHtml(w.id)} · ${escapeHtml(w.role||'')}</p>
-              </div>
-            </div>
-            <div class="record-stats">
-              <div class="record-stat good"><div class="rl">Good</div><div class="rv">${good}</div></div>
-              <div class="record-stat present"><div class="rl">Present</div><div class="rv">${present}</div></div>
-              <div class="record-stat"><div class="rl">Total</div><div class="rv">${present+good}</div></div>
-              <div class="record-stat pin"><div class="rl">PIN</div><div class="rv">${escapeHtml(w.pin||'—')}</div></div>
-            </div>
-            <div class="record-actions">
-              <button class="btn-reset" onclick="resetPin('${escapeHtml(w.id)}')"><i class="fas fa-key"></i> Reset PIN</button>
-            </div>
-          </div>
-        `;
+        var avatarStyle = w.photo ? 'background-image:url(' + w.photo + ');background-size:cover;background-position:center;' : '';
+        html += '<div class="record-card"><div class="record-head"><div class="record-avatar" style="' + avatarStyle + '">' + (w.photo ? '' : (w.name || '?').charAt(0)) + '</div><div class="record-info"><h4>' + escapeHtml(w.name) + '</h4><p>' + escapeHtml(w.id) + ' · ' + escapeHtml(w.role || '') + '</p></div></div><div class="record-stats"><div class="record-stat"><div class="rl">Good</div><div class="rv">' + good + '</div></div><div class="record-stat"><div class="rl">Present</div><div class="rv">' + present + '</div></div><div class="record-stat pin"><div class="rl">PIN</div><div class="rv">' + escapeHtml(w.pin || '—') + '</div></div></div></div>';
       });
-    list.innerHTML = html;
-  } catch (err) {
-    list.innerHTML = '<div style="text-align:center;padding:20px;color:#fca5a5;">Error loading records.</div>';
+      list.innerHTML = html || '<p style="text-align:center;padding:20px;">No workers yet.</p>';
+    }).catch(function(err) {
+      list.innerHTML = '<p style="text-align:center;color:#fca5a5;">Error: ' + escapeHtml(err.message) + '</p>';
+    });
   }
+
+  // Init date
+  document.addEventListener('DOMContentLoaded', function() {
+    if ($('empStartDate')) $('empStartDate').value = todayKey();
+  });
+
+  // Hide loading immediately once script is done parsing
+  var loadEl = document.getElementById('loadingOverlay');
+  if (loadEl) loadEl.style.display = 'none';
+
+} catch (err) {
+  showError(err.message);
 }
-
-$('refreshRecordsBtn').addEventListener('click', loadRecords);
-$('recordsSearch').addEventListener('input', loadRecords);
-
-async function resetPin(workerId) {
-  if (!isAdmin) return;
-  if (!confirm('Reset PIN for this worker?')) return;
-  try {
-    const snap = await db.ref('workers/' + workerId).once('value');
-    const w = snap.val();
-    if (!w) return;
-    if (w.pin) await db.ref('worker_passes/' + w.pin).remove();
-    const newPin = await generateUniquePin();
-    await db.ref('workers/' + workerId + '/pin').set(newPin);
-    await db.ref('worker_passes/' + newPin).set({ workerId: workerId });
-    toast('New PIN: ' + newPin, 'success', 'PIN Reset');
-    loadRecords();
-  } catch (err) {
-    toast('Reset failed', 'error');
-  }
-}
-window.resetPin = resetPin;
-
-/* ==================== INIT ==================== */
-document.addEventListener('DOMContentLoaded', () => {
-  $('empStartDate').value = todayKey();
-});
 </script>
 </body>
 </html>
