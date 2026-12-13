@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CleanBite | Scanner Code</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<style>
+:root {
+--gold: #D4AF37;
+--dark: #0a1a2b;
+--success: #10b981;
+--danger: #ef4444;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+font-family: 'Inter', sans-serif;
+background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0a1a2b 100%);
+color: white;
+height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+text-align: center;
+}
+
+/* Loading */
+#loading {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 20px;
+}
+.spinner {
+width: 50px; height: 50px;
+border: 4px solid rgba(212,175,55,0.2);
+border-top-color: var(--gold);
+border-radius: 50%;
+animation: spin 1s linear infinite;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* Auth Screen */
+#authScreen {
+display: none;
+background: rgba(255,255,255,0.05);
+padding: 40px;
+border-radius: 24px;
+border: 1px solid rgba(255,255,255,0.1);
+box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+max-width: 400px;
+width: 90%;
+}
+#authScreen h1 { color: var(--gold); font-size: 1.5rem; margin-bottom: 10px; }
+#authScreen p { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 24px; }
+#authScreen input {
+width: 100%; padding: 14px; border-radius: 12px;
+border: 1.5px solid rgba(255,255,255,0.15);
+background: rgba(0,0,0,0.2); color: white;
+font-family: inherit; font-size: 1rem; outline: none;
+margin-bottom: 16px; text-align: center;
+}
+#authScreen input:focus { border-color: var(--gold); }
+#authScreen button {
+width: 100%; padding: 14px; border-radius: 12px; border: none;
+background: var(--gold); color: var(--dark);
+font-weight: 800; font-size: 1rem; cursor: pointer;
+transition: 0.2s;
+}
+#authScreen button:hover { transform: translateY(-2px); }
+#authScreen button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+#authError { color: #fca5a5; font-size: 0.85rem; margin-top: 12px; display: none; }
+
+/* Scanner Screen */
+#scannerScreen {
+display: none;
+flex-direction: column;
+align-items: center;
+width: 100%;
+height: 100%;
+padding: 40px;
+justify-content: space-between;
+}
+.header {
+width: 100%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.header .brand {
+font-size: 1.5rem;
+font-weight: 800;
+color: white;
+letter-spacing: 1px;
+}
+.header .brand span { color: var(--gold); }
+.header .status {
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 0.85rem;
+background: rgba(16,185,129,0.15);
+color: var(--success);
+padding: 8px 16px;
+border-radius: 50px;
+font-weight: 600;
+}
+.header .status i { animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+.code-container {
+flex: 1;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 20px;
+}
+.code-label {
+font-size: 1.2rem;
+color: rgba(255,255,255,0.6);
+text-transform: uppercase;
+letter-spacing: 3px;
+font-weight: 600;
+}
+.the-code {
+font-size: 12rem;
+font-weight: 900;
+line-height: 1;
+color: var(--gold);
+letter-spacing: 1rem;
+text-shadow: 0 0 60px rgba(212,175,55,0.4);
+font-variant-numeric: tabular-nums;
+margin-right: -1rem; /* offset letter spacing */
+}
+.progress-bar-container {
+width: 60%;
+max-width: 500px;
+height: 8px;
+background: rgba(255,255,255,0.1);
+border-radius: 10px;
+overflow: hidden;
+margin-top: 20px;
+}
+.progress-bar-fill {
+height: 100%;
+background: var(--gold);
+width: 100%;
+transition: width 1s linear;
+}
+
+.footer {
+width: 100%;
+display: flex;
+justify-content: center;
+color: rgba(255,255,255,0.4);
+font-size: 0.85rem;
+letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+.the-code { font-size: 7rem; letter-spacing: 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- 1. Loading -->
+<div id="loading">
+<div class="spinner"></div>
+<p style="color:rgba(255,255,255,0.6); font-weight:600;">Connecting to CleanBite...</p>
+</div>
+
+<!-- 2. Admin Login -->
+<div id="authScreen">
+<h1>Scanner Mode</h1>
+<p>Enter admin credentials to start generating codes.</p>
+<input type="email" id="adminEmail" placeholder="Admin Email" value="cleanbitekitchen.official@gmail.com" readonly>
+<input type="password" id="adminPassword" placeholder="Password" autocomplete="current-password">
+<button id="loginBtn">Access Scanner</button>
+<div id="authError"><i class="fas fa-circle-exclamation"></i> Incorrect password</div>
+</div>
+
+<!-- 3. The Scanner -->
+<div id="scannerScreen">
+<div class="header">
+<div class="brand">CLEAN<span>BITE</span></div>
+<div class="status" id="connectionStatus"><i class="fas fa-circle"></i> Live</div>
+</div>
+
+<div class="code-container">
+<div class="code-label">Current Code</div>
+<div class="the-code" id="otpCode">----</div>
+<div class="progress-bar-container">
+<div class="progress-bar-fill" id="progressBar"></div>
+</div>
+</div>
+
+<div class="footer">
+EXPIRES IN 60 SECONDS • DO NOT REFRESH
+</div>
+</div>
+
+<script>
+// ==================== FIREBASE SETUP ====================
+const firebaseConfig = {
+apiKey: "AIzaSyC1WaO1WE-LFayAqLeql0BP5vD8bddgUuE",
+authDomain: "cleanbite-empire.firebaseapp.com",
+databaseURL: "https://cleanbite-empire-default-rtdb.firebaseio.com",
+projectId: "cleanbite-empire",
+storageBucket: "cleanbite-empire.firebasestorage.app",
+messagingSenderId: "733995841314",
+appId: "1:733995841314:web:d82f5452f1fff0fdfad77b"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const auth = firebase.auth();
+const ADMIN_UID = 'dhMDwR34qKYJSs6I9SNY1XDPBFp2';
+
+// DOM Elements
+const $ = id => document.getElementById(id);
+
+// ==================== STATE ====================
+let currentCode = null;
+let rotationInterval = null;
+let progressInterval = null;
+let timeLeft = 60;
+
+// ==================== AUTHENTICATION ====================
+// Check if already logged in from a previous session
+auth.onAuthStateChanged(user => {
+if (user && user.uid === ADMIN_UID) {
+$('loading').style.display = 'none';
+$('authScreen').style.display = 'none';
+$('scannerScreen').style.display = 'flex';
+startScanner();
+} else {
+$('loading').style.display = 'none';
+$('authScreen').style.display = 'block';
+$('scannerScreen').style.display = 'none';
+if (rotationInterval) clearInterval(rotationInterval);
+if (progressInterval) clearInterval(progressInterval);
+}
+});
+
+// Handle Login
+$('loginBtn').addEventListener('click', async () => {
+const pass = $('adminPassword').value;
+if (!pass) return;
+const btn = $('loginBtn');
+btn.disabled = true;
+btn.textContent = 'Authenticating...';
+$('authError').style.display = 'none';
+
+try {
+await auth.signInWithEmailAndPassword('cleanbitekitchen.official@gmail.com', pass);
+// Auth listener will handle showing the screen
+} catch (err) {
+$('authError').style.display = 'block';
+$('adminPassword').value = '';
+btn.disabled = false;
+btn.textContent = 'Access Scanner';
+}
+});
+
+// Allow Enter key on password
+$('adminPassword').addEventListener('keypress', (e) => {
+if (e.key === 'Enter') $('loginBtn').click();
+});
+
+// ==================== SCANNER LOGIC ====================
+function generateRandomCode() {
+// Generates a number between 1000 and 9999
+return Math.floor(1000 + Math.random() * 9000).toString();
+}
+
+async function createNewCode() {
+const newCode = generateRandomCode();
+const now = Date.now();
+// We'll store this in Firebase so portal.html can verify it
+try {
+// Optimistically update UI first
+currentCode = newCode;
+$('otpCode').textContent = newCode;
+// Reset timer
+timeLeft = 60;
+$('progressBar').style.width = '100%';
+// Write to Firebase
+await db.ref('portalAuth/' + newCode).set({
+code: newCode,
+createdAt: now,
+expiresAt: now + 60000 // 60 seconds
+});
+
+// Cleanup old codes (older than 5 mins) to prevent bloat
+cleanupOldCodes();
+
+} catch (err) {
+console.error('Failed to write code:', err);
+$('connectionStatus').innerHTML = '<i class="fas fa-circle" style="color:#ef4444"></i> Offline';
+$('connectionStatus').style.background = 'rgba(239,68,68,0.15)';
+$('connectionStatus').style.color = '#ef4444';
+}
+}
+
+async function cleanupOldCodes() {
+const cutoff = Date.now() - (5 * 60 * 1000);
+try {
+const snapshot = await db.ref('portalAuth').orderByChild('createdAt').endAt(cutoff).once('value');
+const updates = {};
+snapshot.forEach(child => {
+updates[child.key] = null;
+});
+if (Object.keys(updates).length > 0) {
+await db.ref('portalAuth').update(updates);
+}
+} catch (e) {
+console.warn('Cleanup failed', e);
+}
+}
+
+function startScanner() {
+if (rotationInterval) clearInterval(rotationInterval);
+if (progressInterval) clearInterval(progressInterval);
+
+// Create first code immediately
+createNewCode();
+
+// Progress bar tick (every 1 second)
+progressInterval = setInterval(() => {
+timeLeft--;
+if (timeLeft < 0) timeLeft = 0;
+const pct = (timeLeft / 60) * 100;
+$('progressBar').style.width = pct + '%';
+// Change color as it gets low
+if (pct < 20) {
+$('progressBar').style.background = '#ef4444';
+} else {
+$('progressBar').style.background = '#D4AF37';
+}
+}, 1000);
+
+// Rotation (every 60 seconds)
+rotationInterval = setInterval(() => {
+createNewCode();
+}, 60000);
+}
+</script>
+</body>
+</html>

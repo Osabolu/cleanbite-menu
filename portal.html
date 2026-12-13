@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CleanBite Empire | Worker Portal</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#D4AF37;
+    --gold-light:rgba(212,175,55,.15);
+    --dark:#0a1a2b;
+    --slate:#1e293b;
+    --gray:#64748b;
+    --light-gray:#e2e8f0;
+    --offwhite:#f8fafc;
+    --success:#10b981;
+    --warning:#f59e0b;
+    --danger:#ef4444;
+    --info:#3b82f6;
+    --white:#fff;
+    --radius:20px;
+    --shadow:0 20px 50px rgba(0,0,0,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{max-width:100%;overflow-x:hidden}
+
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:
+      radial-gradient(circle at 12% 15%, rgba(212,175,55,.10), transparent 45%),
+      radial-gradient(circle at 88% 85%, rgba(59,130,246,.08), transparent 45%),
+      linear-gradient(135deg,#0a1a2b 0%,#142435 55%,#0a1a2b 100%);
+    color:var(--white);
+    min-height:100vh;
+    line-height:1.55;
+    padding:20px 14px 40px;
+  }
+
+  /* ================== TOP BAR ================== */
+  .top-bar{
+    max-width:1200px;margin:0 auto 18px;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:0 8px;gap:14px;flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand i{
+    font-size:30px;
+    background:linear-gradient(135deg,#f5e6a8,#D4AF37 55%,#b49450);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 4px 12px rgba(212,175,55,.35));
+  }
+  .brand h1{font-size:1.35rem;font-weight:800;letter-spacing:.5px;color:#fff}
+  .brand h1 span{color:var(--gold)}
+
+  .panel-toggle{
+    display:flex;gap:4px;background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    padding:6px;border-radius:50px;
+  }
+  .panel-toggle button{
+    background:transparent;border:none;color:rgba(255,255,255,.7);
+    font-family:inherit;font-weight:600;font-size:.8rem;
+    padding:10px 18px;border-radius:50px;
+    cursor:pointer;transition:all .3s ease;
+    display:flex;align-items:center;gap:7px;
+    white-space:nowrap;
+  }
+  .panel-toggle button:hover{color:#fff}
+  .panel-toggle button.active{
+    background:linear-gradient(135deg,#f5e6a8 0%,#D4AF37 50%,#b49450 100%);
+    color:#0a1a2b;font-weight:800;
+    box-shadow:0 6px 18px rgba(212,175,55,.35);
+  }
+
+  /* ================== SLIDER ================== */
+  .slider{
+    max-width:1200px;margin:0 auto;
+    position:relative;overflow:hidden;
+    border-radius:28px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.1);
+    box-shadow:0 30px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter:blur(20px) saturate(140%);
+    -webkit-backdrop-filter:blur(20px) saturate(140%);
+  }
+  .slider-track{
+    display:flex;width:300%;
+    transition:transform .7s cubic-bezier(.4,0,.2,1);
+    will-change:transform;
+  }
+  .slider-track.show-attendance{transform:translateX(-33.333%)}
+  .slider-track.show-records{transform:translateX(-66.666%)}
+  .panel{
+    width:33.333%;padding:34px 34px 40px;
+    flex-shrink:0;min-height:600px;
+  }
+
+  /* ================== SECTION HEADERS ================== */
+  .panel-header{text-align:center;margin-bottom:26px}
+  .panel-header .icon-badge{
+    display:inline-flex;width:64px;height:64px;border-radius:18px;
+    align-items:center;justify-content:center;
+    background:linear-gradient(135deg, rgba(212,175,55,.2), rgba(212,175,55,.05));
+    border:1px solid rgba(212,175,55,.35);
+    color:var(--gold);font-size:26px;margin-bottom:14px;
+    box-shadow:0 8px 24px rgba(212,175,55,.2);
+  }
+  .panel-header h2{font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:6px}
+  .panel-header h2 span{color:var(--gold)}
+  .panel-header p{font-size:.88rem;color:rgba(255,255,255,.65);max-width:480px;margin:0 auto}
+
+  /* ================== FORM ================== */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-field{display:flex;flex-direction:column;gap:6px}
+  .form-field.full{grid-column:1/-1}
+  .form-field label{
+    font-size:.72rem;font-weight:600;letter-spacing:.5px;
+    text-transform:uppercase;color:rgba(255,255,255,.7);
+  }
+  .form-field .input-wrap{position:relative}
+  .form-field .input-wrap>i{
+    position:absolute;left:16px;top:50%;transform:translateY(-50%);
+    color:rgba(212,175,55,.75);font-size:14px;pointer-events:none;
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea{
+    width:100%;padding:13px 16px 13px 44px;
+    background:rgba(255,255,255,.05);
+    border:1.5px solid rgba(255,255,255,.1);
+    border-radius:12px;color:#fff;
+    font-family:inherit;font-size:.92rem;
+    outline:none;transition:all .2s ease;
+  }
+  .form-field textarea{resize:vertical;min-height:70px;padding-left:44px}
+  .form-field select{
+    appearance:none;cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='3'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 16px center;
+    padding-right:44px;
+  }
+  .form-field select option{background:#0a1a2b;color:#fff}
+  .form-field input::placeholder,
+  .form-field textarea::placeholder{color:rgba(255,255,255,.3)}
+  .form-field input:focus,
+  .form-field select:focus,
+  .form-field textarea:focus{
+    border-color:rgba(212,175,55,.75);
+    background:rgba(212,175,55,.06);
+    box-shadow:0 0 0 3px rgba(212,175,55,.12);
+  }
+
+  /* ================== GENERATED ID + QR ================== */
+  .id-preview{
+    background:linear-gradient(135deg, rgba(212,175,55,.15) 0%, rgba(212,175,55,.03) 100%);
+    border:2px dashed rgba(212,175,55,.5);
+    border-radius:16px;padding:18px 20px;margin:22px 0 16px;
+    display:none;
+  }
+  .id-preview.show{display:block;animation:fadeIn .4s ease}
+  .id-preview h4{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:.8px;
+    color:var(--gold);margin-bottom:12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .id-preview .id-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.1);
+    gap:12px;flex-wrap:wrap;
+  }
+  .id-preview .id-row:last-child{border-bottom:none}
+  .id-preview .id-label{font-size:.8rem;color:rgba(255,255,255,.65);font-weight:500}
+  .id-preview .id-value{
+    font-size:1rem;font-weight:800;color:#fff;
+    letter-spacing:2px;font-family:'Courier New',monospace;
+  }
+  .id-preview .id-value.pass{color:var(--gold)}
+  .copy-btn{
+    background:rgba(212,175,55,.15);
+    border:1px solid rgba(212,175,55,.35);
+    color:var(--gold);width:32px;height:32px;border-radius:8px;
+    cursor:pointer;transition:all .2s ease;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:.8rem;
+  }
+  .copy-btn:hover{background:rgba(212,175,55,.3);transform:scale(1.08)}
+
+  .qr-box{
+    margin-top:18px;
+    padding:18px;
+    background:#fff;
+    border-radius:14px;
+    text-align:center;
+  }
+  .qr-box #qrCanvas,
+  .qr-box #qrCanvas img,
+  .qr-box #qrCanvas canvas{
+    display:block;
+    margin:0 auto 12px;
+    max-width:180px;
+    height:auto;
+  }
+  .qr-box p{
+    font-size:.7rem;
+    color:var(--gray);
+    margin-bottom:10px;
+    font-weight:600;
+    letter-spacing:.3px;
+  }
+  .badge-actions{
+    display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;
+  }
+  .badge-btn{
+    flex:1;min-width:120px;
+    padding:10px 14px;border-radius:10px;border:none;
+    font-family:inherit;font-weight:700;font-size:.78rem;
+    cursor:pointer;transition:all .2s ease;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .badge-btn.primary{
+    background:linear-gradient(135deg,#f5e6a8 0%,#D4AF37 50%,#b49450 100%);
+    color:#0a1a2b;
+    box-shadow:0 6px 16px rgba(212,175,55,.3);
+  }
+  .badge-btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(212,175,55,.4)}
+  .badge-btn.secondary{
+    background:var(--offwhite);
+    color:var(--slate);
+    border:1.5px solid var(--light-gray);
+  }
+  .badge-btn.secondary:hover{background:#eef2f7;transform:translateY(-2px)}
+
+  /* ================== BUTTONS ================== */
+  .btn{
+    padding:14px 24px;border:none;border-radius:14px;
+    font-family:inherit;font-weight:700;font-size:.95rem;
+    letter-spacing:.3px;cursor:pointer;transition:all .25s ease;
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    position:relative;overflow:hidden;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,#f5e6a8 0%,#D4AF37 50%,#b49450 100%);
+    color:#0a1a2b;width:100%;margin-top:8px;
+    box-shadow:0 12px 28px rgba(212,175,55,.32);
+  }
+  .btn-primary::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);
+    transform:translateX(-100%);transition:transform .6s ease;
+  }
+  .btn-primary:hover::before{transform:translateX(100%)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(212,175,55,.42)}
+  .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
+  .btn-secondary{
+    background:rgba(255,255,255,.08);color:#fff;
+    border:1.5px solid rgba(255,255,255,.15);
+    flex:1;min-width:140px;
+  }
+  .btn-secondary:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+  .btn-ghost{
+    background:transparent;color:rgba(255,255,255,.7);
+    padding:10px 16px;font-size:.85rem;
+    border:1px solid rgba(255,255,255,.1);
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.06);color:#fff}
+
+  /* ================== QR SCAN PANEL ================== */
+  .scan-stage{text-align:center;padding:14px 0}
+  .scan-icon{
+    width:120px;height:120px;margin:0 auto 22px;
+    border-radius:26px;
+    background:radial-gradient(circle at 35% 30%, rgba(212,175,55,.35), rgba(212,175,55,.05) 70%);
+    border:2px solid rgba(212,175,55,.5);
+    display:flex;align-items:center;justify-content:center;
+    font-size:48px;color:var(--gold);
+    box-shadow:0 0 50px rgba(212,175,55,.3), inset 0 1px 0 rgba(255,255,255,.1);
+    animation:pulseGold 2.5s ease-in-out infinite;
+  }
+  @keyframes pulseGold{
+    0%,100%{box-shadow:0 0 40px rgba(212,175,55,.3), inset 0 1px 0 rgba(255,255,255,.1)}
+    50%{box-shadow:0 0 70px rgba(212,175,55,.55), inset 0 1px 0 rgba(255,255,255,.1)}
+  }
+  .scan-stage h3{font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:8px}
+  .scan-stage p{font-size:.85rem;color:rgba(255,255,255,.65);max-width:440px;margin:0 auto 20px}
+
+  .qr-input-box{
+    max-width:420px;margin:0 auto;
+    display:flex;flex-direction:column;gap:14px;
+  }
+  .qr-input-box .form-field input{
+    text-align:center;font-family:'Courier New',monospace;
+    letter-spacing:3px;font-weight:700;font-size:1rem;
+    padding-left:44px;
+  }
+
+  /* ================== WELCOME / ACCESS GRANTED SCREEN ================== */
+  .welcome-screen{
+    text-align:center;
+    padding:40px 20px;
+    animation:fadeIn .5s ease;
+  }
+  .welcome-screen .icon-ring{
+    width:100px;height:100px;margin:0 auto 24px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, rgba(212,175,55,.4), rgba(212,175,55,.05) 70%);
+    border:2px solid rgba(212,175,55,.5);
+    display:flex;align-items:center;justify-content:center;
+    font-size:42px;color:var(--gold);
+    box-shadow:0 0 50px rgba(212,175,55,.35), inset 0 1px 0 rgba(255,255,255,.15);
+    animation:popIn .5s cubic-bezier(.34,1.56,.64,1);
+  }
+  .welcome-screen .icon-ring.success{
+    background:radial-gradient(circle at 35% 30%, rgba(16,185,129,.4), rgba(16,185,129,.05) 70%);
+    border-color:rgba(16,185,129,.5);
+    color:var(--success);
+    box-shadow:0 0 50px rgba(16,185,129,.35), inset 0 1px 0 rgba(255,255,255,.15);
+  }
+  .welcome-screen h2{
+    font-size:2rem;font-weight:800;color:#fff;
+    margin-bottom:10px;line-height:1.2;
+  }
+  .welcome-screen h2 span{color:var(--gold)}
+  .welcome-screen h2.success-text{color:var(--success)}
+  .welcome-screen p{
+    font-size:1rem;color:rgba(255,255,255,.7);
+    margin-bottom:28px;max-width:420px;margin-left:auto;margin-right:auto;
+  }
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes popIn{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+
+  /* ================== ATTENDANCE CARD ================== */
+  .card{
+    background:#fff;color:var(--slate);
+    border-radius:var(--radius);padding:28px;
+    box-shadow:var(--shadow);margin-top:18px;
+    animation:fadeIn .5s ease;
+  }
+  .card-brand{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    border-bottom:2px solid var(--gold);padding-bottom:14px;margin-bottom:16px;
+    gap:12px;flex-wrap:wrap;
+  }
+  .card-brand-left{display:flex;align-items:center;gap:12px}
+  .card-brand-left i{font-size:26px;color:var(--gold)}
+  .card-brand-left h3{font-size:1.05rem;font-weight:800;color:var(--dark);letter-spacing:.3px}
+  .card-brand-left h3 span{color:var(--gold)}
+  .card-brand-left p{font-size:.65rem;color:var(--gray);letter-spacing:.5px;text-transform:uppercase;font-weight:600}
+  .card-brand-right{text-align:right}
+  .card-brand-right .date-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.5px;color:var(--gray);font-weight:600}
+  .card-brand-right .date-value{font-size:.88rem;font-weight:700;color:var(--slate)}
+
+  .worker-summary{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+    margin-bottom:18px;
+  }
+  .summary-box{
+    background:var(--offwhite);padding:12px 10px;border-radius:12px;
+    text-align:center;border:1px solid var(--light-gray);
+  }
+  .summary-box .lbl{font-size:.6rem;text-transform:uppercase;letter-spacing:.5px;color:var(--gray);font-weight:700;margin-bottom:4px}
+  .summary-box .val{font-size:1rem;font-weight:800;color:var(--slate)}
+  .summary-box .val.gold{color:var(--gold)}
+  .summary-box .val.success{color:var(--success)}
+
+  .card-table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:.85rem}
+  .card-table thead th{
+    background:var(--dark);color:#fff;font-size:.68rem;
+    letter-spacing:.5px;text-transform:uppercase;
+    padding:10px 8px;text-align:left;font-weight:700;
+  }
+  .card-table thead th:first-child{border-radius:8px 0 0 8px}
+  .card-table thead th:last-child{border-radius:0 8px 8px 0}
+  .card-table tbody td{
+    padding:12px 8px;border-bottom:1px dashed var(--light-gray);
+    color:var(--slate);font-weight:500;
+  }
+  .card-table tbody tr:last-child td{border-bottom:none}
+
+  .badge-tag{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:4px 10px;border-radius:30px;
+    font-size:.68rem;font-weight:700;letter-spacing:.3px;
+  }
+  .badge-tag.good{background:#e8f5e9;color:#1e7e34}
+  .badge-tag.present{background:#fef3c7;color:#92400e}
+  .badge-tag.absent{background:#fee2e2;color:#991b1b}
+
+  .card-footer{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    gap:20px;margin-top:8px;padding-top:16px;
+    border-top:1px dashed var(--light-gray);flex-wrap:wrap;
+  }
+  .stamp-box{
+    width:110px;height:110px;border:2px dashed var(--gray);
+    border-radius:12px;display:flex;align-items:center;justify-content:center;
+    text-align:center;font-size:.65rem;color:var(--gray);
+    letter-spacing:.5px;text-transform:uppercase;font-weight:600;
+    line-height:1.3;padding:8px;flex-shrink:0;
+  }
+  .sig-block{flex:1;min-width:180px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+  .sig-block label{font-size:.62rem;text-transform:uppercase;letter-spacing:.5px;color:var(--gray);font-weight:600}
+  .sig-block .line{width:100%;border-bottom:1.5px solid var(--dark);height:22px}
+
+  .card-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .card-actions .btn-print{
+    flex:1;min-width:150px;
+    background:linear-gradient(135deg,#f5e6a8 0%,#D4AF37 50%,#b49450 100%);
+    color:#0a1a2b;
+    padding:13px 20px;border-radius:12px;border:none;cursor:pointer;
+    font-family:inherit;font-weight:700;font-size:.88rem;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    box-shadow:0 10px 22px rgba(212,175,55,.3);transition:all .2s ease;
+  }
+  .card-actions .btn-print:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(212,175,55,.4)}
+
+  /* ================== RECORDS PANEL ================== */
+  .records-search{display:flex;gap:10px;margin-bottom:18px}
+  .records-search .form-field{flex:1}
+  .records-list{display:flex;flex-direction:column;gap:12px;max-height:600px;overflow-y:auto;padding-right:6px}
+  .records-list::-webkit-scrollbar{width:6px}
+  .records-list::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:10px}
+  .records-list::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px}
+
+  .record-card{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:16px;padding:16px 18px;
+    transition:all .2s ease;cursor:pointer;
+  }
+  .record-card:hover{
+    background:rgba(212,175,55,.08);
+    border-color:rgba(212,175,55,.35);
+    transform:translateX(4px);
+  }
+  .record-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .record-avatar{
+    width:44px;height:44px;border-radius:12px;
+    background:linear-gradient(135deg, rgba(212,175,55,.25), rgba(212,175,55,.08));
+    border:1px solid rgba(212,175,55,.35);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold);font-size:18px;flex-shrink:0;
+    font-weight:800;
+  }
+  .record-info{flex:1;min-width:0}
+  .record-info h4{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .record-info p{font-size:.72rem;color:rgba(255,255,255,.55);font-family:monospace}
+  .record-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .record-stat{
+    background:rgba(255,255,255,.04);
+    border-radius:8px;padding:8px 4px;text-align:center;
+  }
+  .record-stat .rl{font-size:.55rem;text-transform:uppercase;letter-spacing:.3px;color:rgba(255,255,255,.5);font-weight:700;margin-bottom:2px}
+  .record-stat .rv{font-size:.85rem;font-weight:800;color:#fff}
+  .record-stat.good .rv{color:#34d399}
+  .record-stat.present .rv{color:#fbbf24}
+  .record-stat.absent .rv{color:#f87171}
+
+  .record-expand{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .record-card.open .record-expand{
+    max-height:800px;margin-top:14px;padding-top:14px;
+    border-top:1px dashed rgba(255,255,255,.15);
+  }
+  .record-history-table{
+    width:100%;border-collapse:collapse;font-size:.75rem;
+    background:rgba(255,255,255,.04);border-radius:10px;overflow:hidden;
+  }
+  .record-history-table thead th{
+    background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);
+    padding:8px 8px;text-align:left;font-size:.62rem;
+    text-transform:uppercase;letter-spacing:.5px;font-weight:700;
+  }
+  .record-history-table tbody td{
+    padding:8px 8px;color:rgba(255,255,255,.8);
+    border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  .record-history-table tbody tr:last-child td{border-bottom:none}
+  .record-actions{display:flex;gap:8px;margin-top:12px}
+  .record-actions button{
+    flex:1;padding:9px 12px;border-radius:8px;border:none;
+    font-family:inherit;font-weight:700;font-size:.75rem;
+    cursor:pointer;transition:all .2s ease;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .record-actions .btn-print{
+    background:linear-gradient(135deg,#f5e6a8 0%,#D4AF37 50%,#b49450 100%);
+    color:#0a1a2b;
+  }
+  .record-actions .btn-print:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(212,175,55,.35)}
+  .record-actions .btn-qr{
+    background:rgba(255,255,255,.08);color:#fff;
+    border:1px solid rgba(255,255,255,.15);
+  }
+  .record-actions .btn-qr:hover{background:rgba(255,255,255,.14)}
+
+  .empty-state{text-align:center;padding:50px 20px;color:rgba(255,255,255,.5)}
+  .empty-state i{font-size:48px;color:rgba(212,175,55,.4);margin-bottom:14px;display:block}
+  .empty-state p{font-size:.9rem}
+
+  /* ================== FADE TOASTS ================== */
+  .toast-host{
+    position:fixed;top:24px;right:24px;z-index:99999;
+    display:flex;flex-direction:column;gap:10px;
+    pointer-events:none;
+  }
+  .toast{
+    pointer-events:auto;background:#fff;border-radius:14px;
+    padding:16px 20px;min-width:280px;max-width:360px;
+    display:flex;align-items:flex-start;gap:12px;
+    box-shadow:0 20px 50px rgba(0,0,0,.18);
+    border-left:5px solid var(--gold);
+    opacity:0;transform:translateY(-10px);
+    animation:toastIn .45s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  .toast.success{border-left-color:var(--success)}
+  .toast.warning{border-left-color:var(--warning)}
+  .toast.error{border-left-color:var(--danger)}
+  .toast.info{border-left-color:var(--info)}
+  .toast.leaving{animation:toastOut .4s cubic-bezier(.4,0,.2,1) forwards}
+  .toast i{font-size:20px;flex-shrink:0;margin-top:2px}
+  .toast.success i{color:var(--success)}
+  .toast.warning i{color:var(--warning)}
+  .toast.error i{color:var(--danger)}
+  .toast.info i{color:var(--info)}
+  .toast .toast-body{flex:1}
+  .toast .toast-title{font-weight:700;font-size:.88rem;color:var(--slate);margin-bottom:3px}
+  .toast .toast-msg{font-size:.8rem;color:var(--gray);line-height:1.4}
+  .toast .toast-close{background:none;border:none;color:var(--gray);cursor:pointer;font-size:16px;padding:0;flex-shrink:0;line-height:1}
+  .toast .toast-close:hover{color:var(--slate)}
+
+  @keyframes toastIn{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes toastOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-8px) scale(.97)}}
+
+  /* ================== LOADING OVERLAY ================== */
+  .loading-overlay{
+    position:fixed;inset:0;background:rgba(10,26,43,.85);
+    backdrop-filter:blur(8px);z-index:999999;
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:20px;animation:fadeIn .3s ease;
+  }
+  .loading-overlay.hidden{display:none}
+  .loading-spinner{
+    width:64px;height:64px;border-radius:50%;
+    border:3px solid rgba(212,175,55,.2);
+    border-top-color:var(--gold);
+    animation:spin 1s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .loading-overlay p{color:rgba(255,255,255,.7);font-size:.9rem;letter-spacing:.5px}
+
+  /* ================== QR-ONLY MODE (when ?id= present) ================== */
+  .qr-mode{
+    display:none;
+    max-width:560px;margin:0 auto;
+    padding:60px 24px;
+    min-height:100vh;
+    flex-direction:column;justify-content:center;
+  }
+  body.qr-scan-mode .top-bar,
+  body.qr-scan-mode .slider,
+  body.qr-scan-mode .panel-toggle{display:none !important}
+  body.qr-scan-mode .qr-mode{display:flex}
+  body.qr-scan-mode{padding:0}
+
+  .qr-mode .welcome-screen{padding:0}
+  .qr-mode .pass-form{
+    max-width:360px;margin:0 auto;width:100%;
+  }
+  .qr-mode .pass-form .form-field{margin-bottom:14px}
+
+  /* ================== UTIL ================== */
+  .hidden{display:none !important}
+
+  /* ================== PRINT ================== */
+  @media print{
+    body{background:#fff !important;padding:0;color:#000}
+    .top-bar, .panel-toggle, .panel-header, .scan-stage, .form-grid,
+    .id-preview, .card-actions, .toast-host, .loading-overlay,
+    .records-search, .record-actions, .record-expand,
+    .welcome-screen, .qr-mode{display:none !important}
+    .slider, .slider-track{background:#fff;border:none;box-shadow:none;border-radius:0;overflow:visible;display:block;width:100%}
+    .panel{padding:0;min-height:0;width:100%}
+    .panel.employment-panel, .panel.records-panel{display:none !important}
+    .card{box-shadow:none;border:1.5px solid #000;border-radius:0;padding:22px;margin:0}
+    .card-table thead th{background:#000 !important;color:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .badge-tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    @page{margin:12mm}
+  }
+
+  /* ================== RESPONSIVE ================== */
+  @media (max-width:820px){
+    .panel{padding:28px 20px 32px;min-height:auto}
+    .form-grid{grid-template-columns:1fr}
+    .panel-toggle{width:100%;justify-content:center;flex-wrap:wrap}
+    .panel-toggle button{flex:1;justify-content:center;padding:10px 8px;font-size:.72rem;min-width:90px}
+    .top-bar{padding:0}
+    .brand h1{font-size:1.15rem}
+    .worker-summary{grid-template-columns:1fr 1fr}
+    .card{padding:20px 16px}
+    .card-table thead th{font-size:.6rem;padding:8px 5px}
+    .card-table tbody td{font-size:.78rem;padding:10px 5px}
+    .card-footer{flex-direction:column;align-items:stretch}
+    .stamp-box{width:100%;height:100px}
+    .sig-block{align-items:flex-start}
+    .toast-host{top:12px;right:12px;left:12px}
+    .toast{min-width:auto;max-width:none}
+    .record-stats{grid-template-columns:1fr 1fr}
+    .welcome-screen h2{font-size:1.5rem}
+  }
+  @media (max-width:420px){
+    .panel{padding:22px 14px 26px}
+    .panel-header h2{font-size:1.2rem}
+    .scan-icon{width:96px;height:96px;font-size:38px}
+    .id-preview .id-value{font-size:.88rem;letter-spacing:1px}
+    .worker-summary{grid-template-columns:1fr}
+    .record-stats{grid-template-columns:1fr 1fr}
+    .welcome-screen h2{font-size:1.3rem}
+    .welcome-screen .icon-ring{width:80px;height:80px;font-size:34px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= LOADING OVERLAY ================= -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <p>Connecting to CleanBite database…</p>
+</div>
+
+<!-- ================= QR SCAN MODE (only when ?id= present) ================= -->
+<div class="qr-mode" id="qrMode">
+  <!-- Step 1: Enter pass -->
+  <div id="qrStepPass" class="welcome-screen">
+    <div class="icon-ring">
+      <i class="fas fa-key"></i>
+    </div>
+    <h2>Welcome</h2>
+    <p>Please enter your Pass ID to continue.</p>
+    <form class="pass-form" id="qrPassForm">
+      <div class="form-field">
+        <label for="qrPassInput">Pass ID</label>
+        <div class="input-wrap">
+          <i class="fas fa-key"></i>
+          <input type="password" id="qrPassInput" placeholder="Enter your pass ID" autocomplete="off" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" id="qrAccessBtn">
+        <i class="fas fa-unlock"></i>
+        <span>Access</span>
+      </button>
+    </form>
+    <div id="qrError" style="margin-top:14px;display:none;color:#fecaca;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.45);padding:10px 14px;border-radius:10px;font-size:.85rem;">
+      <i class="fas fa-circle-exclamation" style="color:#ef4444;margin-right:6px;"></i>
+      <span id="qrErrorText">Incorrect pass.</span>
+    </div>
+  </div>
+
+  <!-- Step 2: Access granted -->
+  <div id="qrStepGranted" class="welcome-screen hidden">
+    <div class="icon-ring success">
+      <i class="fas fa-check"></i>
+    </div>
+    <h2 class="success-text">Access Granted</h2>
+    <p id="qrGrantedName">Welcome, Worker!</p>
+  </div>
+
+  <!-- Step 3: Auto-filled attendance card -->
+  <div id="qrStepCard" class="hidden">
+    <div class="card" id="qrCardContent"></div>
+    <div class="card-actions">
+      <button class="btn-print" onclick="window.print()">
+        <i class="fas fa-print"></i> Print / Save as PDF
+      </button>
+      <button class="btn-secondary" onclick="location.href=location.pathname" style="background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.15);padding:13px 20px;border-radius:12px;font-family:inherit;font-weight:700;font-size:.88rem;cursor:pointer;">
+        <i class="fas fa-arrow-rotate-left"></i> Done
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MAIN APP (normal mode) ================= -->
+<div id="mainApp">
+
+<!-- ================= TOP BAR ================= -->
+<div class="top-bar">
+  <div class="brand">
+    <i class="fas fa-crown"></i>
+    <h1>CLEAN<span>BITE</span></h1>
+  </div>
+  <div class="panel-toggle">
+    <button class="active" data-panel="employment">
+      <i class="fas fa-user-plus"></i> Employment
+    </button>
+    <button data-panel="attendance">
+      <i class="fas fa-qrcode"></i> Attendance
+    </button>
+    <button data-panel="records">
+      <i class="fas fa-clipboard-list"></i> Records
+    </button>
+  </div>
+</div>
+
+<!-- ================= SLIDER ================= -->
+<div class="slider">
+  <div class="slider-track" id="sliderTrack">
+
+    <!-- ============ PANEL 1 — EMPLOYMENT ============ -->
+    <div class="panel employment-panel">
+      <div class="panel-header">
+        <div class="icon-badge"><i class="fas fa-user-plus"></i></div>
+        <h2>New <span>Employment</span> Form</h2>
+        <p>Register a new worker. An ID, pass, and QR badge will be generated automatically.</p>
+      </div>
+
+      <form id="employmentForm" autocomplete="off">
+        <div class="form-grid">
+          <div class="form-field full">
+            <label for="empFullName">Full Name *</label>
+            <div class="input-wrap">
+              <i class="fas fa-user"></i>
+              <input type="text" id="empFullName" placeholder="e.g. Emmanuel Osabolu" required>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="empPhone">Phone Number *</label>
+            <div class="input-wrap">
+              <i class="fas fa-phone-alt"></i>
+              <input type="tel" id="empPhone" placeholder="e.g. 08012345678" required>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="empEmail">Email Address</label>
+            <div class="input-wrap">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="empEmail" placeholder="optional@email.com">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="empRole">Role / Position *</label>
+            <div class="input-wrap">
+              <i class="fas fa-briefcase"></i>
+              <select id="empRole" required>
+                <option value="">Select role...</option>
+                <option>Production</option>
+                <option>Packaging</option>
+                <option>Delivery</option>
+                <option>Sales</option>
+                <option>Cleaning</option>
+                <option>Supervisor</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="empStartDate">Start Date *</label>
+            <div class="input-wrap">
+              <i class="fas fa-calendar"></i>
+              <input type="date" id="empStartDate" required>
+            </div>
+          </div>
+
+          <div class="form-field full">
+            <label for="empAddress">Home Address</label>
+            <div class="input-wrap">
+              <i class="fas fa-map-marker-alt"></i>
+              <textarea id="empAddress" placeholder="Optional — full home address"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="id-preview" id="idPreview">
+          <h4><i class="fas fa-id-card"></i> Worker Credentials &amp; QR Badge</h4>
+          <div class="id-row">
+            <span class="id-label">Worker ID</span>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="id-value" id="genId">CB-0000000</span>
+              <button type="button" class="copy-btn" onclick="copyText('genId', this)">
+                <i class="fas fa-copy"></i>
+              </button>
+            </div>
+          </div>
+          <div class="id-row">
+            <span class="id-label">Pass Code (middle 3 digits)</span>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="id-value pass" id="genPass">000</span>
+              <button type="button" class="copy-btn" onclick="copyText('genPass', this)">
+                <i class="fas fa-copy"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="qr-box">
+            <p><i class="fas fa-qrcode" style="color:var(--gold);margin-right:4px;"></i> Worker QR Badge</p>
+            <div id="qrCanvas"></div>
+            <div class="badge-actions">
+              <button type="button" class="badge-btn primary" id="printBadgeBtn">
+                <i class="fas fa-print"></i> Print Badge
+              </button>
+              <button type="button" class="badge-btn secondary" id="downloadQrBtn">
+                <i class="fas fa-download"></i> Save QR
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="empSubmitBtn">
+          <i class="fas fa-id-card"></i>
+          <span>Generate ID, Pass &amp; QR Badge</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- ============ PANEL 2 — ATTENDANCE ============ -->
+    <div class="panel scan-panel">
+      <div class="panel-header">
+        <div class="icon-badge"><i class="fas fa-qrcode"></i></div>
+        <h2>QR <span>Attendance</span></h2>
+        <p>Scan the worker's QR badge or enter their ID, then enter the pass to sign in.</p>
+      </div>
+
+      <div id="scanView">
+        <div class="scan-stage">
+          <div class="scan-icon">
+            <i class="fas fa-qrcode"></i>
+          </div>
+          <h3>Scan QR Badge or Enter ID</h3>
+          <p>Scanning the printed badge auto-fills the Worker ID. Otherwise type it manually.</p>
+        </div>
+
+        <div class="qr-input-box">
+          <div class="form-field">
+            <label for="scanId">Worker ID</label>
+            <div class="input-wrap">
+              <i class="fas fa-id-badge"></i>
+              <input type="text" id="scanId" placeholder="CB-0000000" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="form-field" id="passFieldWrapper" style="display:none;">
+            <label for="scanPass">Pass Code</label>
+            <div class="input-wrap" style="position:relative">
+              <i class="fas fa-key"></i>
+              <input type="password" id="scanPass" placeholder="Enter your pass" autocomplete="off" style="padding-right:48px;">
+              <button type="button" id="toggleScanPw" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,.4);cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:6px;">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="verifyBtn">
+            <i class="fas fa-search"></i>
+            <span>Find Worker</span>
+          </button>
+        </div>
+
+        <div style="text-align:center;margin-top:20px;">
+          <button type="button" class="btn btn-ghost" id="manualModeBtn">
+            <i class="fas fa-keyboard"></i> Enter ID manually
+          </button>
+        </div>
+      </div>
+
+      <!-- RESULT VIEW -->
+      <div id="resultView" class="hidden"></div>
+    </div>
+
+    <!-- ============ PANEL 3 — RECORDS ============ -->
+    <div class="panel records-panel">
+      <div class="panel-header">
+        <div class="icon-badge"><i class="fas fa-clipboard-list"></i></div>
+        <h2>Attendance <span>Records</span></h2>
+        <p>All registered workers, their cumulative attendance, and daily history.</p>
+      </div>
+
+      <div class="records-search">
+        <div class="form-field">
+          <div class="input-wrap">
+            <i class="fas fa-search"></i>
+            <input type="text" id="recordsSearch" placeholder="Search by name or ID…" autocomplete="off">
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost" id="refreshRecordsBtn">
+          <i class="fas fa-sync-alt"></i>
+        </button>
+      </div>
+
+      <div id="recordsList" class="records-list"></div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /mainApp -->
+
+<!-- ================= TOAST HOST ================= -->
+<div class="toast-host" id="toastHost"></div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+<!-- QR Code library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+/* =====================================================
+   FIREBASE
+   ===================================================== */
+const firebaseConfig = {
+  apiKey: "AIzaSyC1WaO1WE-LFayAqLeql0BP5vD8bddgUuE",
+  authDomain: "cleanbite-empire.firebaseapp.com",
+  databaseURL: "https://cleanbite-empire-default-rtdb.firebaseio.com",
+  projectId: "cleanbite-empire",
+  storageBucket: "cleanbite-empire.firebasestorage.app",
+  messagingSenderId: "733995841314",
+  appId: "1:733995841314:web:d82f5452f1fff0fdfad77b"
+};
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+
+/* =====================================================
+   HELPERS
+   ===================================================== */
+const $ = id => document.getElementById(id);
+const now = () => new Date();
+const todayKey = () => now().toISOString().slice(0,10);
+
+function getBaseUrl(){
+  const url = new URL(window.location.href);
+  url.search = '';
+  url.hash = '';
+  return url.toString();
+}
+function buildQrUrl(workerId){
+  return getBaseUrl() + '?id=' + encodeURIComponent(workerId);
+}
+function escapeHtml(t){
+  const d = document.createElement('div');
+  d.textContent = t || '';
+  return d.innerHTML;
+}
+function formatTime(d){ return d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}); }
+function formatDate(d){ return d.toLocaleDateString([], {weekday:'short', year:'numeric', month:'short', day:'numeric'}); }
+
+/* =====================================================
+   TOASTS
+   ===================================================== */
+function toast(msg, type = 'info', title = ''){
+  const host = $('toastHost');
+  if (!host) return;
+  const icons = {success:'fa-check-circle', warning:'fa-exclamation-triangle', error:'fa-times-circle', info:'fa-info-circle'};
+  const titles = {success:'Success', warning:'Warning', error:'Error', info:'Info'};
+
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.innerHTML = `
+    <i class="fas ${icons[type] || icons.info}"></i>
+    <div class="toast-body">
+      <div class="toast-title">${title || titles[type] || 'Notice'}</div>
+      <div class="toast-msg">${escapeHtml(msg)}</div>
+    </div>
+    <button class="toast-close" aria-label="Dismiss"><i class="fas fa-times"></i></button>
+  `;
+  el.querySelector('.toast-close').addEventListener('click', () => dismiss(el));
+  host.appendChild(el);
+  setTimeout(() => dismiss(el), 4500);
+}
+function dismiss(el){
+  if (!el || !el.parentElement) return;
+  el.classList.add('leaving');
+  el.addEventListener('animationend', () => el.remove(), {once:true});
+}
+
+/* =====================================================
+   ID GENERATION
+   ===================================================== */
+function generateCandidateId(){
+  let digits = '';
+  for (let i=0; i<7; i++) digits += Math.floor(Math.random() * 10);
+  return { id: 'CB-' + digits, pass: digits.substring(2, 5) };
+}
+async function generateUniqueId(){
+  for (let attempt = 0; attempt < 15; attempt++){
+    const c = generateCandidateId();
+    const snap = await database.ref('workers/' + c.id).once('value');
+    if (!snap.exists()) return c;
+  }
+  const ts = Date.now().toString().slice(-4);
+  const rand = Math.floor(Math.random()*1000).toString().padStart(3,'0');
+  const digits = rand + ts;
+  return { id: 'CB-' + digits, pass: digits.substring(2,5) };
+}
+
+/* =====================================================
+   REMARK LOGIC
+   Before 8 AM → Good · 8 AM or later → Present
+   ===================================================== */
+function getRemark(time){
+  return time.getHours() < 8 ? 'Good' : 'Present';
+}
+
+/* =====================================================
+   STATS
+   ===================================================== */
+async function computeStats(worker){
+  const snap = await database.ref('attendance').once('value');
+  const all = snap.val() || {};
+  return computeStatsFromData(worker, all);
+}
+function computeStatsFromData(worker, all){
+  const days = Object.keys(all).sort();
+  const startDate = worker.startDate ? new Date(worker.startDate) : null;
+  const today = now(); today.setHours(0,0,0,0);
+
+  let workdays = 0;
+  if (startDate){
+    const cur = new Date(startDate); cur.setHours(0,0,0,0);
+    while (cur <= today){ workdays++; cur.setDate(cur.getDate() + 1); }
+  }
+  let goodDays = 0, presentDays = 0, totalDays = 0;
+  const history = [];
+  days.forEach(day => {
+    const rec = all[day] && all[day][worker.id];
+    if (rec){
+      totalDays++;
+      if (rec.remark === 'Good') goodDays++;
+      else if (rec.remark === 'Present') presentDays++;
+      history.push(rec);
+    }
+  });
+  return {
+    workdays, goodDays, presentDays,
+    absentDays: Math.max(0, workdays - totalDays),
+    totalDays, history
+  };
+}
+
+/* =====================================================
+   CARD HTML BUILDER
+   ===================================================== */
+function buildCardHtml(worker, time, remark, stats, remarkClass){
+  return `
+    <div class="card-brand">
+      <div class="card-brand-left">
+        <i class="fas fa-crown"></i>
+        <div>
+          <h3>CLEAN<span>BITE</span> EMPIRE</h3>
+          <p>Worker Attendance Card</p>
+        </div>
+      </div>
+      <div class="card-brand-right">
+        <div class="date-label">Date</div>
+        <div class="date-value">${formatDate(time)}</div>
+      </div>
+    </div>
+
+    <div class="worker-summary">
+      <div class="summary-box">
+        <div class="lbl">Worker</div>
+        <div class="val gold">${escapeHtml(worker.name.split(' ')[0])}</div>
+      </div>
+      <div class="summary-box">
+        <div class="lbl">ID</div>
+        <div class="val" style="font-size:.75rem;font-family:monospace;">${escapeHtml(worker.id)}</div>
+      </div>
+      <div class="summary-box">
+        <div class="lbl">Today's Remark</div>
+        <div class="val ${remark === 'Good' ? 'success' : ''}">${remark}</div>
+      </div>
+    </div>
+
+    <table class="card-table">
+      <thead>
+        <tr><th>Date</th><th>Time In</th><th>Remark</th><th>Sign</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>${formatDate(time)}</td>
+          <td>${formatTime(time)}</td>
+          <td><span class="badge-tag ${remarkClass}"><i class="fas fa-${remark === 'Good' ? 'check' : 'clock'}"></i> ${remark}</span></td>
+          <td><div style="border-bottom:1.5px dashed #94a3b8;height:14px;width:80px;"></div></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="worker-summary" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+      <div class="summary-box"><div class="lbl">Workdays</div><div class="val">${stats.workdays}</div></div>
+      <div class="summary-box"><div class="lbl">Good</div><div class="val success">${stats.goodDays}</div></div>
+      <div class="summary-box"><div class="lbl">Present</div><div class="val" style="color:#92400e">${stats.presentDays}</div></div>
+      <div class="summary-box"><div class="lbl">Absent</div><div class="val" style="color:#991b1b">${stats.absentDays}</div></div>
+    </div>
+
+    <div class="card-footer">
+      <div class="stamp-box">OFFICIAL<br>STAMP</div>
+      <div class="sig-block">
+        <label>Authorized Signature</label>
+        <div class="line"></div>
+        <label style="text-align:right;width:100%;">End of Work — Date: ${formatDate(time)}</label>
+      </div>
+    </div>
+  `;
+}
+
+/* =====================================================
+   QR MODE — dedicated scan entry point
+   Runs when ?id=CB-XXXXXXX is present in URL
+   ===================================================== */
+let qrModeWorker = null;
+let qrModeId = '';
+
+async function initQrMode(id){
+  document.body.classList.add('qr-scan-mode');
+
+  qrModeId = id.trim().toUpperCase();
+  if (!qrModeId){ location.replace(getBaseUrl()); return; }
+
+  // Fetch the worker
+  try {
+    const snap = await database.ref('workers/' + qrModeId).once('value');
+    const worker = snap.val();
+    if (!worker){
+      $('qrStepPass').innerHTML = `
+        <div class="icon-ring" style="background:radial-gradient(circle at 35% 30%, rgba(239,68,68,.4), rgba(239,68,68,.05) 70%);border-color:rgba(239,68,68,.5);color:#ef4444;box-shadow:0 0 50px rgba(239,68,68,.35), inset 0 1px 0 rgba(255,255,255,.15);">
+          <i class="fas fa-shield-xmark"></i>
+        </div>
+        <h2 style="color:#ef4444;">Worker Not Found</h2>
+        <p>This ID is not registered in CleanBite. Please contact your supervisor.</p>
+        <div style="max-width:300px;margin:0 auto;">
+          <button class="btn btn-primary" onclick="location.href=location.pathname" style="margin-top:14px;">
+            <i class="fas fa-arrow-left"></i> Back to Portal
+          </button>
+        </div>
+      `;
+      return;
+    }
+    qrModeWorker = worker;
+    // Focus on the pass input
+    setTimeout(() => $('qrPassInput').focus(), 400);
+  } catch (err){
+    console.error('QR lookup failed:', err);
+    toast('Could not reach database.', 'error');
+  }
+}
+
+/* QR mode: pass form submission */
+$('qrPassForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  if (!qrModeWorker){ toast('Worker not loaded.', 'error'); return; }
+
+  const entered = $('qrPassInput').value.trim();
+  const errEl = $('qrError');
+  errEl.style.display = 'none';
+
+  if (!entered){
+    $('qrErrorText').textContent = 'Please enter your Pass ID.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  const btn = $('qrAccessBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Verifying…</span>';
+
+  try {
+    // Re-check pass from Firebase
+    const snap = await database.ref('workers/' + qrModeWorker.id + '/pass').once('value');
+    const realPass = snap.val();
+
+    if (entered !== realPass){
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-unlock"></i><span>Access</span>';
+      $('qrErrorText').textContent = 'Incorrect Pass ID. Please try again.';
+      errEl.style.display = 'block';
+      $('qrPassInput').value = '';
+      $('qrPassInput').focus();
+      return;
+    }
+
+    // ACCESS GRANTED — write attendance
+    const signTime = now();
+    const remark = getRemark(signTime);
+    const day = todayKey();
+
+    await database.ref('attendance/' + day + '/' + qrModeWorker.id).set({
+      name: qrModeWorker.name,
+      workerId: qrModeWorker.id,
+      date: day,
+      time: signTime.toISOString(),
+      remark: remark,
+      timestamp: signTime.getTime()
+    });
+
+    // Show Access Granted screen
+    $('qrStepPass').classList.add('hidden');
+    $('qrStepGranted').classList.remove('hidden');
+    $('qrGrantedName').textContent = `Welcome, ${qrModeWorker.name}!`;
+
+    // After a brief pause, reveal the auto-filled attendance card
+    setTimeout(async () => {
+      const stats = await computeStats(qrModeWorker);
+      const remarkClass = remark === 'Good' ? 'good' : 'present';
+      $('qrCardContent').innerHTML = buildCardHtml(qrModeWorker, signTime, remark, stats, remarkClass);
+      $('qrStepGranted').classList.add('hidden');
+      $('qrStepCard').classList.remove('hidden');
+    }, 1400);
+
+  } catch (err){
+    console.error('QR pass verify failed:', err);
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-unlock"></i><span>Access</span>';
+    $('qrErrorText').textContent = 'Database error. Please try again.';
+    errEl.style.display = 'block';
+  }
+});
+
+/* =====================================================
+   SLIDER
+   ===================================================== */
+const sliderTrack = $('sliderTrack');
+const toggleBtns = document.querySelectorAll('.panel-toggle button');
+
+function goToPanel(name){
+  sliderTrack.classList.remove('show-attendance', 'show-records');
+  if (name === 'attendance') sliderTrack.classList.add('show-attendance');
+  else if (name === 'records') sliderTrack.classList.add('show-records');
+  toggleBtns.forEach(b => b.classList.toggle('active', b.dataset.panel === name));
+}
+toggleBtns.forEach(btn => btn.addEventListener('click', () => goToPanel(btn.dataset.panel)));
+
+/* =====================================================
+   EMPLOYMENT FORM
+   ===================================================== */
+const employmentForm = $('employmentForm');
+let currentGenerated = null;
+
+employmentForm.addEventListener('submit', async function(e){
+  e.preventDefault();
+
+  const name = $('empFullName').value.trim();
+  const phone = $('empPhone').value.trim();
+  const email = $('empEmail').value.trim();
+  const role = $('empRole').value;
+  const start = $('empStartDate').value;
+  const address = $('empAddress').value.trim();
+
+  if (!name || name.length < 2){ toast('Please enter the worker\'s full name.', 'warning', 'Missing Name'); return; }
+  if (!phone || phone.length < 10){ toast('Please enter a valid phone number.', 'warning', 'Invalid Phone'); return; }
+  if (!role){ toast('Please select a role.', 'warning', 'Missing Role'); return; }
+  if (!start){ toast('Please select a start date.', 'warning', 'Missing Date'); return; }
+
+  const btn = $('empSubmitBtn');
+  const orig = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Generating…</span>';
+
+  try {
+    const gen = await generateUniqueId();
+    const worker = {
+      id: gen.id,
+      pass: gen.pass,
+      name, phone, email, role,
+      startDate: start,
+      address,
+      registeredAt: now().toISOString()
+    };
+
+    await database.ref('workers/' + gen.id).set(worker);
+    await database.ref('worker_passes/' + gen.pass).set({ workerId: gen.id });
+
+    currentGenerated = { ...worker };
+
+    $('genId').textContent = gen.id;
+    $('genPass').textContent = gen.pass;
+    $('idPreview').classList.add('show');
+    renderQr(gen.id);
+
+    toast(`Worker registered — ID ${gen.id}`, 'success', 'Registration Complete');
+
+    $('empFullName').value = '';
+    $('empPhone').value = '';
+    $('empEmail').value = '';
+    $('empRole').value = '';
+    $('empStartDate').value = todayKey();
+    $('empAddress').value = '';
+
+  } catch (err){
+    console.error('Registration failed:', err);
+    toast('Could not save to database.', 'error', 'Save Failed');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = orig;
+  }
+});
+
+function renderQr(workerId){
+  const container = $('qrCanvas');
+  container.innerHTML = '';
+  new QRCode(container, {
+    text: buildQrUrl(workerId),
+    width: 160, height: 160,
+    colorDark: '#0a1a2b', colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+}
+
+$('printBadgeBtn').addEventListener('click', () => {
+  if (!currentGenerated){ toast('No worker registered yet.', 'warning'); return; }
+  printBadge(currentGenerated);
+});
+$('downloadQrBtn').addEventListener('click', () => {
+  if (!currentGenerated){ toast('No worker registered yet.', 'warning'); return; }
+  const canvas = $('qrCanvas').querySelector('canvas');
+  const img = $('qrCanvas').querySelector('img');
+  const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : null);
+  if (!dataUrl){ toast('QR not ready yet.', 'warning'); return; }
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = `cleanbite-badge-${currentGenerated.id}.png`;
+  a.click();
+  toast('QR saved to downloads.', 'success', 'Saved');
+});
+
+/* Printable badge (opens new window) */
+function printBadge(worker){
+  const canvas = $('qrCanvas')?.querySelector('canvas');
+  const img = $('qrCanvas')?.querySelector('img');
+  const qrSrc = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
+  const win = window.open('', '_blank', 'width=500,height=700');
+  win.document.write(`
+    <html><head><title>Badge ${worker.id}</title>
+    <style>
+      body{font-family:Inter,sans-serif;padding:30px;text-align:center;}
+      h1{font-size:28px;margin-bottom:6px;letter-spacing:.5px;}
+      .sub{font-size:10px;letter-spacing:3px;color:#666;margin-bottom:24px;}
+      img{width:200px;height:200px;border:2px solid #000;padding:8px;background:#fff;margin-bottom:20px;}
+      .name{font-size:22px;font-weight:800;margin-bottom:6px;}
+      .id{font-family:monospace;font-size:18px;font-weight:700;letter-spacing:2px;margin-bottom:6px;}
+      .role{font-size:13px;color:#555;}
+      .note{font-size:10px;color:#888;margin-top:24px;letter-spacing:1px;}
+    </style></head><body>
+      <h1>CLEAN<span style="color:#D4AF37;">BITE</span></h1>
+      <div class="sub">WORKER IDENTITY BADGE</div>
+      <img src="${qrSrc}">
+      <div class="name">${escapeHtml(worker.name)}</div>
+      <div class="id">${escapeHtml(worker.id)}</div>
+      <div class="role">${escapeHtml(worker.role || '')}</div>
+      <div class="note">Scan to sign in · Enter your pass on the portal</div>
+      <script>window.onload=()=>{setTimeout(()=>window.print(),300)}<\/script>
+    </body></html>
+  `);
+  win.document.close();
+}
+
+function copyText(elId, btn){
+  const text = $(elId).textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    toast(`${text} copied.`, 'success', 'Copied');
+    if (btn){
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-check"></i>';
+      btn.style.background = 'rgba(16,185,129,.25)';
+      btn.style.borderColor = 'rgba(16,185,129,.5)';
+      btn.style.color = '#10b981';
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.style.background = '';
+        btn.style.borderColor = '';
+        btn.style.color = '';
+      }, 1400);
+    }
+  }).catch(() => toast('Copy failed. Select manually.', 'error'));
+}
+
+/* =====================================================
+   ATTENDANCE PANEL — manual ID entry flow
+   ===================================================== */
+const scanId = $('scanId');
+const passFieldWrapper = $('passFieldWrapper');
+const scanPass = $('scanPass');
+const verifyBtn = $('verifyBtn');
+const resultView = $('resultView');
+const scanView = $('scanView');
+
+let pendingWorker = null;
+let passVerified = false;
+
+verifyBtn.addEventListener('click', async function(){
+  if (passVerified && pendingWorker){
+    await verifyPassAndSignIn();
+  } else {
+    await lookupWorker();
+  }
+});
+
+async function lookupWorker(){
+  const id = scanId.value.trim().toUpperCase();
+  if (!id){ toast('Please enter a Worker ID.', 'warning', 'Missing ID'); return; }
+
+  const btn = verifyBtn;
+  const orig = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Looking up…</span>';
+
+  try {
+    const snap = await database.ref('workers/' + id).once('value');
+    const worker = snap.val();
+    btn.disabled = false;
+    btn.innerHTML = orig;
+
+    if (!worker){
+      toast('No worker found with that ID.', 'error', 'Not Found');
+      return;
+    }
+
+    pendingWorker = worker;
+    passVerified = false;
+    passFieldWrapper.style.display = 'flex';
+    scanPass.value = '';
+    scanPass.focus();
+    toast(`Found ${worker.name}. Enter your pass.`, 'info', 'Identity Verified');
+    btn.innerHTML = '<i class="fas fa-lock"></i><span>Verify Pass &amp; Sign In</span>';
+
+  } catch (err){
+    console.error('Lookup failed:', err);
+    btn.disabled = false;
+    btn.innerHTML = orig;
+    toast('Database error. Try again.', 'error', 'Lookup Failed');
+  }
+}
+
+async function verifyPassAndSignIn(){
+  if (!pendingWorker){ toast('Please find the worker first.', 'warning'); return; }
+  const entered = scanPass.value.trim();
+  if (!entered){ toast('Please enter your pass code.', 'warning', 'Missing Pass'); return; }
+
+  const btn = verifyBtn;
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Verifying…</span>';
+
+  try {
+    const snap = await database.ref('workers/' + pendingWorker.id + '/pass').once('value');
+    const realPass = snap.val();
+
+    if (entered !== realPass){
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-lock"></i><span>Verify Pass &amp; Sign In</span>';
+      toast('Incorrect pass.', 'error', 'Invalid Pass');
+      scanPass.value = '';
+      scanPass.focus();
+      return;
+    }
+
+    passVerified = true;
+    const signTime = now();
+    const remark = getRemark(signTime);
+    const day = todayKey();
+
+    await database.ref('attendance/' + day + '/' + pendingWorker.id).set({
+      name: pendingWorker.name,
+      workerId: pendingWorker.id,
+      date: day,
+      time: signTime.toISOString(),
+      remark: remark,
+      timestamp: signTime.getTime()
+    });
+
+    // Show WELCOME note first
+    showWelcomeAndCard(pendingWorker, signTime, remark);
+
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-search"></i><span>Find Worker</span>';
+    passVerified = false;
+    pendingWorker = null;
+    passFieldWrapper.style.display = 'none';
+
+  } catch (err){
+    console.error('Sign-in failed:', err);
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-lock"></i><span>Verify Pass &amp; Sign In</span>';
+    toast('Could not record attendance.', 'error', 'Sign-In Failed');
+  }
+}
+
+/* Show Welcome screen → then auto-filled attendance form */
+async function showWelcomeAndCard(worker, time, remark){
+  scanView.classList.add('hidden');
+  resultView.classList.remove('hidden');
+  resultView.innerHTML = `
+    <div class="welcome-screen">
+      <div class="icon-ring success">
+        <i class="fas fa-check"></i>
+      </div>
+      <h2 class="success-text">Welcome, <span>${escapeHtml(worker.name)}</span>!</h2>
+      <p>Your attendance has been recorded automatically.</p>
+    </div>
+  `;
+
+  // After a short pause, show the auto-filled attendance form
+  setTimeout(async () => {
+    const stats = await computeStats(worker);
+    const remarkClass = remark === 'Good' ? 'good' : 'present';
+    resultView.innerHTML = `
+      <div class="card">
+        ${buildCardHtml(worker, time, remark, stats, remarkClass)}
+      </div>
+      <div class="card-actions">
+        <button class="btn-print" onclick="printAttendanceCard('${escapeHtml(worker.id)}')">
+          <i class="fas fa-print"></i> Print / Save as PDF
+        </button>
+        <button class="btn-secondary" onclick="location.reload()" style="background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.15);padding:13px 20px;border-radius:12px;font-family:inherit;font-weight:700;font-size:.88rem;cursor:pointer;">
+          <i class="fas fa-arrow-rotate-left"></i> Done
+        </button>
+      </div>
+    `;
+  }, 1400);
+}
+
+$('toggleScanPw').addEventListener('click', function(){
+  const icon = this.querySelector('i');
+  if (scanPass.type === 'password'){ scanPass.type = 'text'; icon.className = 'fas fa-eye-slash'; }
+  else { scanPass.type = 'password'; icon.className = 'fas fa-eye'; }
+});
+
+$('manualModeBtn').addEventListener('click', () => {
+  passFieldWrapper.style.display = 'flex';
+  scanId.focus();
+  toast('Enter the worker ID and press "Find Worker".', 'info');
+});
+
+/* Print current attendance card */
+async function printAttendanceCard(workerId){
+  const snap = await database.ref('workers/' + workerId).once('value');
+  const worker = snap.val();
+  if (!worker) return;
+  const stats = await computeStats(worker);
+  const today = now();
+  const todayRecord = stats.history.find(h => h.date === todayKey());
+  const time = todayRecord ? new Date(todayRecord.time) : today;
+  const remark = todayRecord ? todayRecord.remark : getRemark(today);
+  const remarkClass = remark === 'Good' ? 'good' : 'present';
+
+  const cardHtml = buildCardHtml(worker, time, remark, stats, remarkClass);
+  const win = window.open('', '_blank', 'width=700,height=900');
+  win.document.write(`
+    <html><head><title>Card ${worker.id}</title>
+    <style>
+      body{font-family:Inter,sans-serif;padding:24px;color:#1e293b;}
+      .card-brand{display:flex;justify-content:space-between;border-bottom:2px solid #D4AF37;padding-bottom:12px;margin-bottom:16px;}
+      .card-brand-left{display:flex;align-items:center;gap:10px;}
+      .card-brand-left h3{font-size:17px;font-weight:800;margin:0;}
+      .card-brand-left p{font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin:0;}
+      .card-brand-right{text-align:right;}
+      .date-label{font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:.5px;font-weight:600;}
+      .date-value{font-size:13px;font-weight:700;}
+      .worker-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+      .summary-box{background:#f8fafc;padding:10px 8px;border-radius:10px;text-align:center;border:1px solid #e2e8f0;}
+      .summary-box .lbl{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:#64748b;font-weight:700;margin-bottom:3px;}
+      .summary-box .val{font-size:15px;font-weight:800;}
+      .summary-box .val.gold{color:#D4AF37;}
+      .summary-box .val.success{color:#10b981;}
+      table.card-table{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:13px;}
+      .card-table thead th{background:#0a1a2b;color:#fff;font-size:10px;letter-spacing:.5px;text-transform:uppercase;padding:8px;text-align:left;font-weight:700;}
+      .card-table tbody td{padding:10px 8px;border-bottom:1px dashed #e2e8f0;}
+      .badge-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;}
+      .badge-tag.good{background:#e8f5e9;color:#1e7e34;}
+      .badge-tag.present{background:#fef3c7;color:#92400e;}
+      .card-footer{display:flex;justify-content:space-between;align-items:flex-end;padding-top:14px;border-top:1px dashed #e2e8f0;}
+      .stamp-box{width:100px;height:100px;border:2px dashed #64748b;border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;color:#64748b;text-transform:uppercase;font-weight:600;line-height:1.3;}
+      .sig-block{flex:1;max-width:280px;text-align:right;}
+      .sig-block .line{border-bottom:1.5px solid #1e293b;height:20px;margin:6px 0;}
+      .sig-block label{font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:.5px;font-weight:600;}
+      @media print{@page{margin:12mm}}
+    </style></head><body>
+      ${cardHtml}
+      <script>window.onload=()=>{setTimeout(()=>window.print(),300)}<\/script>
+    </body></html>
+  `);
+  win.document.close();
+}
+window.printAttendanceCard = printAttendanceCard;
+
+/* =====================================================
+   RECORDS PANEL
+   ===================================================== */
+let allWorkersCache = [];
+let allAttendanceCache = {};
+
+async function loadRecords(){
+  const list = $('recordsList');
+  list.innerHTML = `<div class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Loading records…</p></div>`;
+  try {
+    const [wSnap, aSnap] = await Promise.all([
+      database.ref('workers').once('value'),
+      database.ref('attendance').once('value')
+    ]);
+    allWorkersCache = Object.values(wSnap.val() || {});
+    allAttendanceCache = aSnap.val() || {};
+    renderRecordsList();
+  } catch (err){
+    console.error('Load records failed:', err);
+    list.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Could not load records.</p></div>`;
+  }
+}
+
+function renderRecordsList(){
+  const list = $('recordsList');
+  const query = ($('recordsSearch').value || '').trim().toLowerCase();
+
+  let filtered = allWorkersCache;
+  if (query){
+    filtered = filtered.filter(w =>
+      (w.name || '').toLowerCase().includes(query) ||
+      (w.id || '').toLowerCase().includes(query)
+    );
+  }
+
+  if (filtered.length === 0){
+    list.innerHTML = `<div class="empty-state"><i class="fas fa-users"></i><p>No workers found.${query ? ' Try a different search.' : ' Register one in the Employment panel.'}</p></div>`;
+    return;
+  }
+
+  filtered.sort((a,b) => (a.name || '').localeCompare(b.name || ''));
+
+  list.innerHTML = filtered.map(w => {
+    const s = computeStatsFromData(w, allAttendanceCache);
+    const initials = (w.name || '??').split(' ').map(p => p[0]).slice(0,2).join('').toUpperCase();
+    return `
+      <div class="record-card" data-worker-id="${escapeHtml(w.id)}">
+        <div class="record-head">
+          <div class="record-avatar">${initials}</div>
+          <div class="record-info">
+            <h4>${escapeHtml(w.name)}</h4>
+            <p>${escapeHtml(w.id)} · ${escapeHtml(w.role || '')}</p>
+          </div>
+        </div>
+        <div class="record-stats">
+          <div class="record-stat"><div class="rl">Workdays</div><div class="rv">${s.workdays}</div></div>
+          <div class="record-stat good"><div class="rl">Good</div><div class="rv">${s.goodDays}</div></div>
+          <div class="record-stat present"><div class="rl">Present</div><div class="rv">${s.presentDays}</div></div>
+          <div class="record-stat absent"><div class="rl">Absent</div><div class="rv">${s.absentDays}</div></div>
+        </div>
+        <div class="record-expand">
+          ${buildHistoryTable(s.history)}
+          <div class="record-actions">
+            <button class="btn-print" onclick="event.stopPropagation();printAttendanceCard('${escapeHtml(w.id)}')">
+              <i class="fas fa-print"></i> Print Card
+            </button>
+            <button class="btn-qr" onclick="event.stopPropagation();showWorkerQr('${escapeHtml(w.id)}')">
+              <i class="fas fa-qrcode"></i> View QR
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  list.querySelectorAll('.record-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.record-actions')) return;
+      card.classList.toggle('open');
+    });
+  });
+}
+
+function buildHistoryTable(history){
+  if (history.length === 0){
+    return `<div style="text-align:center;padding:14px;color:rgba(255,255,255,.5);font-size:.8rem;">No attendance records yet.</div>`;
+  }
+  const rows = history
+    .slice()
+    .sort((a,b) => new Date(b.time) - new Date(a.time))
+    .slice(0, 30)
+    .map(r => `
+      <tr>
+        <td>${formatDate(new Date(r.time))}</td>
+        <td>${formatTime(new Date(r.time))}</td>
+        <td><span class="badge-tag ${r.remark === 'Good' ? 'good' : 'present'}">${r.remark}</span></td>
+      </tr>
+    `).join('');
+  return `
+    <table class="record-history-table">
+      <thead><tr><th>Date</th><th>Time In</th><th>Remark</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+}
+
+async function showWorkerQr(workerId){
+  const snap = await database.ref('workers/' + workerId).once('value');
+  const w = snap.val();
+  if (!w) return;
+
+  goToPanel('attendance');
+  scanView.classList.add('hidden');
+  resultView.classList.remove('hidden');
+  resultView.innerHTML = `
+    <div class="card" style="text-align:center;">
+      <div class="card-brand">
+        <div class="card-brand-left">
+          <i class="fas fa-crown"></i>
+          <div>
+            <h3>CLEAN<span>BITE</span> EMPIRE</h3>
+            <p>Worker QR Badge</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin:20px 0;">
+        <div id="qrViewer" style="display:inline-block;background:#fff;padding:16px;border-radius:14px;"></div>
+      </div>
+      <div style="font-size:1.2rem;font-weight:800;color:var(--dark);">${escapeHtml(w.name)}</div>
+      <div style="font-family:monospace;font-size:.9rem;color:var(--gold);font-weight:700;margin-top:4px;">${escapeHtml(w.id)}</div>
+      <div style="font-size:.85rem;color:var(--gray);margin-top:4px;">${escapeHtml(w.role || '')}</div>
+      <div class="card-actions">
+        <button class="btn-print" onclick="printExistingBadge('${escapeHtml(w.id)}')">
+          <i class="fas fa-print"></i> Print Badge
+        </button>
+        <button class="btn-secondary" onclick="location.reload()" style="background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.15);padding:13px 20px;border-radius:12px;font-family:inherit;font-weight:700;font-size:.88rem;cursor:pointer;">
+          <i class="fas fa-arrow-rotate-left"></i> Close
+        </button>
+      </div>
+    </div>
+  `;
+  new QRCode($('qrViewer'), {
+    text: buildQrUrl(w.id),
+    width: 200, height: 200,
+    colorDark: '#0a1a2b', colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+}
+window.showWorkerQr = showWorkerQr;
+
+async function printExistingBadge(workerId){
+  const snap = await database.ref('workers/' + workerId).once('value');
+  const w = snap.val();
+  if (!w) return;
+  const canvas = $('qrViewer').querySelector('canvas');
+  const img = $('qrViewer').querySelector('img');
+  const qrSrc = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
+  const win = window.open('', '_blank', 'width=500,height=700');
+  win.document.write(`
+    <html><head><title>Badge ${w.id}</title>
+    <style>
+      body{font-family:Inter,sans-serif;padding:30px;text-align:center;}
+      h1{font-size:28px;margin-bottom:6px;}
+      .sub{font-size:10px;letter-spacing:3px;color:#666;margin-bottom:24px;}
+      img{width:200px;height:200px;border:2px solid #000;padding:8px;background:#fff;margin-bottom:20px;}
+      .name{font-size:22px;font-weight:800;margin-bottom:6px;}
+      .id{font-family:monospace;font-size:18px;font-weight:700;letter-spacing:2px;margin-bottom:6px;}
+      .role{font-size:13px;color:#555;}
+      .note{font-size:10px;color:#888;margin-top:24px;letter-spacing:1px;}
+    </style></head><body>
+      <h1>CLEAN<span style="color:#D4AF37;">BITE</span></h1>
+      <div class="sub">WORKER IDENTITY BADGE</div>
+      <img src="${qrSrc}">
+      <div class="name">${escapeHtml(w.name)}</div>
+      <div class="id">${escapeHtml(w.id)}</div>
+      <div class="role">${escapeHtml(w.role || '')}</div>
+      <div class="note">Scan to sign in · Enter your pass on the portal</div>
+      <script>window.onload=()=>{setTimeout(()=>window.print(),300)}<\/script>
+    </body></html>
+  `);
+  win.document.close();
+}
+window.printExistingBadge = printExistingBadge;
+
+$('refreshRecordsBtn').addEventListener('click', loadRecords);
+$('recordsSearch').addEventListener('input', renderRecordsList);
+
+toggleBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (btn.dataset.panel === 'records') loadRecords();
+  });
+});
+
+/* =====================================================
+   BOOT
+   ===================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  $('empStartDate').value = todayKey();
+
+  // Detect QR-scan mode
+  const params = new URLSearchParams(window.location.search);
+  const qrId = params.get('id') || params.get('worker') || params.get('code');
+  if (qrId){
+    initQrMode(qrId);
+  }
+
+  database.ref('.info/connected').on('value', (snap) => {
+    if (snap.val() === true){
+      $('loadingOverlay').classList.add('hidden');
+      console.log('🔥 Connected to Firebase');
+    }
+  });
+  setTimeout(() => $('loadingOverlay').classList.add('hidden'), 3000);
+});
+</script>
+</body>
+</html>
