@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>CleanBite | Clock In</title>
+<title>CleanBite | Portal & Scanner</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
   :root{
     --gold:#D4AF37; --gold-light:rgba(212,175,55,.15);
@@ -31,42 +32,44 @@
 
   /* TOP BAR */
   .top-bar{max-width:1200px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:center;padding:0 8px;gap:14px;flex-wrap:wrap}
-  .brand{display:flex;align-items:center;gap:12px}
-  .brand i{font-size:30px;background:linear-gradient(135deg,#f5e6a8,#D4AF37 55%,#b49450);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 12px rgba(212,175,55,.35))}
-  .brand h1{font-size:1.35rem;font-weight:800;letter-spacing:.5px;color:#fff}
+  .brand{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;-webkit-user-select:none}
+  .brand i{font-size:30px;background:linear-gradient(135deg,#f5e6a8,#D4AF37 55%,#b49450);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 12px rgba(212,175,55,.35));pointer-events:none}
+  .brand h1{font-size:1.35rem;font-weight:800;letter-spacing:.5px;color:#fff;pointer-events:none}
   .brand h1 span{color:var(--gold)}
   
-  /* Admin button - hidden by default to avoid confusing workers */
   .auth-btn{
     display:none;
-    background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);
-    color:rgba(255,255,255,.5);padding:8px 14px;border-radius:10px;font-family:inherit;
-    font-weight:600;font-size:.75rem;cursor:pointer;transition:all .2s;
-    align-items:center;gap:6px;
+    background:rgba(16,185,129,.15);border:1.5px solid rgba(16,185,129,.4);
+    color:#86efac;padding:10px 18px;border-radius:12px;font-family:inherit;
+    font-weight:600;font-size:.85rem;cursor:pointer;transition:all .2s;
+    align-items:center;gap:8px;
   }
-  .auth-btn:hover{background:rgba(255,255,255,.1);color:#fff}
   .auth-btn.show{display:inline-flex}
 
-  .panel-toggle{display:flex;gap:4px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:6px;border-radius:50px;margin:0 auto 18px;max-width:600px;justify-content:center}
-  .panel-toggle button{background:transparent;border:none;color:rgba(255,255,255,.7);font-family:inherit;font-weight:600;font-size:.8rem;padding:10px 18px;border-radius:50px;cursor:pointer;transition:all .3s ease;display:flex;align-items:center;gap:7px;white-space:nowrap}
-  .panel-toggle button:hover{color:#fff}
-  .panel-toggle button.active{background:linear-gradient(135deg,#f5e6a8 0%,#D4AF37 50%,#b49450 100%);color:#0a1a2b;font-weight:800;box-shadow:0 6px 18px rgba(212,175,55,.35)}
+  /* SLIDER */
+  .slider{max-width:1200px;margin:0 auto;position:relative;overflow:hidden;border-radius:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,0,0,.5);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%)}
+  .slider-track{display:flex;width:300%;transition:transform .7s cubic-bezier(.4,0,.2,1);will-change:transform}
+  .slider-track.show-attendance{transform:translateX(-33.333%)}
+  .slider-track.show-records{transform:translateX(-66.666%)}
+  .panel{width:33.333%;padding:34px 34px 40px;flex-shrink:0;min-height:600px}
 
-  /* MAIN CONTAINER */
-  .main-container{max-width:640px;margin:0 auto;width:100%}
-  .main-container.admin-mode{max-width:1200px}
-
-  .card-box{
-    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
-    border-radius:28px;padding:34px 30px;box-shadow:0 30px 80px rgba(0,0,0,.5);
-    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  }
-
+  /* HEADERS */
   .panel-header{text-align:center;margin-bottom:26px}
   .panel-header .icon-badge{display:inline-flex;width:64px;height:64px;border-radius:18px;align-items:center;justify-content:center;background:linear-gradient(135deg, rgba(212,175,55,.2), rgba(212,175,55,.05));border:1px solid rgba(212,175,55,.35);color:var(--gold);font-size:26px;margin-bottom:14px;box-shadow:0 8px 24px rgba(212,175,55,.2)}
   .panel-header h2{font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:6px}
   .panel-header h2 span{color:var(--gold)}
   .panel-header p{font-size:.88rem;color:rgba(255,255,255,.65);max-width:480px;margin:0 auto}
+
+  /* SCANNER UI */
+  .scanner-layout { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; min-height:500px; text-align:center; }
+  .scanner-code { font-size: 8rem; font-weight: 900; color: var(--gold); letter-spacing: 1rem; line-height: 1; text-shadow: 0 0 60px rgba(212,175,55,0.4); font-variant-numeric: tabular-nums; margin: 20px 0; margin-right: -1rem; }
+  .scanner-bar { width: 80%; max-width: 400px; height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin-top: 20px; }
+  .scanner-fill { height: 100%; background: var(--gold); width: 100%; transition: width 1s linear; }
+
+  /* CLOCK IN UI */
+  .pin-input-box{max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+  .pin-input-box .form-field input{text-align:center;font-family:'Courier New',monospace;letter-spacing:8px;font-weight:800;font-size:1.6rem;padding:16px;border-radius:14px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);color:#fff;outline:none;transition:all .2s ease}
+  .pin-input-box .form-field input:focus{border-color:var(--gold);background:rgba(212,175,55,.06)}
 
   /* FORMS */
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -92,37 +95,7 @@
   .btn-ghost{background:transparent;color:rgba(255,255,255,.7);padding:10px 16px;font-size:.85rem;border:1px solid rgba(255,255,255,.1)}
   .btn-ghost:hover{background:rgba(255,255,255,.06);color:#fff}
 
-  /* CLOCK IN UI */
-  .pin-input-box{max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-  .pin-input-box .form-field input{text-align:center;font-family:'Courier New',monospace;letter-spacing:8px;font-weight:800;font-size:1.6rem;padding:16px;border-radius:14px}
-
-  /* Welcome/Result */
-  .welcome-screen{text-align:center;padding:20px 0;animation:fadeIn .5s ease}
-  .welcome-screen .icon-ring{width:100px;height:100px;margin:0 auto 24px;border-radius:50%;background:radial-gradient(circle at 35% 30%, rgba(16,185,129,.4), rgba(16,185,129,.05) 70%);border:2px solid rgba(16,185,129,.5);display:flex;align-items:center;justify-content:center;font-size:42px;color:var(--success);box-shadow:0 0 50px rgba(16,185,129,.35)}
-  .welcome-screen h2{font-size:2rem;font-weight:800;color:var(--success);margin-bottom:10px}
-  .welcome-screen p{font-size:1rem;color:rgba(255,255,255,.7);margin-bottom:28px}
-  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-
-  /* Admin Login Modal */
-  .modal-backdrop{position:fixed;inset:0;background:rgba(10,26,43,.85);backdrop-filter:blur(8px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .28s ease}
-  .modal-backdrop.show{opacity:1;visibility:visible}
-  .modal-card{background:linear-gradient(135deg,#142435 0%,#0a1a2b 100%);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:34px 30px;max-width:420px;width:100%;box-shadow:0 30px 60px rgba(0,0,0,.5);transform:translateY(14px);transition:transform .3s}
-  .modal-backdrop.show .modal-card{transform:translateY(0)}
-  .modal-card h3{color:var(--gold);font-size:1.3rem;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:10px}
-  .modal-card p{font-size:.85rem;color:rgba(255,255,255,.6);margin-bottom:20px}
-  .modal-card input{width:100%;padding:14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);color:#fff;font-family:inherit;font-size:1rem;outline:none;margin-bottom:16px}
-  .modal-card input:focus{border-color:var(--gold)}
-  .modal-card .err{color:#fca5a5;font-size:.85rem;margin-bottom:14px;display:none}
-  .modal-actions{display:flex;gap:10px;justify-content:flex-end}
-  .modal-actions button{padding:12px 20px;border-radius:12px;border:none;font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer;transition:.2s}
-  .modal-actions .btn-cancel{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15)}
-  .modal-actions .btn-login{background:var(--gold);color:var(--dark)}
-  .modal-actions .btn-login:hover{transform:translateY(-1px)}
-
-  /* Admin Dashboard */
-  .admin-section{animation:fadeIn .4s ease}
-  
-  /* Records */
+  /* RECORDS */
   .records-search{display:flex;gap:10px;margin-bottom:18px}
   .records-search .form-field{flex:1}
   .record-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:16px 18px;transition:all .2s ease;margin-bottom:10px}
@@ -154,86 +127,97 @@
   .record-actions button:hover{background:rgba(255,255,255,.12)}
   .record-actions .btn-reset{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.4);color:#fca5a5}
 
-  /* Empty */
-  .empty-state{text-align:center;padding:50px 20px;color:rgba(255,255,255,.5)}
-  .empty-state i{font-size:48px;color:rgba(212,175,55,.4);margin-bottom:14px;display:block}
-
-  /* Badge Preview */
+  /* BADGE PREVIEW */
   .badge-preview{background:#fff;color:var(--dark);border-radius:16px;padding:24px;margin-top:20px;text-align:center}
   .badge-preview h3{font-size:1.2rem;margin-bottom:8px;color:var(--gold)}
   .badge-preview .id-line{font-family:monospace;font-size:1.1rem;font-weight:800;margin-bottom:4px}
   .badge-preview .pin-line{font-family:monospace;font-size:1.6rem;font-weight:900;color:var(--gold);letter-spacing:4px;margin:12px 0}
   .badge-preview .qr-box{display:inline-block;padding:10px;background:#fff;border-radius:10px;margin:12px 0}
-  .badge-preview p{font-size:.75rem;color:var(--gray);margin-top:8px}
 
-  /* TOAST */
-  .toast-host{position:fixed;top:24px;right:24px;z-index:99999;display:flex;flex-direction:column;gap:10px;pointer-events:none}
-  .toast{pointer-events:auto;background:#fff;border-radius:14px;padding:16px 20px;min-width:280px;max-width:360px;display:flex;align-items:flex-start;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.18);border-left:5px solid var(--gold);opacity:0;transform:translateY(-10px);animation:toastIn .45s cubic-bezier(.22,1,.36,1) forwards}
+  /* MODALS & TOASTS */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(10,26,43,.85);backdrop-filter:blur(8px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .28s ease}
+  .modal-backdrop.show{opacity:1;visibility:visible}
+  .modal-card{background:linear-gradient(135deg,#142435 0%,#0a1a2b 100%);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:34px 30px;max-width:420px;width:100%;box-shadow:0 30px 60px rgba(0,0,0,.5);transform:translateY(14px);transition:transform .3s}
+  .modal-backdrop.show .modal-card{transform:translateY(0)}
+  .modal-card h3{color:var(--gold);font-size:1.3rem;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+  .modal-card p{font-size:.85rem;color:rgba(255,255,255,.6);margin-bottom:20px}
+  .modal-card input{width:100%;padding:14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);color:#fff;font-family:inherit;font-size:1rem;outline:none;margin-bottom:16px}
+  .modal-card input:focus{border-color:var(--gold)}
+  .modal-actions{display:flex;gap:10px;justify-content:flex-end}
+  .modal-actions button{padding:12px 20px;border-radius:12px;border:none;font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer;transition:.2s}
+  .modal-actions .btn-cancel{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15)}
+  .modal-actions .btn-login{background:var(--gold);color:var(--dark)}
+  
+  .toast-host{position:fixed;top:24px;right:24px;z-index:99999;display:flex;flex-direction:column;gap:10px}
+  .toast{background:#fff;border-radius:14px;padding:16px 20px;min-width:280px;box-shadow:0 20px 50px rgba(0,0,0,.18);border-left:5px solid var(--gold);display:flex;align-items:flex-start;gap:12px;animation:toastIn .45s forwards}
   .toast.success{border-left-color:var(--success)}
-  .toast.warning{border-left-color:var(--warning)}
   .toast.error{border-left-color:var(--danger)}
-  .toast.info{border-left-color:var(--info)}
-  .toast.leaving{animation:toastOut .4s forwards}
+  .toast.warning{border-left-color:var(--warning)}
   .toast i{font-size:20px;flex-shrink:0;margin-top:2px}
-  .toast.success i{color:var(--success)}
-  .toast.warning i{color:var(--warning)}
-  .toast.error i{color:var(--danger)}
-  .toast.info i{color:var(--info)}
   .toast .toast-body{flex:1}
   .toast .toast-title{font-weight:700;font-size:.88rem;color:var(--slate);margin-bottom:3px}
   .toast .toast-msg{font-size:.8rem;color:var(--gray);line-height:1.4}
-  @keyframes toastIn{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-  @keyframes toastOut{from{opacity:1}to{opacity:0;transform:translateY(-8px) scale(.97)}}
-
-  /* LOADING */
-  .loading-overlay{position:fixed;inset:0;background:rgba(10,26,43,.85);backdrop-filter:blur(8px);z-index:999999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px}
-  .loading-overlay.hidden{display:none}
-  .loading-spinner{width:64px;height:64px;border-radius:50%;border:3px solid rgba(212,175,55,.2);border-top-color:var(--gold);animation:spin 1s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .loading-overlay p{color:rgba(255,255,255,.7);font-size:.9rem}
+  @keyframes toastIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
 
   @media (max-width:820px){
+    .panel{padding:28px 20px 32px;min-height:auto}
     .form-grid{grid-template-columns:1fr}
-    .panel-toggle{flex-wrap:wrap}
-    .panel-toggle button{flex:1;justify-content:center;padding:10px 8px;font-size:.72rem;min-width:90px}
+    .slider-track{width:300%}
     .record-stats{grid-template-columns:1fr 1fr}
-    .card-box{padding:24px 20px;border-radius:22px}
+    .scanner-code { font-size: 5rem; letter-spacing: 0.5rem; margin-right: -0.5rem;}
   }
 </style>
 </head>
 <body>
 
 <!-- LOADING -->
-<div class="loading-overlay" id="loadingOverlay">
-  <div class="loading-spinner"></div>
-  <p>Connecting...</p>
+<div class="loading-overlay" id="loadingOverlay" style="position:fixed;inset:0;background:#0a1a2b;z-index:999999;display:flex;align-items:center;justify-content:center;">
+  <div class="loading-spinner" style="width:64px;height:64px;border-radius:50%;border:3px solid rgba(212,175,55,.2);border-top-color:var(--gold);animation:spin 1s linear infinite"></div>
 </div>
 
 <!-- TOP BAR -->
 <div class="top-bar">
-  <div class="brand">
+  <!-- The 5-tap trigger is here -->
+  <div class="brand" id="brandTrigger">
     <i class="fas fa-crown"></i>
     <h1>CLEAN<span>BITE</span></h1>
   </div>
-  <!-- This button is hidden by default. It only shows if they are admin. -->
+  <!-- Only shows when admin is logged in -->
   <button class="auth-btn" id="authBtn">
-    <i class="fas fa-cog"></i> Admin
+    <i class="fas fa-check-circle"></i> Admin Mode
   </button>
 </div>
 
-<!-- MAIN -->
-<div class="main-container" id="mainContainer">
-  
-  <!-- WORKER CLOCK-IN (landing page) -->
-  <div id="clockInSection">
-    <div class="card-box">
+<!-- MAIN SLIDER -->
+<div class="slider" style="display:none;" id="mainSlider">
+  <div class="slider-track" id="sliderTrack">
+
+    <!-- PANEL 1: THE SCANNER (Landing Page) -->
+    <div class="panel" id="scannerPanel">
+      <div class="scanner-layout">
+        <div class="panel-header" style="margin-bottom:0">
+          <div class="icon-badge"><i class="fas fa-qrcode"></i></div>
+          <h2>Clock <span>In</span> Code</h2>
+          <p>Look at this screen, then enter this 4-digit code on your phone.</p>
+        </div>
+        
+        <div class="scanner-code" id="otpCode">----</div>
+        
+        <div class="scanner-bar">
+          <div class="scanner-fill" id="progressBar"></div>
+        </div>
+        <p style="font-size:.75rem;color:rgba(255,255,255,.4);margin-top:12px;letter-spacing:1px;">EXPIRES IN 60 SECONDS</p>
+      </div>
+    </div>
+
+    <!-- PANEL 2: WORKER CLOCK IN (Where they type PIN) -->
+    <div class="panel" id="workerPanel">
       <div class="panel-header">
         <div class="icon-badge"><i class="fas fa-clock"></i></div>
-        <h2>Clock <span>In</span></h2>
-        <p>Enter your 5-digit PIN, then the 4-digit code shown on the shop tablet.</p>
+        <h2>Worker <span>Clock In</span></h2>
+        <p>Enter your 5-digit PIN, then the 4-digit code shown on the tablet.</p>
       </div>
 
-      <!-- Step 1: PIN -->
       <div id="step1Pin">
         <div class="pin-input-box">
           <div class="form-field">
@@ -244,7 +228,6 @@
         </div>
       </div>
 
-      <!-- Step 2: Tablet Code -->
       <div id="step2Code" class="hidden">
         <div class="pin-input-box">
           <div class="form-field">
@@ -256,96 +239,84 @@
         </div>
       </div>
 
-      <!-- Success -->
       <div id="resultView" class="hidden"></div>
     </div>
-  </div>
 
-  <!-- ADMIN SECTION (hidden until login) -->
-  <div id="adminSection" class="hidden">
-    <div class="panel-toggle">
-      <button class="active" data-panel="employment"><i class="fas fa-user-plus"></i> Employment</button>
-      <button data-panel="records"><i class="fas fa-clipboard-list"></i> Records</button>
-    </div>
-
-    <!-- Employment Panel -->
-    <div class="card-box admin-section" id="employmentPanel">
-      <div class="panel-header">
-        <div class="icon-badge"><i class="fas fa-user-plus"></i></div>
-        <h2>New <span>Employment</span></h2>
-        <p>Register a new worker. An ID, 5-digit PIN, and QR badge will be generated.</p>
+    <!-- PANEL 3: ADMIN (Records & Employment) -->
+    <div class="panel" id="adminPanel">
+      <div class="panel-toggle" style="margin-bottom:20px;">
+        <button class="active" data-panel="employment"><i class="fas fa-user-plus"></i> Employment</button>
+        <button data-panel="records"><i class="fas fa-clipboard-list"></i> Records</button>
       </div>
 
-      <form id="employmentForm" autocomplete="off">
-        <div class="form-grid">
-          <div class="form-field full">
-            <label for="empFullName">Full Name *</label>
-            <div class="input-wrap"><i class="fas fa-user"></i><input type="text" id="empFullName" placeholder="e.g. Emmanuel Osabolu" required></div>
-          </div>
-          <div class="form-field">
-            <label for="empPhone">Phone Number *</label>
-            <div class="input-wrap"><i class="fas fa-phone-alt"></i><input type="tel" id="empPhone" placeholder="08012345678" required></div>
-          </div>
-          <div class="form-field">
-            <label for="empEmail">Email (Optional)</label>
-            <div class="input-wrap"><i class="fas fa-envelope"></i><input type="email" id="empEmail" placeholder="optional@email.com"></div>
-          </div>
-          <div class="form-field">
-            <label for="empRole">Role *</label>
-            <div class="input-wrap"><i class="fas fa-briefcase"></i>
-              <select id="empRole" required>
-                <option value="">Select role...</option>
-                <option>Production</option><option>Packaging</option><option>Delivery</option>
-                <option>Sales</option><option>Cleaning</option><option>Supervisor</option><option>Other</option>
-              </select>
+      <!-- Employment -->
+      <div id="employmentPanel">
+        <div class="panel-header" style="margin-bottom:14px;">
+          <h2>New <span>Employment</span></h2>
+        </div>
+        <form id="employmentForm" autocomplete="off">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label>Full Name *</label>
+              <div class="input-wrap"><i class="fas fa-user"></i><input type="text" id="empFullName" placeholder="e.g. Emmanuel" required></div>
+            </div>
+            <div class="form-field">
+              <label>Phone Number *</label>
+              <div class="input-wrap"><i class="fas fa-phone-alt"></i><input type="tel" id="empPhone" placeholder="08012345678" required></div>
+            </div>
+            <div class="form-field">
+              <label>Role *</label>
+              <div class="input-wrap"><i class="fas fa-briefcase"></i>
+                <select id="empRole" required>
+                  <option value="">Select role...</option>
+                  <option>Production</option><option>Packaging</option><option>Delivery</option>
+                  <option>Sales</option><option>Cleaning</option><option>Supervisor</option><option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Start Date *</label>
+              <div class="input-wrap"><i class="fas fa-calendar"></i><input type="date" id="empStartDate" required></div>
+            </div>
+            <div class="form-field">
+              <label for="empPhoto">Worker Photo (Optional)</label>
+              <div class="input-wrap" style="padding: 8px 12px; border: 1.5px dashed rgba(255,255,255,0.2); border-radius: 12px; cursor: pointer;">
+                 <input type="file" id="empPhoto" accept="image/*" style="padding: 0; border: none; background: transparent; color: white; cursor: pointer; font-size:0.75rem;">
+              </div>
             </div>
           </div>
+          <button type="submit" class="btn btn-primary" id="empSubmitBtn" style="margin-top:20px;">
+            <i class="fas fa-id-card"></i> Generate ID & PIN
+          </button>
+        </form>
+        <div id="badgePreviewContainer"></div>
+      </div>
+
+      <!-- Records -->
+      <div id="recordsPanel" class="hidden">
+        <div class="panel-header" style="margin-bottom:14px;">
+          <h2>Worker <span>Records</span></h2>
+        </div>
+        <div class="records-search">
           <div class="form-field">
-            <label for="empStartDate">Start Date *</label>
-            <div class="input-wrap"><i class="fas fa-calendar"></i><input type="date" id="empStartDate" required></div>
+            <div class="input-wrap"><i class="fas fa-search"></i><input type="text" id="recordsSearch" placeholder="Search..." autocomplete="off"></div>
           </div>
-          
-          <div class="form-field full">
-            <label for="empPhoto">Worker Photo (Optional)</label>
-            <div class="input-wrap" style="padding: 10px 14px; border: 1.5px dashed rgba(255,255,255,0.2); border-radius: 12px; cursor: pointer;">
-               <input type="file" id="empPhoto" accept="image/*" style="padding: 0; border: none; background: transparent; color: white; cursor: pointer;">
-            </div>
-          </div>
+          <button type="button" class="btn btn-ghost" id="refreshRecordsBtn"><i class="fas fa-sync-alt"></i></button>
         </div>
-        <button type="submit" class="btn btn-primary" id="empSubmitBtn" style="margin-top:20px;">
-          <i class="fas fa-id-card"></i> <span>Generate ID & PIN</span>
-        </button>
-      </form>
-
-      <div id="badgePreviewContainer"></div>
+        <div id="recordsList"></div>
+      </div>
     </div>
 
-    <!-- Records Panel -->
-    <div class="card-box admin-section hidden" id="recordsPanel">
-      <div class="panel-header">
-        <div class="icon-badge"><i class="fas fa-clipboard-list"></i></div>
-        <h2>Worker <span>Records</span></h2>
-        <p>All registered workers and their attendance history.</p>
-      </div>
-      <div class="records-search">
-        <div class="form-field">
-          <div class="input-wrap"><i class="fas fa-search"></i><input type="text" id="recordsSearch" placeholder="Search by name or ID..." autocomplete="off"></div>
-        </div>
-        <button type="button" class="btn btn-ghost" id="refreshRecordsBtn"><i class="fas fa-sync-alt"></i></button>
-      </div>
-      <div id="recordsList"></div>
-    </div>
   </div>
-
 </div>
 
 <!-- Admin Login Modal -->
 <div class="modal-backdrop" id="loginModal">
   <div class="modal-card">
     <h3><i class="fas fa-lock"></i> Admin Access</h3>
-    <p>Enter your password to manage workers.</p>
+    <p>Enter password to unlock admin controls.</p>
     <input type="password" id="adminPassword" placeholder="Admin password" autocomplete="current-password">
-    <div class="err" id="loginErr">Incorrect password</div>
+    <div class="err" id="loginErr" style="color:#fca5a5;font-size:.85rem;margin-bottom:14px;display:none;">Incorrect password</div>
     <div class="modal-actions">
       <button class="btn-cancel" id="cancelLoginBtn">Cancel</button>
       <button class="btn-login" id="confirmLoginBtn">Login</button>
@@ -353,7 +324,6 @@
   </div>
 </div>
 
-<!-- TOASTS -->
 <div class="toast-host" id="toastHost"></div>
 
 <script>
@@ -392,44 +362,59 @@ function toast(msg, type = 'info', title = '') {
 
 function getRemark(time) { return time.getHours() < 8 ? 'Good' : 'Present'; }
 
+/* ==================== 5-TAP ADMIN TRIGGER ==================== */
+let tapCount = 0;
+let tapTimer;
+
+$('brandTrigger').addEventListener('click', () => {
+  tapCount++;
+  clearTimeout(tapTimer);
+  tapTimer = setTimeout(() => { tapCount = 0; }, 1000); // Reset after 1s
+
+  if (tapCount >= 5) {
+    tapCount = 0;
+    if (!isAdmin) {
+      $('loginModal').classList.add('show');
+      setTimeout(() => $('adminPassword').focus(), 100);
+    }
+  }
+});
+
 /* ==================== AUTH STATE ==================== */
 let isAdmin = false;
+let isAnonymous = false;
 
 auth.onAuthStateChanged(user => {
   if (user && user.uid === ADMIN_UID) {
     isAdmin = true;
-    $('authBtn').innerHTML = '<i class="fas fa-check-circle"></i> Admin Mode';
     $('authBtn').classList.add('show');
-    $('clockInSection').classList.add('hidden');
-    $('adminSection').classList.remove('hidden');
-    $('mainContainer').classList.add('admin-mode');
+    $('mainSlider').style.display = 'block';
+    // Slide to admin panel
+    $('sliderTrack').style.transform = 'translateX(-66.666%)';
     loadRecords();
   } else if (user && user.isAnonymous) {
+    isAnonymous = true;
     isAdmin = false;
-    // Worker mode - hide admin button entirely
     $('authBtn').classList.remove('show');
-    $('clockInSection').classList.remove('hidden');
-    $('adminSection').classList.add('hidden');
-    $('mainContainer').classList.remove('admin-mode');
+    $('mainSlider').style.display = 'block';
+    // Slide to scanner panel (landing)
+    $('sliderTrack').style.transform = 'translateX(0)';
+    startScanner();
   } else {
-    // Not logged in at all — sign in anonymously for worker mode
-    auth.signInAnonymously().catch(err => {
-      console.warn('Anon auth failed:', err);
-    });
+    auth.signInAnonymously().catch(err => console.warn(err));
   }
-  $('loadingOverlay').classList.add('hidden');
+  $('loadingOverlay').style.display = 'none';
+});
+
+// Logout
+$('authBtn').addEventListener('click', () => {
+  if (confirm('Log out of admin mode?')) {
+    auth.signOut();
+    $('sliderTrack').style.transform = 'translateX(0)';
+  }
 });
 
 /* ==================== ADMIN LOGIN ==================== */
-$('authBtn').addEventListener('click', () => {
-  if (isAdmin) {
-    if (confirm('Log out of admin mode?')) auth.signOut();
-  } else {
-    $('loginModal').classList.add('show');
-    setTimeout(() => $('adminPassword').focus(), 100);
-  }
-});
-
 $('cancelLoginBtn').addEventListener('click', () => {
   $('loginModal').classList.remove('show');
   $('adminPassword').value = '';
@@ -437,16 +422,13 @@ $('cancelLoginBtn').addEventListener('click', () => {
 });
 
 $('confirmLoginBtn').addEventListener('click', doAdminLogin);
-$('adminPassword').addEventListener('keypress', e => {
-  if (e.key === 'Enter') doAdminLogin();
-});
+$('adminPassword').addEventListener('keypress', e => { if (e.key === 'Enter') doAdminLogin(); });
 
 async function doAdminLogin() {
   const pass = $('adminPassword').value;
   if (!pass) return;
   const btn = $('confirmLoginBtn');
-  btn.disabled = true;
-  btn.textContent = 'Verifying...';
+  btn.disabled = true; btn.textContent = '...';
   $('loginErr').style.display = 'none';
 
   try {
@@ -457,14 +439,66 @@ async function doAdminLogin() {
   } catch (err) {
     $('loginErr').style.display = 'block';
     $('adminPassword').value = '';
-    $('adminPassword').focus();
   } finally {
-    btn.disabled = false;
-    btn.textContent = 'Login';
+    btn.disabled = false; btn.textContent = 'Login';
   }
 }
 
-/* ==================== ADMIN TABS ==================== */
+/* ==================== SCANNER LOGIC ==================== */
+let currentCode = null;
+let rotationInterval = null;
+let progressInterval = null;
+let timeLeft = 60;
+
+function generateRandomCode() { return Math.floor(1000 + Math.random() * 9000).toString(); }
+
+async function createNewCode() {
+  if (!isAnonymous && !isAdmin) return;
+  const newCode = generateRandomCode();
+  const nowMs = Date.now();
+  
+  try {
+    currentCode = newCode;
+    $('otpCode').textContent = newCode;
+    timeLeft = 60;
+    $('progressBar').style.width = '100%';
+    
+    await db.ref('portalAuth/' + newCode).set({
+      code: newCode, createdAt: nowMs, expiresAt: nowMs + 60000
+    });
+    cleanupOldCodes();
+  } catch (err) {
+    console.error('Failed to write code:', err);
+  }
+}
+
+async function cleanupOldCodes() {
+  const cutoff = Date.now() - (5 * 60 * 1000);
+  try {
+    const snapshot = await db.ref('portalAuth').orderByChild('createdAt').endAt(cutoff).once('value');
+    const updates = {};
+    snapshot.forEach(child => { updates[child.key] = null; });
+    if (Object.keys(updates).length > 0) await db.ref('portalAuth').update(updates);
+  } catch (e) {}
+}
+
+function startScanner() {
+  if (rotationInterval) clearInterval(rotationInterval);
+  if (progressInterval) clearInterval(progressInterval);
+  if (!$('otpCode').textContent || $('otpCode').textContent === '----') createNewCode();
+
+  progressInterval = setInterval(() => {
+    timeLeft--;
+    if (timeLeft < 0) timeLeft = 0;
+    const pct = (timeLeft / 60) * 100;
+    $('progressBar').style.width = pct + '%';
+    $('progressBar').style.background = pct < 20 ? '#ef4444' : '#D4AF37';
+  }, 1000);
+
+  rotationInterval = setInterval(createNewCode, 60000);
+}
+
+/* ==================== NAVIGATION TABS ==================== */
 document.querySelectorAll('.panel-toggle button').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.panel-toggle button').forEach(b => b.classList.remove('active'));
@@ -493,7 +527,7 @@ async function generateUniqueId() {
     const snap = await db.ref('workers/' + id).once('value');
     if (!snap.exists()) return id;
   }
-  throw new Error('Could not generate unique ID');
+  throw new Error('Could not generate ID');
 }
 
 async function generateUniquePin() {
@@ -502,7 +536,7 @@ async function generateUniquePin() {
     const snap = await db.ref('worker_passes/' + pin).once('value');
     if (!snap.exists()) return pin;
   }
-  throw new Error('Could not generate unique PIN');
+  throw new Error('Could not generate PIN');
 }
 
 $('employmentForm').addEventListener('submit', async (e) => {
@@ -513,11 +547,10 @@ $('employmentForm').addEventListener('submit', async (e) => {
   const phone = $('empPhone').value.trim();
   const role = $('empRole').value;
   const start = $('empStartDate').value;
-  if (!name || !phone || !role || !start) { toast('Fill all required fields', 'warning'); return; }
+  if (!name || !phone || !role || !start) { toast('Fill all fields', 'warning'); return; }
 
   const btn = $('empSubmitBtn');
-  btn.disabled = true;
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+  btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
 
   try {
     const workerId = await generateUniqueId();
@@ -526,17 +559,16 @@ $('employmentForm').addEventListener('submit', async (e) => {
     let photoData = '';
     const photoFile = $('empPhoto').files[0];
     if (photoFile) {
-        photoData = await new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = e => resolve(e.target.result);
-            reader.onerror = e => reject(e);
-            reader.readAsDataURL(photoFile);
+        photoData = await new Promise((res, rej) => {
+            const r = new FileReader();
+            r.onload = e => res(e.target.result);
+            r.onerror = e => rej(e);
+            r.readAsDataURL(photoFile);
         });
     }
 
     const worker = {
       id: workerId, pin: pin, name, phone,
-      email: $('empEmail').value.trim(),
       role, startDate: start, photo: photoData,
       registeredAt: now().toISOString()
     };
@@ -548,13 +580,10 @@ $('employmentForm').addEventListener('submit', async (e) => {
     toast('Worker registered', 'success');
     $('employmentForm').reset();
     $('empStartDate').value = todayKey();
-
   } catch (err) {
-    console.error(err);
-    toast('Registration failed: ' + err.message, 'error');
+    toast('Failed: ' + err.message, 'error');
   } finally {
-    btn.disabled = false;
-    btn.innerHTML = '<i class="fas fa-id-card"></i> <span>Generate ID & PIN</span>';
+    btn.disabled = false; btn.innerHTML = '<i class="fas fa-id-card"></i> Generate ID & PIN';
   }
 });
 
@@ -567,17 +596,12 @@ function showBadgePreview(worker) {
       <div class="pin-line">${escapeHtml(worker.pin)}</div>
       <div class="qr-box" id="qrPreview"></div>
       <p><strong>${escapeHtml(worker.name)}</strong> · ${escapeHtml(worker.role)}</p>
-      <p style="margin-top:4px;font-size:.7rem;">Print this badge and give it to the worker. The PIN is their secret — they must memorize it.</p>
       <button class="btn btn-primary" onclick="printBadge()" style="margin-top:16px;">
         <i class="fas fa-print"></i> Print Badge
       </button>
     </div>
   `;
-  new QRCode($('qrPreview'), {
-    text: worker.id,
-    width: 150, height: 150,
-    colorDark: "#0a1a2b", colorLight: "#ffffff"
-  });
+  new QRCode($('qrPreview'), { text: worker.id, width: 150, height: 150, colorDark: "#0a1a2b", colorLight: "#ffffff" });
   window._currentBadge = worker;
 }
 
@@ -594,26 +618,18 @@ function printBadge() {
     <style>
       body{font-family:Inter,sans-serif;text-align:center;padding:40px;}
       .card{border:2px solid #0a1a2b;border-radius:14px;padding:24px;max-width:340px;margin:0 auto;}
-      h2{margin:0 0 4px;color:#D4AF37;letter-spacing:1px;}
-      .sub{font-size:10px;letter-spacing:3px;color:#666;margin-bottom:16px;}
+      h2{margin:0 0 4px;color:#D4AF37;}
       img{width:180px;height:180px;margin:12px 0;border:1px solid #000;padding:6px;}
       .id{font-family:monospace;font-size:20px;font-weight:800;}
-      .pin-label{font-size:11px;color:#666;margin-top:12px;letter-spacing:1px;}
-      .pin{font-family:monospace;font-size:32px;font-weight:900;color:#D4AF37;letter-spacing:6px;margin:4px 0;}
+      .pin{font-family:monospace;font-size:32px;font-weight:900;color:#D4AF37;letter-spacing:6px;margin:8px 0;}
       .name{font-size:14px;font-weight:700;margin-top:12px;}
-      .role{font-size:11px;color:#666;}
-      .note{font-size:10px;color:#999;margin-top:16px;line-height:1.5;}
     </style></head><body>
       <div class="card">
         <h2>CLEANBITE</h2>
-        <div class="sub">WORKER IDENTITY BADGE</div>
         <img src="${qrSrc}">
         <div class="id">${w.id}</div>
-        <div class="pin-label">SECRET PIN</div>
         <div class="pin">${w.pin}</div>
         <div class="name">${w.name}</div>
-        <div class="role">${w.role || ''}</div>
-        <div class="note">Memorize your PIN. Never share it.</div>
       </div>
       <script>window.onload=()=>{setTimeout(()=>window.print(),300)}<\/script>
     </body></html>
@@ -621,15 +637,14 @@ function printBadge() {
   win.document.close();
 }
 
-/* ==================== CLOCK IN ==================== */
+/* ==================== CLOCK IN (Worker) ==================== */
 let verifiedWorker = null;
 
 $('verifyPinBtn').addEventListener('click', async () => {
   const pin = $('pinInput').value.trim();
   if (pin.length !== 5) { toast('PIN must be 5 digits', 'warning'); return; }
   const btn = $('verifyPinBtn');
-  btn.disabled = true;
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Checking...';
+  btn.disabled = true; btn.innerHTML = '...';
 
   try {
     const snap = await db.ref('worker_passes/' + pin).once('value');
@@ -645,10 +660,9 @@ $('verifyPinBtn').addEventListener('click', async () => {
     $('step2Code').classList.remove('hidden');
     $('tabletCodeInput').focus();
   } catch (err) {
-    toast('Database error', 'error');
+    toast('Error', 'error');
   } finally {
-    btn.disabled = false;
-    btn.innerHTML = '<i class="fas fa-arrow-right"></i> Continue';
+    btn.disabled = false; btn.innerHTML = '<i class="fas fa-arrow-right"></i> Continue';
   }
 });
 
@@ -658,33 +672,39 @@ $('verifyCodeBtn').addEventListener('click', async () => {
   if (!verifiedWorker) { toast('Verify PIN first', 'error'); return; }
 
   const btn = $('verifyCodeBtn');
-  btn.disabled = true;
-  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+  btn.disabled = true; btn.innerHTML = '...';
 
   try {
     const snap = await db.ref('portalAuth/' + code).once('value');
     const authData = snap.val();
-    if (!authData) { toast('Invalid or expired code', 'error'); return; }
-    if (Date.now() > authData.expiresAt) { toast('Code expired — check tablet', 'error'); return; }
+    if (!authData) { toast('Invalid code', 'error'); return; }
+    if (Date.now() > authData.expiresAt) { toast('Code expired', 'error'); return; }
 
     const signTime = now();
     const remark = getRemark(signTime);
-    const day = todayKey();
-
-    await db.ref('attendance/' + day + '/' + verifiedWorker.id).set({
-      name: verifiedWorker.name,
-      workerId: verifiedWorker.id,
-      date: day,
-      time: signTime.toISOString(),
+    
+    await db.ref('attendance/' + todayKey() + '/' + verifiedWorker.id).set({
+      name: verifiedWorker.name, workerId: verifiedWorker.id,
+      date: todayKey(), time: signTime.toISOString(),
       remark, timestamp: signTime.getTime()
     });
 
-    showSuccessCard(verifiedWorker, signTime, remark);
+    $('step1Pin').classList.add('hidden');
+    $('step2Code').classList.add('hidden');
+    const res = $('resultView');
+    res.classList.remove('hidden');
+    res.innerHTML = `
+      <div style="text-align:center;padding:20px 0;">
+        <i class="fas fa-check-circle" style="font-size:60px;color:var(--success);margin-bottom:16px;"></i>
+        <h2 style="color:var(--success);margin-bottom:8px;">Welcome, ${escapeHtml(verifiedWorker.name.split(' ')[0])}!</h2>
+        <p style="color:rgba(255,255,255,.7);margin-bottom:20px;">Clocked in at ${signTime.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}</p>
+        <button class="btn btn-secondary" onclick="location.reload()" style="width:100%;">Done</button>
+      </div>
+    `;
   } catch (err) {
-    toast('Verification failed', 'error');
+    toast('Error', 'error');
   } finally {
-    btn.disabled = false;
-    btn.innerHTML = '<i class="fas fa-check"></i> Clock In';
+    btn.disabled = false; btn.innerHTML = '<i class="fas fa-check"></i> Clock In';
   }
 });
 
@@ -695,46 +715,24 @@ $('backToPinBtn').addEventListener('click', () => {
   verifiedWorker = null;
 });
 
-async function showSuccessCard(worker, time, remark) {
-  $('step1Pin').classList.add('hidden');
-  $('step2Code').classList.add('hidden');
-  const res = $('resultView');
-  res.classList.remove('hidden');
-  res.innerHTML = `
-    <div class="welcome-screen">
-      <div class="icon-ring"><i class="fas fa-check"></i></div>
-      <h2>Welcome, ${escapeHtml(worker.name.split(' ')[0])}!</h2>
-      <p>You clocked in at ${time.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}.</p>
-      <p style="font-size:.85rem;color:rgba(255,255,255,.5);">Remark: <strong style="color:${remark==='Good'?'#34d399':'#fbbf24'}">${remark}</strong></p>
-      <button class="btn btn-secondary" onclick="location.reload()" style="margin-top:20px;width:100%;">
-        <i class="fas fa-arrow-rotate-left"></i> Done
-      </button>
-    </div>
-  `;
-}
-
 /* ==================== RECORDS ==================== */
 async function loadRecords() {
   if (!isAdmin) return;
   const list = $('recordsList');
-  list.innerHTML = '<div class="empty-state"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+  list.innerHTML = '<div style="text-align:center;padding:20px;"><i class="fas fa-spinner fa-spin"></i></div>';
 
   try {
     const wSnap = await db.ref('workers').once('value');
     const workers = wSnap.val() || {};
     if (Object.keys(workers).length === 0) {
-      list.innerHTML = '<div class="empty-state"><i class="fas fa-users"></i><p>No workers registered yet.</p></div>';
+      list.innerHTML = '<div style="text-align:center;padding:20px;color:rgba(255,255,255,.5);">No workers yet.</div>';
       return;
     }
     const aSnap = await db.ref('attendance').once('value');
     const attendance = aSnap.val() || {};
-
-    const search = ($('recordsSearch')?.value || '').toLowerCase().trim();
+    
     let html = '';
-    Object.values(workers)
-      .filter(w => !search || (w.name||'').toLowerCase().includes(search) || (w.id||'').toLowerCase().includes(search))
-      .sort((a,b) => (a.name||'').localeCompare(b.name||''))
-      .forEach(w => {
+    Object.values(workers).sort((a,b) => (a.name||'').localeCompare(b.name||'')).forEach(w => {
         let present = 0, good = 0;
         Object.keys(attendance).forEach(day => {
           if (attendance[day][w.id]) {
@@ -743,10 +741,7 @@ async function loadRecords() {
           }
         });
         const initials = (w.name||'??').split(' ').map(n=>n[0]).slice(0,2).join('').toUpperCase();
-        
-        const avatarStyle = w.photo 
-            ? `background-image: url('${w.photo}'); background-size: cover; background-position: center; color: transparent;` 
-            : '';
+        const avatarStyle = w.photo ? `background-image: url('${w.photo}'); background-size: cover; background-position: center; color: transparent;` : '';
 
         html += `
           <div class="record-card">
@@ -769,9 +764,9 @@ async function loadRecords() {
           </div>
         `;
       });
-    list.innerHTML = html || '<div class="empty-state"><i class="fas fa-search"></i><p>No workers match.</p></div>';
+    list.innerHTML = html;
   } catch (err) {
-    list.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Error loading records.</p></div>';
+    list.innerHTML = '<div style="text-align:center;padding:20px;color:#fca5a5;">Error loading records.</div>';
   }
 }
 
@@ -780,21 +775,19 @@ $('recordsSearch').addEventListener('input', loadRecords);
 
 async function resetPin(workerId) {
   if (!isAdmin) return;
-  if (!confirm('Reset PIN for this worker? They will need to memorize the new one.')) return;
+  if (!confirm('Reset PIN for this worker?')) return;
   try {
     const snap = await db.ref('workers/' + workerId).once('value');
     const w = snap.val();
-    if (!w) { toast('Worker not found', 'error'); return; }
-
+    if (!w) return;
     if (w.pin) await db.ref('worker_passes/' + w.pin).remove();
     const newPin = await generateUniquePin();
     await db.ref('workers/' + workerId + '/pin').set(newPin);
     await db.ref('worker_passes/' + newPin).set({ workerId: workerId });
-
     toast('New PIN: ' + newPin, 'success', 'PIN Reset');
     loadRecords();
   } catch (err) {
-    toast('Reset failed: ' + err.message, 'error');
+    toast('Reset failed', 'error');
   }
 }
 window.resetPin = resetPin;
@@ -802,7 +795,6 @@ window.resetPin = resetPin;
 /* ==================== INIT ==================== */
 document.addEventListener('DOMContentLoaded', () => {
   $('empStartDate').value = todayKey();
-  setTimeout(() => $('loadingOverlay').classList.add('hidden'), 3000);
 });
 </script>
 </body>
