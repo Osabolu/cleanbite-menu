@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>StoreKeeper Pro · complete ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;scroll-behavior:smooth}
+body{background:#f6f9fc;color:#0b2b3c;line-height:1.45;padding:1.5rem clamp(.75rem,4vw,2rem) 2.5rem;min-height:100vh}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#eef3f7;border-radius:10px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#9ab8cb,#5c7a8c);border-radius:10px;border:2px solid #eef3f7}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#5c7a8c,#0b2b3c)}
+*{scrollbar-width:thin;scrollbar-color:#9ab8cb #eef3f7}
+.app-container{max-width:1600px;margin:0 auto}
+.subhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem}
+h1{font-size:clamp(1.3rem,4.5vw,2rem);font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+h1 span{background:#0b2b3c;color:#fff;font-size:clamp(.7rem,2vw,.95rem);padding:.3rem .9rem;border-radius:40px;font-weight:500}
+.badge-cb{background:#0b2b3c;color:#b9e6f5;border-radius:40px;padding:.4rem 1rem;font-weight:600;font-size:clamp(.7rem,2vw,.85rem);white-space:nowrap}
+.card{background:#fff;border-radius:clamp(16px,3vw,28px);box-shadow:0 12px 30px -10px rgba(0,30,50,.12);padding:clamp(1rem,3vw,1.75rem) clamp(.85rem,3vw,1.8rem) clamp(1.25rem,3vw,2rem);margin-bottom:1.5rem;border:1px solid #deecf5}
+h2{font-size:clamp(1rem,3vw,1.3rem);font-weight:600;margin-bottom:.85rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+h2 .pill{font-size:clamp(.6rem,1.8vw,.72rem);background:#e3eef5;padding:.22rem .7rem;border-radius:40px;font-weight:500;color:#366f89}
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem;align-items:center}
+.toolbar input[type="search"],.toolbar select{padding:.55rem .9rem;border-radius:12px;border:1.5px solid #cbdde8;background:#fff;font-size:.85rem;font-weight:500;color:#0b2b3c;outline:none;transition:.15s;min-width:0;flex:1 1 160px;max-width:260px}
+.toolbar input[type="search"]:focus,.toolbar select:focus{border-color:#0b2b3c;box-shadow:0 0 0 3px rgba(11,43,60,.1)}
+.table-wrapper{overflow:auto;border-radius:16px;box-shadow:inset 0 0 0 1px #d9e7f0;-webkit-overflow-scrolling:touch;max-height:calc(52px * 7 + 56px);scrollbar-gutter:stable}
+.table-wrapper::-webkit-scrollbar{width:12px;height:12px}
+.table-wrapper::-webkit-scrollbar-track{background:#eef3f7;border-radius:12px}
+.table-wrapper::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#9ab8cb,#5c7a8c);border-radius:12px;border:2px solid #eef3f7}
+.table-wrapper::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#5c7a8c,#0b2b3c)}
+table{width:100%;border-collapse:collapse;font-size:clamp(.75rem,1.6vw,.9rem);min-width:1180px}
+thead th{background:#e9f2f8;color:#103544;font-weight:600;font-size:clamp(.6rem,1.4vw,.8rem);text-transform:uppercase;letter-spacing:.35px;padding:clamp(.65rem,1.6vw,1rem) .5rem;text-align:left;border-bottom:2px solid #c6dae8;white-space:nowrap;position:sticky;top:0;z-index:1}
+tbody td{padding:clamp(.4rem,1.2vw,.7rem) .5rem;border-bottom:1px solid #d9e7f0;vertical-align:middle;background:#fff}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#f6fbfe}
+tbody tr.editing td{background:#fdf6e6}
+td.balance-cell{font-variant-numeric:tabular-nums;font-weight:800;font-size:clamp(.78rem,1.7vw,.92rem);text-align:right;white-space:nowrap}
+td.balance-cell.pos{color:#059669;background:#f0fbf5}
+td.balance-cell.zero{color:#5c7a8c;background:#f4f6f8}
+td.balance-cell .bal-unit{font-size:.65rem;font-weight:600;color:#547f96;text-transform:lowercase;margin-left:.15rem}
+th.balance-head{text-align:right;background:#dceef7!important;color:#0b2b3c!important;border-bottom-color:#9ab8cb!important}
+select,input[type="text"],input[type="number"],input[type="date"],input[type="password"]{width:100%;padding:clamp(.4rem,1.2vw,.55rem) clamp(.45rem,1.2vw,.7rem);border-radius:10px;border:1.5px solid #cbdde8;background:#fff;font-size:clamp(.72rem,1.5vw,.85rem);font-weight:500;color:#0b2b3c;outline:none;transition:.15s;cursor:pointer;font-family:inherit;min-width:0}
+select:hover,input:hover{border-color:#7eaec7}
+select:focus,input:focus{border-color:#0b2b3c;box-shadow:0 0 0 3px rgba(11,43,60,.1)}
+input:disabled,select:disabled{background:#f0f4f7;color:#5c7a8c;cursor:default;border-color:#dde8ee}
+.cb-number{font-family:'Inter',monospace;font-weight:700;color:#0b2b3c;background:#ebf5fb;padding:.28rem .65rem;border-radius:20px;font-size:clamp(.6rem,1.4vw,.78rem);letter-spacing:.3px;border:1px solid #c2dbe9;white-space:nowrap;display:inline-block}
+.badge-in{display:inline-block;font-size:.6rem;font-weight:700;color:#166534;background:#dcfce7;border:1px solid #86efac;border-radius:20px;padding:.1rem .5rem;margin-left:.35rem;vertical-align:middle;letter-spacing:.3px}
+.badge-out{display:inline-block;font-size:.6rem;font-weight:700;color:#991b1b;background:#fee2e2;border:1px solid #fca5a5;border-radius:20px;padding:.1rem .5rem;margin-left:.35rem;vertical-align:middle;letter-spacing:.3px}
+.admin-lock{display:inline-block;font-size:.65rem;font-weight:700;padding:.2rem .65rem;border-radius:20px;border:1.5px solid;letter-spacing:.3px}
+.admin-lock.locked{background:#f4f4f8;border-color:#d0d0dc;color:#8a8aa0}
+.admin-lock.unlocked{background:#dcfce7;border-color:#86efac;color:#166534}
+.row-actions{display:flex;gap:.3rem;align-items:center}
+.icon-btn{background:none;border:none;cursor:pointer;font-size:clamp(.9rem,2.2vw,1.15rem);padding:.3rem .45rem;border-radius:8px;transition:.15s;line-height:1;color:#5c7a8c;display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px}
+.icon-btn:hover{background:#e9f2f8;color:#0b2b3c}
+.icon-btn.danger:hover{background:#fdeaea;color:#c0392b}
+.icon-btn.save:hover{background:#e3f6ea;color:#1e8449}
+.icon-btn.locked{opacity:.45}
+.btn-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1.25rem}
+.btn{border:none;background:#0b2b3c;color:#fff;font-weight:600;padding:clamp(.65rem,1.8vw,.9rem) clamp(1.1rem,3vw,2rem);border-radius:60px;font-size:clamp(.8rem,1.8vw,.95rem);cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:.45rem;box-shadow:0 6px 18px rgba(11,43,60,.18);white-space:nowrap;font-family:inherit}
+.btn:hover{background:#1a4258;transform:translateY(-2px);box-shadow:0 10px 22px rgba(11,43,60,.22)}
+.btn:active{transform:translateY(0)}
+.btn-outline{background:transparent;color:#0b2b3c;border:1.5px solid #b8d0df;box-shadow:none}
+.btn-outline:hover{background:#e9f2f8;transform:none;box-shadow:none;border-color:#7eaec7}
+.btn-danger{background:#b33939}
+.btn-danger:hover{background:#922b2b}
+.btn-sm{padding:.45rem .9rem;font-size:.75rem;border-radius:40px}
+.summary-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.85rem}
+.summary-card{background:#f4fafe;border-radius:clamp(14px,2.5vw,22px);padding:clamp(.85rem,2.5vw,1.3rem) clamp(.9rem,2.5vw,1.5rem);border:1px solid #d0e3ef}
+.summary-card h3{font-size:clamp(.62rem,1.5vw,.78rem);text-transform:uppercase;letter-spacing:.5px;color:#366f89;font-weight:600;margin-bottom:.5rem}
+.empty-state{text-align:center;padding:2.5rem 1rem;color:#7e9dae;font-size:clamp(.85rem,2vw,1rem)}
+.empty-state .big{font-size:2.5rem;display:block;margin-bottom:.5rem}
+.status-bar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-top:1rem;font-size:clamp(.68rem,1.6vw,.8rem);color:#5c7a8c}
+.status-bar .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#27ae60;margin-right:.3rem;vertical-align:middle}
+.alert-stack{display:flex;flex-direction:column;gap:.5rem}
+.alert{display:flex;gap:.6rem;align-items:flex-start;padding:.7rem .9rem;border-radius:12px;font-size:.8rem;font-weight:600;line-height:1.4;border:1.5px solid}
+.alert.warn{background:#fff8e6;border-color:#f0d77a;color:#7a5a00}
+.alert.danger{background:#fdeeee;border-color:#f3b8b8;color:#b91c1c}
+.alert .ico{flex-shrink:0;font-size:1rem}
+.card-view{display:none}
+.entry-card{background:#fff;border:1.5px solid #d9e7f0;border-radius:18px;padding:1rem 1.1rem;margin-bottom:.75rem;box-shadow:0 4px 14px -6px rgba(0,30,50,.1);transition:.15s}
+.entry-card.editing{border-color:#e8b84b;background:#fefbf3}
+.entry-card-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.85rem;padding-bottom:.7rem;border-bottom:1px dashed #d9e7f0}
+.entry-card-top .cb-number{font-size:.72rem}
+.entry-card-actions{display:flex;gap:.25rem}
+.entry-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:.65rem .85rem}
+.entry-field{display:flex;flex-direction:column;gap:.25rem}
+.entry-field label{font-size:.62rem;text-transform:uppercase;letter-spacing:.45px;font-weight:600;color:#7e9dae}
+.entry-field .readonly-value{font-size:.85rem;font-weight:600;color:#0b2b3c;padding:.45rem 0;word-break:break-word}
+.entry-field select,.entry-field input{font-size:.82rem;padding:.5rem .65rem}
+.qty-highlight{display:inline-flex;align-items:baseline;gap:.25rem;font-weight:700;font-size:1.05rem;color:#0b2b3c}
+.qty-highlight .q-unit{font-size:.7rem;font-weight:600;color:#547f96;text-transform:lowercase}
+.entry-balance{margin-top:.75rem;padding:.65rem .85rem;border-radius:12px;display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums;border:1.5px solid}
+.entry-balance.pos{background:#f0fbf5;border-color:#a7e8c0;color:#059669}
+.entry-balance.zero{background:#f4f6f8;border-color:#d0d0dc;color:#5c7a8c}
+.entry-balance .lbl{font-size:.62rem;text-transform:uppercase;letter-spacing:.5px;font-weight:700;opacity:.75}
+.entry-balance .val{font-size:1.1rem;font-weight:800}
+.item-bal-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.item-bal-table thead th{background:#e9f2f8;color:#103544;font-weight:700;font-size:.68rem;text-transform:uppercase;letter-spacing:.35px;padding:.7rem .55rem;text-align:right;border-bottom:2px solid #c6dae8;white-space:nowrap;position:sticky;top:0;z-index:1}
+.item-bal-table thead th:first-child{text-align:left}
+.item-bal-table tbody td{padding:.6rem .55rem;border-bottom:1px solid #e3edf4;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.item-bal-table tbody td:first-child{text-align:left;font-weight:700;color:#0b2b3c;white-space:nowrap}
+.item-bal-table tbody tr:last-child td{border-bottom:none}
+.item-bal-table tbody tr:hover td{background:#f6fbfe}
+.item-bal-table .pos{color:#059669;font-weight:700}
+.item-bal-table .neg{color:#b91c1c;font-weight:700}
+.item-bal-table .bal-pos{color:#059669;font-weight:800;background:#eefbf3}
+.item-bal-table .bal-zero{color:#5c7a8c;font-weight:800;background:#f4f4f8}
+.item-bal-table .unit-tag{display:inline-block;font-size:.6rem;font-weight:600;color:#547f96;text-transform:lowercase;margin-left:.2rem}
+.op-table{width:100%;border-collapse:collapse;font-size:.8rem}
+.op-table thead th{background:#e9f2f8;color:#103544;font-weight:700;font-size:.66rem;text-transform:uppercase;letter-spacing:.35px;padding:.65rem .5rem;text-align:right;border-bottom:2px solid #c6dae8;white-space:nowrap;position:sticky;top:0;z-index:1}
+.op-table thead th:first-child{text-align:left}
+.op-table tbody td{padding:.55rem .5rem;border-bottom:1px solid #e3edf4;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.op-table tbody td:first-child{text-align:left;font-weight:700;color:#0b2b3c;white-space:nowrap}
+.op-table tbody tr:last-child td{border-bottom:none}
+.op-table tbody tr:hover td{background:#f6fbfe}
+.op-table .pos{color:#059669;font-weight:700}
+.op-table .neg{color:#b91c1c;font-weight:700}
+.op-table .bal-pos{color:#059669;font-weight:800;background:#eefbf3}
+.op-table .bal-zero{color:#5c7a8c;font-weight:800;background:#f4f4f8}
+.op-controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}
+.op-controls label{font-size:.75rem;font-weight:600;color:#366f89;text-transform:uppercase;letter-spacing:.3px}
+.op-controls select{padding:.45rem .8rem;border-radius:10px;border:1.5px solid #cbdde8;font-size:.82rem;font-weight:600;font-family:inherit;background:#fff;color:#0b2b3c;cursor:pointer;max-width:220px}
+.pie-wrap{display:flex;flex-wrap:wrap;gap:1.2rem;align-items:center}
+.pie-legend{display:flex;flex-direction:column;gap:.6rem;flex:1 1 200px;min-width:0}
+.pie-legend-item{display:flex;align-items:center;gap:.6rem;font-size:.85rem;font-weight:600}
+.pie-legend-item .sw{width:16px;height:16px;border-radius:4px;flex-shrink:0}
+.pie-legend-item .pct{margin-left:auto;font-variant-numeric:tabular-nums;color:#0b2b3c}
+.pie-empty{text-align:center;padding:2rem;color:#7e9dae;font-size:.85rem}
+
+/* FADE MODALS */
+.modal-backdrop{position:fixed;inset:0;background:rgba(11,43,60,.55);display:flex;align-items:center;justify-content:center;z-index:1000;padding:1rem;opacity:0;visibility:hidden;transition:opacity .28s ease, visibility 0s linear .28s}
+.modal-backdrop.show{opacity:1;visibility:visible;transition:opacity .28s ease, visibility 0s linear 0s}
+.modal{background:#fff;border-radius:22px;max-width:440px;width:100%;padding:1.5rem 1.6rem;box-shadow:0 30px 60px -12px rgba(0,0,0,.4);transform:translateY(14px) scale(.97);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.3,1), opacity .28s ease}
+.modal-backdrop.show .modal{transform:translateY(0) scale(1);opacity:1}
+.modal h3{font-size:1.1rem;font-weight:700;margin-bottom:.6rem;color:#b91c1c;display:flex;gap:.4rem;align-items:center}
+.modal h3.ok{color:#059669}
+.modal p{font-size:.9rem;color:#2f5568;line-height:1.55;margin-bottom:1.1rem}
+.modal .field-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6b8a9e;margin-bottom:.3rem;display:block}
+.modal input[type="password"]{width:100%;padding:.65rem .85rem;border-radius:12px;border:1.5px solid #cbdde8;font-size:.9rem;font-family:inherit;margin-bottom:1rem;outline:none;transition:.15s;background:#fff;color:#0b2b3c}
+.modal input[type="password"]:focus{border-color:#0b2b3c;box-shadow:0 0 0 3px rgba(11,43,60,.1)}
+.modal .modal-actions{display:flex;justify-content:flex-end;gap:.5rem;margin-top:.3rem}
+.toast{position:fixed;bottom:clamp(1rem,4vw,2rem);left:50%;transform:translate(-50%,20px);background:#0b2b3c;color:#fff;padding:.8rem 1.5rem;border-radius:60px;font-weight:500;font-size:clamp(.78rem,1.8vw,.9rem);box-shadow:0 20px 35px -8px rgba(0,0,0,.3);opacity:0;transition:.25s;pointer-events:none;z-index:999;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (min-width:1400px){body{padding:2rem 2.5rem 3rem}}
+@media (max-width:1200px){table{min-width:1100px}}
+@media (max-width:992px){body{padding:1.25rem 1rem 2rem}.toolbar input[type="search"],.toolbar select{max-width:none;flex:1 1 140px}.summary-panel{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media (max-width:768px){.subhead{flex-direction:column;align-items:flex-start}.btn{flex:1 1 auto;justify-content:center}.summary-panel{grid-template-columns:repeat(2,1fr)}h2{font-size:1.05rem}}
+@media (max-width:600px){body{padding:1rem .65rem 2rem}.card{border-radius:18px;padding:1rem .85rem 1.35rem}.toolbar input[type="search"],.toolbar select{flex:1 1 100%;max-width:none}.btn-row{flex-direction:column;align-items:stretch}.btn-row .btn{width:100%;justify-content:center}.summary-panel{grid-template-columns:1fr}.table-wrapper{display:none}.card-view{display:block}}
+@media (max-width:420px){html{font-size:15px}h1{font-size:1.15rem}.card{padding:.85rem .65rem 1.1rem}.entry-card{padding:.85rem .9rem;border-radius:16px}}
+@media (max-width:340px){body{padding:.65rem .4rem 1.5rem}.btn{font-size:.75rem;padding:.6rem .9rem}.entry-card-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.modal,.modal-backdrop{transition:none!important}}
+@media (prefers-color-scheme:dark){body{background:#0e1a22;color:#e5eef3}.card{background:#152733;border-color:#234250}thead th,.item-bal-table thead th,.op-table thead th{background:#1c3543;color:#b9dcec;border-bottom-color:#2d5166}th.balance-head{background:#1e3a4a!important;color:#b9e6f5!important}tbody td{background:#152733;border-bottom-color:#234250}tbody tr:hover td{background:#1a2f3d}tbody tr.editing td{background:#3a3320}td.balance-cell.pos{background:#14361f;color:#86efac}td.balance-cell.zero{background:#1a2230;color:#9bbdd0}select,input[type="text"],input[type="number"],input[type="date"],input[type="password"],.toolbar input[type="search"],.toolbar select,.modal input[type="password"]{background:#0e1a22;color:#e5eef3;border-color:#2d5166}input:disabled,select:disabled{background:#1a2f3d;color:#7e9dae}.cb-number{background:#1c3543;color:#b9e6f5;border-color:#2d5166}.badge-in{background:#14361f;color:#86efac;border-color:#2d6b3e}.badge-out{background:#3a1717;color:#fca5a5;border-color:#7a2e2e}.admin-lock.locked{background:#1a2230;border-color:#2d3748;color:#8a8aa0}.admin-lock.unlocked{background:#14361f;border-color:#2d6b3e;color:#86efac}.summary-card{background:#1a2f3d;border-color:#2d5166}.icon-btn:hover{background:#1c3543;color:#fff}h1 span,.badge-cb{background:#1c3543;color:#b9e6f5}.btn{background:#2d7fa8}.btn:hover{background:#3a94c0}.btn-outline{color:#b9dcec;border-color:#2d5166}.btn-outline:hover{background:#1c3543}.empty-state{color:#7e9dae}.entry-card{background:#152733;border-color:#2d5166}.entry-card.editing{background:#3a3320;border-color:#e8b84b}.entry-balance.pos{background:#14361f;border-color:#2d6b3e;color:#86efac}.entry-balance.zero{background:#1a2230;border-color:#2d3748;color:#9bbdd0}.alert.warn{background:#3d3320;border-color:#5a4a1e;color:#f0d77a}.alert.danger{background:#3a1717;border-color:#7a2e2e;color:#fca5a5}.modal{background:#152733;color:#e5eef3}.modal p{color:#b9dcec}.pie-legend-item .pct{color:#e5eef3}.item-bal-table tbody td,.op-table tbody td{border-bottom-color:#234250}.item-bal-table .bal-pos,.op-table .bal-pos{background:#14361f;color:#86efac}.item-bal-table .bal-zero,.op-table .bal-zero{background:#1a2230;color:#9bbdd0}.op-controls select{background:#0e1a22;color:#e5eef3;border-color:#2d5166}}
+</style>
+</head>
+<body>
+<div class="app-container">
+
+    <div class="subhead">
+        <h1>📦 StoreKeeper <span>pro</span></h1>
+        <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;">
+            <span id="adminBadge" class="admin-lock locked">🔒 Admin locked</span>
+            <p class="badge-cb" id="currentTimestamp">CB‑…</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="toolbar">
+            <input type="search" id="searchInput" placeholder="🔍 Search item, sender, receiver, CB…">
+            <select id="filterItem"><option value="">All items</option></select>
+            <select id="filterType">
+                <option value="">Stock IN + OUT</option>
+                <option value="in">Stock IN only</option>
+                <option value="out">Stock OUT only</option>
+            </select>
+            <select id="filterUnit">
+                <option value="">All units</option>
+                <option value="kg">kg</option>
+                <option value="pieces">pieces</option>
+                <option value="tubers">tubers</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table id="inventoryTable">
+                <thead>
+                    <tr>
+                        <th>CB‑number</th>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Sender</th>
+                        <th>Receiver</th>
+                        <th>Item</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                        <th class="balance-head">Balance</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+        <p style="font-size:.72rem;color:#6b8a9e;margin-top:.5rem;">
+            <strong>Workers:</strong> can add entries only. <strong>Admin:</strong> edit or delete rows (password required).
+            Balance = that item's own remaining stock after this entry.
+        </p>
+
+        <div class="card-view" id="cardView"></div>
+
+        <div class="btn-row">
+            <button class="btn" id="addRowBtn">➕ Add entry</button>
+            <button class="btn btn-outline" id="exportBtn">⬇️ Export full ledger CSV</button>
+            <button class="btn btn-outline" id="shareBtn">📤 Share summary</button>
+            <button class="btn btn-outline" id="adminToggleBtn">🔓 Unlock admin</button>
+            <button class="btn btn-outline" id="changePwdBtn">🔑 Change admin password</button>
+            <button class="btn btn-danger" id="clearAllBtn" style="display:none;">🗑️ Clear ledger</button>
+        </div>
+
+        <div class="status-bar">
+            <span><span class="dot"></span>IndexedDB connected</span>
+            <span id="recordCount">0 records</span>
+            <span id="lastSaved">—</span>
+            <span id="adminStatus">Admin locked</span>
+        </div>
+    </div>
+
+    <div class="card" id="alertSection" style="display:none;">
+        <h2>🚨 Stock alerts <span class="pill" id="alertCount">0</span></h2>
+        <div class="alert-stack" id="alertStack"></div>
+    </div>
+
+    <div class="card">
+        <h2>⚖️ Per-item stock (each item has its own math)</h2>
+        <p style="font-size:.75rem;color:#6b8a9e;margin-bottom:.8rem;">
+            <strong>Available</strong> = total received (IN). <strong>Given out</strong> = total dispatched (OUT). <strong>Balance</strong> = Available − Given out.
+        </p>
+        <div class="table-wrapper" style="max-height:none;">
+            <table class="item-bal-table" id="itemBalTable">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Available (IN)</th>
+                        <th>Given out (OUT)</th>
+                        <th>Balance (Available − Given)</th>
+                        <th>% remaining</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="itemBalBody"></tbody>
+            </table>
+        </div>
+        <div class="btn-row">
+            <button class="btn btn-outline btn-sm" id="balanceExportBtn">⬇️ Export per-item balance CSV</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>📋 Operational report <span class="pill">daily · weekly · monthly</span></h2>
+        <p style="font-size:.75rem;color:#6b8a9e;margin-bottom:.8rem;">
+            Every row = one period. <strong>IN</strong> = received. <strong>OUT</strong> = given. <strong>Balance</strong> = IN − OUT. <strong>Remaining</strong> = running cumulative balance, clamped at 0 (never negative).
+        </p>
+        <div class="op-controls">
+            <label for="opPeriod">View by:</label>
+            <select id="opPeriod">
+                <option value="daily" selected>Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+            </select>
+            <label for="opRange">Range:</label>
+            <select id="opRange">
+                <option value="14">Last 14 periods</option>
+                <option value="30" selected>Last 30 periods</option>
+                <option value="60">Last 60 periods</option>
+                <option value="all">All time</option>
+            </select>
+            <button class="btn btn-outline btn-sm" id="opExportBtn">⬇️ Export operational CSV</button>
+        </div>
+        <div class="table-wrapper" style="max-height:none;">
+            <table class="op-table" id="opTable">
+                <thead>
+                    <tr>
+                        <th>Period</th>
+                        <th>Stock IN</th>
+                        <th>Stock OUT</th>
+                        <th>Balance (IN − OUT)</th>
+                        <th>Remaining</th>
+                        <th>IN entries</th>
+                        <th>OUT entries</th>
+                        <th>Total entries</th>
+                    </tr>
+                </thead>
+                <tbody id="opBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🥧 Increase vs Loss</h2>
+        <p style="font-size:.75rem;color:#6b8a9e;margin-bottom:.8rem;">Stock IN = increase (received). Stock OUT = loss (given out).</p>
+        <div class="toolbar" style="margin-bottom:1rem;">
+            <select id="pieRange" style="max-width:220px;">
+                <option value="currentWeek">This week</option>
+                <option value="currentMonth" selected>This month</option>
+                <option value="currentQuarter">This quarter</option>
+                <option value="currentYear">This year</option>
+                <option value="all">All time</option>
+            </select>
+        </div>
+        <div class="pie-wrap" id="pieWrap"></div>
+    </div>
+
+    <div class="card">
+        <h2>📊 Period summaries</h2>
+        <div id="summaryContainer" class="summary-panel"></div>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="rejectModal">
+    <div class="modal">
+        <h3>❌ Transaction blocked</h3>
+        <p id="rejectMsg"></p>
+        <div class="modal-actions"><button class="btn" id="rejectOk">Got it</button></div>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="pwdModal">
+    <div class="modal">
+        <h3 class="ok" id="pwdTitle">🔑 Admin access</h3>
+        <p id="pwdMsg">Enter the admin password to continue.</p>
+        <input type="password" id="pwdInput" placeholder="Admin password" autocomplete="current-password">
+        <div class="modal-actions">
+            <button class="btn btn-outline" id="pwdCancel">Cancel</button>
+            <button class="btn" id="pwdOk">Unlock</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="chgPwdModal">
+    <div class="modal">
+        <h3 class="ok">🔑 Change admin password</h3>
+        <p>Enter your <strong>current</strong> password, then choose a new one. Minimum 4 characters.</p>
+        <span class="field-label">Current password</span>
+        <input type="password" id="curPwdInput" placeholder="Current password" autocomplete="current-password" style="margin-bottom:.8rem;">
+        <span class="field-label">New password</span>
+        <input type="password" id="newPwdInput" placeholder="New password (min 4)" autocomplete="new-password" style="margin-bottom:.8rem;">
+        <span class="field-label">Confirm new password</span>
+        <input type="password" id="newPwdConfirm" placeholder="Confirm new password" autocomplete="new-password">
+        <div class="modal-actions">
+            <button class="btn btn-outline" id="chgPwdCancel">Cancel</button>
+            <button class="btn" id="chgPwdOk">Save</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(function () {
+    'use strict';
+
+    const ITEM_DEFS = [
+        { name:'Rice',     unit:'kg' },
+        { name:'Beans',    unit:'kg' },
+        { name:'Garri',    unit:'kg' },
+        { name:'Semovita', unit:'kg' },
+        { name:'Yams',     unit:'tubers' },
+        { name:'Meat',     unit:'kg' },
+        { name:'Fish',     unit:'kg' }
+    ];
+    const ITEMS = ITEM_DEFS.map(i => i.name);
+    const UNITS = ['kg', 'pieces', 'tubers'];
+    const TYPES = [
+        { value:'in',  label:'Stock IN (received)' },
+        { value:'out', label:'Stock OUT (given out)' }
+    ];
+    const SENDERS  = ['John','Mary','David','Grace','Peter','Esther','Samuel','Joy','Aisha','Tunde'];
+    const RECEIVERS= ['Warehouse A','Warehouse B','Store 1','Store 2','Kitchen','Dispatch','Cold Room','Main Store'];
+    const DB_NAME  = 'StoreKeeperDB';
+    const DB_VERSION = 9;
+    const STORE_ENTRIES = 'entries';
+    const STORE_AUTH = 'auth';
+    const ADMIN_SESSION_MS = 15 * 60 * 1000;
+    const DEFAULT_PASSWORD = 'admin123';
+
+    let db = null;
+    let records = [];
+    let editingId = null;
+    let pieRange = 'currentMonth';
+    let opPeriod = 'daily';
+    let opRange = '30';
+    let adminUnlockedUntil = 0;
+
+    const $ = id => document.getElementById(id);
+    const tbody = $('tableBody');
+    const cardView = $('cardView');
+    const toastEl = $('toast');
+    const searchInput = $('searchInput');
+    const filterItem = $('filterItem');
+    const filterType = $('filterType');
+    const filterUnit = $('filterUnit');
+    const recordCount = $('recordCount');
+    const lastSaved = $('lastSaved');
+    const timestampEl = $('currentTimestamp');
+    const pieRangeSel = $('pieRange');
+    const opPeriodSel = $('opPeriod');
+    const opRangeSel = $('opRange');
+    const alertSection = $('alertSection');
+    const alertStack = $('alertStack');
+    const alertCount = $('alertCount');
+    const rejectModal = $('rejectModal');
+    const rejectMsg = $('rejectMsg');
+    const adminBadge = $('adminBadge');
+    const adminStatus = $('adminStatus');
+
+    function openModal(el) { el.classList.add('show'); }
+    function closeModal(el) { el.classList.remove('show'); }
+
+    async function sha256(text) {
+        const enc = new TextEncoder().encode(text);
+        const buf = await crypto.subtle.digest('SHA-256', enc);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function showToast(msg, ms = 2600) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastEl._t);
+        toastEl._t = setTimeout(() => toastEl.classList.remove('show'), ms);
+    }
+    function showReject(msg) { rejectMsg.textContent = msg; openModal(rejectModal); }
+    $('rejectOk').addEventListener('click', () => closeModal(rejectModal));
+    rejectModal.addEventListener('click', e => { if (e.target === rejectModal) closeModal(rejectModal); });
+
+    function isAdmin() { return Date.now() < adminUnlockedUntil; }
+    function updateAdminUI() {
+        const unlocked = isAdmin();
+        adminBadge.className = 'admin-lock ' + (unlocked ? 'unlocked' : 'locked');
+        adminBadge.textContent = unlocked ? '🔓 Admin unlocked' : '🔒 Admin locked';
+        adminStatus.textContent = unlocked ? 'Admin unlocked (15 min)' : 'Admin locked';
+        $('adminToggleBtn').textContent = unlocked ? '🔒 Lock admin' : '🔓 Unlock admin';
+        $('clearAllBtn').style.display = unlocked ? 'inline-flex' : 'none';
+        $('changePwdBtn').style.display = 'inline-flex';
+        renderAll();
+    }
+
+    function askPassword({ title, message, onVerify }) {
+        return new Promise(resolve => {
+            const modal = $('pwdModal');
+            const input = $('pwdInput');
+            $('pwdTitle').textContent = title || '🔑 Admin password';
+            $('pwdMsg').textContent = message || 'Enter the admin password to continue.';
+            input.value = '';
+            openModal(modal);
+            setTimeout(() => input.focus(), 80);
+            async function submit() {
+                const pwd = input.value;
+                if (!pwd) return;
+                const ok = await onVerify(pwd);
+                if (ok) { closeModal(modal); cleanup(); resolve(true); }
+                else { showToast('❌ Incorrect password'); input.value = ''; input.focus(); }
+            }
+            function cancel() { closeModal(modal); cleanup(); resolve(false); }
+            function onKey(e) { if (e.key === 'Enter') submit(); }
+            function cleanup() {
+                $('pwdOk').removeEventListener('click', submit);
+                $('pwdCancel').removeEventListener('click', cancel);
+                input.removeEventListener('keydown', onKey);
+            }
+            $('pwdOk').addEventListener('click', submit);
+            $('pwdCancel').addEventListener('click', cancel);
+            input.addEventListener('keydown', onKey);
+        });
+    }
+
+    async function verifyPassword(pwd) {
+        const hash = await sha256(pwd);
+        const stored = await getAuthHash();
+        return hash === stored;
+    }
+    async function getAuthHash() {
+        return new Promise((resolve, reject) => {
+            const t = db.transaction(STORE_AUTH, 'readonly');
+            const req = t.objectStore(STORE_AUTH).get('adminHash');
+            req.onsuccess = () => resolve(req.result?.value || null);
+            req.onerror = e => reject(e.target.error);
+        });
+    }
+    async function setAuthHash(hash) {
+        return new Promise((resolve, reject) => {
+            const t = db.transaction(STORE_AUTH, 'readwrite');
+            const req = t.objectStore(STORE_AUTH).put({ key: 'adminHash', value: hash });
+            req.onsuccess = () => resolve();
+            req.onerror = e => reject(e.target.error);
+        });
+    }
+    async function seedDefaultPasswordIfMissing() {
+        const existing = await getAuthHash();
+        if (!existing) {
+            const hash = await sha256(DEFAULT_PASSWORD);
+            await setAuthHash(hash);
+        }
+    }
+    async function requireAdmin(actionLabel = 'this action') {
+        if (isAdmin()) return true;
+        return askPassword({ title: '🔑 Admin password', message: `Enter the admin password to ${actionLabel}.`, onVerify: verifyPassword })
+            .then(ok => {
+                if (ok) {
+                    adminUnlockedUntil = Date.now() + ADMIN_SESSION_MS;
+                    updateAdminUI();
+                    showToast('🔓 Admin unlocked for 15 minutes');
+                }
+                return ok;
+            });
+    }
+
+    function todayISO() { return new Date().toISOString().slice(0, 10); }
+    function makeCB(id) { return `CB-${new Date().getFullYear()}-${String(id).padStart(4, '0')}`; }
+    function updateTimestamp() {
+        const d = new Date(); const p = n => String(n).padStart(2, '0');
+        timestampEl.textContent = `CB‑${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}‑${p(d.getHours())}${p(d.getMinutes())}`;
+    }
+    function fmt(n) { return Number.isInteger(n) ? String(n) : n.toFixed(2); }
+    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    function openDB() {
+        return new Promise((resolve, reject) => {
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = e => {
+                const database = e.target.result;
+                if (!database.objectStoreNames.contains(STORE_ENTRIES)) {
+                    const store = database.createObjectStore(STORE_ENTRIES, { keyPath: 'id', autoIncrement: true });
+                    store.createIndex('date', 'date');
+                    store.createIndex('item', 'item');
+                }
+                if (!database.objectStoreNames.contains(STORE_AUTH)) {
+                    database.createObjectStore(STORE_AUTH, { keyPath: 'key' });
+                }
+            };
+            req.onsuccess = e => resolve(e.target.result);
+            req.onerror = e => reject(e.target.error);
+        });
+    }
+    function tx(name, mode) { return db.transaction(name, mode); }
+    function promisify(req) { return new Promise((res, rej) => { req.onsuccess = () => res(req.result); req.onerror = e => rej(e.target.error); }); }
+    const dbGetAllEntries = () => promisify(tx(STORE_ENTRIES,'readonly').objectStore(STORE_ENTRIES).getAll());
+    const dbPutEntry      = rec => promisify(tx(STORE_ENTRIES,'readwrite').objectStore(STORE_ENTRIES).put(rec));
+    const dbDeleteEntry   = id  => promisify(tx(STORE_ENTRIES,'readwrite').objectStore(STORE_ENTRIES).delete(id));
+    const dbClearEntries  = ()  => promisify(tx(STORE_ENTRIES,'readwrite').objectStore(STORE_ENTRIES).clear());
+
+    function computePerItemBalances() {
+        const groups = new Map();
+        records.forEach(r => {
+            const k = `${r.item}|${r.unit}`;
+            if (!groups.has(k)) groups.set(k, []);
+            groups.get(k).push(r);
+        });
+        const balanceById = new Map();
+        groups.forEach(list => {
+            const sorted = [...list].sort((a, b) => {
+                if (a.date !== b.date) return a.date.localeCompare(b.date);
+                return (a.id || 0) - (b.id || 0);
+            });
+            let bal = 0;
+            sorted.forEach(r => {
+                if (r.type === 'in') bal += r.quantity;
+                else bal -= r.quantity;
+                if (bal < 0) bal = 0;
+                balanceById.set(r.id, bal);
+            });
+        });
+        return balanceById;
+    }
+
+    function computeItemSummary() {
+        const map = new Map();
+        function get(item, unit) {
+            const k = `${item}|${unit}`;
+            if (!map.has(k)) map.set(k, { item, unit, inQty:0, outQty:0, balance:0, totalIn:0 });
+            return map.get(k);
+        }
+        records.forEach(r => {
+            const e = get(r.item, r.unit);
+            if (r.type === 'in') { e.inQty += r.quantity; e.totalIn += r.quantity; e.balance += r.quantity; }
+            else { e.outQty += r.quantity; e.balance -= r.quantity; }
+        });
+        return Array.from(map.values()).map(e => {
+            if (e.balance < 0) e.balance = 0;
+            const pct = e.totalIn > 0 ? (e.balance / e.totalIn) * 100 : 0;
+            let status = 'ok';
+            if (e.balance === 0 && e.totalIn > 0) status = 'exhausted';
+            else if (pct <= 30) status = 'low';
+            return { ...e, pct, status };
+        });
+    }
+
+    function checkStockGuard(proposed, ignoreId = null) {
+        if (proposed.type !== 'out' || !(proposed.quantity > 0)) return { ok: true };
+        let bal = 0;
+        records.forEach(r => {
+            if (r.id === ignoreId) return;
+            if (r.item !== proposed.item || r.unit !== proposed.unit) return;
+            if (r.type === 'in') bal += r.quantity;
+            else bal -= r.quantity;
+        });
+        if (bal < 0) bal = 0;
+        if (proposed.quantity > bal) {
+            return { ok: false, message: `Only ${fmt(bal)} ${proposed.unit} of ${proposed.item} available — cannot give out ${fmt(proposed.quantity)} ${proposed.unit}. Balance stays at ${fmt(bal)} ${proposed.unit}.` };
+        }
+        return { ok: true, available: bal };
+    }
+
+    function periodBounds(type, refDate = new Date()) {
+        const d = new Date(refDate); d.setHours(0,0,0,0);
+        let start, end, label;
+        if (type === 'weekly') {
+            const day = d.getDay();
+            start = new Date(d); start.setDate(d.getDate() - day + (day === 0 ? -6 : 1));
+            end = new Date(start); end.setDate(start.getDate() + 6); end.setHours(23,59,59,999);
+            label = `Week of ${start.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}`;
+        } else if (type === 'monthly') {
+            start = new Date(d.getFullYear(), d.getMonth(), 1);
+            end = new Date(d.getFullYear(), d.getMonth()+1, 0, 23,59,59,999);
+            label = start.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+        } else if (type === 'quarterly') {
+            const q = Math.floor(d.getMonth()/3);
+            start = new Date(d.getFullYear(), q*3, 1);
+            end = new Date(d.getFullYear(), q*3+3, 0, 23,59,59,999);
+            label = `Q${q+1} ${start.getFullYear()}`;
+        } else if (type === 'daily') {
+            start = new Date(d);
+            end = new Date(d); end.setHours(23,59,59,999);
+            label = start.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+        } else {
+            start = new Date(d.getFullYear(), 0, 1);
+            end = new Date(d.getFullYear(), 11, 31, 23,59,59,999);
+            label = `${start.getFullYear()}`;
+        }
+        return { start, end, label, type };
+    }
+
+    function getPieBounds() {
+        if (pieRange === 'currentWeek') return periodBounds('weekly');
+        if (pieRange === 'currentMonth') return periodBounds('monthly');
+        if (pieRange === 'currentQuarter') return periodBounds('quarterly');
+        if (pieRange === 'currentYear') return periodBounds('annual');
+        if (records.length === 0) return { start: new Date(), end: new Date() };
+        const dates = records.map(r => new Date(r.date + 'T00:00:00')).filter(d => !isNaN(d));
+        return { start: new Date(Math.min(...dates)), end: new Date() };
+    }
+
+    function renderPie() {
+        pieRange = pieRangeSel.value;
+        const bounds = getPieBounds();
+        let inQty = 0, outQty = 0;
+        records.forEach(r => {
+            const rd = new Date(r.date + 'T00:00:00');
+            if (isNaN(rd) || rd < bounds.start || rd > bounds.end) return;
+            if (r.type === 'in') inQty += r.quantity;
+            else outQty += r.quantity;
+        });
+        const total = inQty + outQty;
+        const wrap = $('pieWrap');
+        if (total === 0) { wrap.innerHTML = `<div class="pie-empty">No activity in this range.</div>`; return; }
+        const inPct = (inQty / total) * 100;
+        const outPct = 100 - inPct;
+        const R = 60, C = 2 * Math.PI * R;
+        const inDash = (inPct / 100) * C;
+        const outDash = C - inDash;
+        wrap.innerHTML = `
+            <svg width="160" height="160" viewBox="0 0 160 160" style="flex-shrink:0;">
+                <circle cx="80" cy="80" r="${R}" fill="none" stroke="#e3edf4" stroke-width="28"/>
+                <circle cx="80" cy="80" r="${R}" fill="none" stroke="#059669" stroke-width="28" stroke-dasharray="${inDash} ${C}" transform="rotate(-90 80 80)"/>
+                <circle cx="80" cy="80" r="${R}" fill="none" stroke="#b91c1c" stroke-width="28" stroke-dasharray="${outDash} ${C}" stroke-dashoffset="${-inDash}" transform="rotate(-90 80 80)"/>
+                <text x="80" y="80" text-anchor="middle" dy=".35em" font-size="18" font-weight="700" fill="#0b2b3c">${fmt(total)}</text>
+            </svg>
+            <div class="pie-legend">
+                <div class="pie-legend-item"><span class="sw" style="background:#059669"></span>Stock IN (increase)<span class="pct">${fmt(inQty)} · ${inPct.toFixed(1)}%</span></div>
+                <div class="pie-legend-item"><span class="sw" style="background:#b91c1c"></span>Stock OUT (loss)<span class="pct">${fmt(outQty)} · ${outPct.toFixed(1)}%</span></div>
+            </div>`;
+    }
+
+    function renderAlerts() {
+        const items = computeItemSummary();
+        const alerts = [];
+        items.forEach(r => {
+            if (r.status === 'exhausted') alerts.push({ level:'danger', icon:'🚨', text:`${r.item} (${r.unit}) is EXHAUSTED — restock required.` });
+            else if (r.status === 'low') alerts.push({ level:'warn', icon:'⚠️', text:`${r.item} (${r.unit}) is at ${r.pct.toFixed(0)}% of total received (${fmt(r.balance)} of ${fmt(r.totalIn)} ${r.unit}) — restock soon.` });
+        });
+        if (alerts.length === 0) { alertSection.style.display = 'none'; return; }
+        alertSection.style.display = 'block';
+        alertCount.textContent = `${alerts.length}`;
+        alertStack.innerHTML = alerts.map(a => `<div class="alert ${a.level}"><span class="ico">${a.icon}</span><span>${esc(a.text)}</span></div>`).join('');
+    }
+
+    function renderItemBalanceTable() {
+        const items = computeItemSummary();
+        const body = $('itemBalBody');
+        if (items.length === 0) { body.innerHTML = `<tr><td colspan="6"><div class="empty-state">No entries yet.</div></td></tr>`; return; }
+        items.sort((a,b) => a.item.localeCompare(b.item) || a.unit.localeCompare(b.unit));
+        body.innerHTML = items.map(r => {
+            const balCls = r.balance > 0 ? 'bal-pos' : 'bal-zero';
+            let statusHtml = '<span style="color:#059669;font-weight:700;">✅ OK</span>';
+            if (r.status === 'exhausted') statusHtml = '<span style="color:#b91c1c;font-weight:700;">🚨 Exhausted</span>';
+            else if (r.status === 'low') statusHtml = '<span style="color:#7a5a00;font-weight:700;">⚠️ Low ('+r.pct.toFixed(0)+'%)</span>';
+            return `<tr>
+                <td>${esc(r.item)} <span class="unit-tag">${esc(r.unit)}</span></td>
+                <td class="pos">${fmt(r.inQty)}</td>
+                <td class="neg">${fmt(r.outQty)}</td>
+                <td class="${balCls}">${fmt(r.balance)}</td>
+                <td>${r.pct.toFixed(1)}%</td>
+                <td>${statusHtml}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    function buildBuckets(type, limit) {
+        const buckets = [];
+        const now = new Date();
+        if (limit === 'all') {
+            if (records.length === 0) return [];
+            const dates = records.map(r => new Date(r.date + 'T00:00:00')).filter(d => !isNaN(d));
+            if (dates.length === 0) return [];
+            const min = new Date(Math.min(...dates));
+            const max = new Date(Math.max(...dates));
+            let cur;
+            if (type === 'daily') { cur = new Date(min.getFullYear(), min.getMonth(), min.getDate()); while (cur <= max) { buckets.push(periodBounds('daily', cur)); cur.setDate(cur.getDate()+1); } }
+            else if (type === 'weekly') { cur = periodBounds('weekly', min).start; while (cur <= max) { buckets.push(periodBounds('weekly', cur)); cur.setDate(cur.getDate()+7); } }
+            else { cur = new Date(min.getFullYear(), min.getMonth(), 1); while (cur <= max) { buckets.push(periodBounds('monthly', cur)); cur.setMonth(cur.getMonth()+1); } }
+        } else {
+            const n = parseInt(limit, 10);
+            if (type === 'daily') { for (let i = n-1; i>=0; i--) { const d = new Date(now); d.setDate(now.getDate()-i); buckets.push(periodBounds('daily', d)); } }
+            else if (type === 'weekly') { for (let i = n-1; i>=0; i--) { const d = new Date(now); d.setDate(now.getDate()-i*7); buckets.push(periodBounds('weekly', d)); } }
+            else { for (let i = n-1; i>=0; i--) { const d = new Date(now.getFullYear(), now.getMonth()-i, 15); buckets.push(periodBounds('monthly', d)); } }
+        }
+        return buckets;
+    }
+
+    function flowForBucket(b) {
+        const start = new Date(b.start); start.setHours(0,0,0,0);
+        const end = new Date(b.end); end.setHours(23,59,59,999);
+        let inQty = 0, outQty = 0, inCount = 0, outCount = 0;
+        records.forEach(r => {
+            if (!r.date || r.quantity <= 0) return;
+            const rd = new Date(r.date + 'T00:00:00');
+            if (isNaN(rd) || rd < start || rd > end) return;
+            if (r.type === 'in') { inQty += r.quantity; inCount++; }
+            else { outQty += r.quantity; outCount++; }
+        });
+        return { ...b, inQty, outQty, balance: inQty - outQty, inCount, outCount, totalCount: inCount + outCount };
+    }
+
+    function renderOperationalReport() {
+        opPeriod = opPeriodSel.value;
+        opRange = opRangeSel.value;
+        const buckets = buildBuckets(opPeriod, opRange).map(flowForBucket);
+        const body = $('opBody');
+        if (buckets.length === 0) {
+            body.innerHTML = `<tr><td colspan="8"><div class="empty-state">No entries in this range.</div></td></tr>`;
+            return;
+        }
+        let running = 0;
+        body.innerHTML = buckets.map(b => {
+            running += b.balance;
+            if (running < 0) running = 0;
+            const balCls = b.balance > 0 ? 'pos' : b.balance < 0 ? 'neg' : '';
+            const remCls = running > 0 ? 'bal-pos' : 'bal-zero';
+            return `<tr>
+                <td>${esc(b.label)}</td>
+                <td class="pos">${b.inQty > 0 ? '+' + fmt(b.inQty) : '0'}</td>
+                <td class="neg">${b.outQty > 0 ? '−' + fmt(b.outQty) : '0'}</td>
+                <td class="${balCls}">${b.balance > 0 ? '+' : ''}${fmt(b.balance)}</td>
+                <td class="${remCls}">${fmt(running)}</td>
+                <td>${b.inCount}</td><td>${b.outCount}</td><td>${b.totalCount}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    function renderSummaries() {
+        const types = [
+            { type:'weekly', icon:'📅', title:'Weekly' },
+            { type:'monthly', icon:'📆', title:'Monthly' },
+            { type:'quarterly', icon:'📊', title:'Quarterly' },
+            { type:'annual', icon:'🗓️', title:'Annual' }
+        ];
+        let html = '';
+        types.forEach(({type, icon, title}) => {
+            const b = periodBounds(type);
+            let inQty = 0, outQty = 0;
+            records.forEach(r => {
+                const rd = new Date(r.date + 'T00:00:00');
+                if (isNaN(rd) || rd < b.start || rd > b.end) return;
+                if (r.type === 'in') inQty += r.quantity; else outQty += r.quantity;
+            });
+            const bal = inQty - outQty;
+            html += `<div class="summary-card">
+                <h3>${icon} ${title}</h3>
+                <div style="display:flex;gap:.6rem;flex-wrap:wrap;font-size:.78rem;font-weight:600;margin-top:.3rem;">
+                    <span style="color:#059669;">📥 IN ${fmt(inQty)}</span>
+                    <span style="color:#b91c1c;">📤 OUT ${fmt(outQty)}</span>
+                    <span style="color:${bal>=0?'#059669':'#b91c1c'};">⚖️ ${bal>=0?'+':''}${fmt(bal)}</span>
+                </div>
+                <div style="font-size:.68rem;color:#6b8a9e;margin-top:.35rem;">${esc(b.label)}</div>
+            </div>`;
+        });
+        $('summaryContainer').innerHTML = html;
+    }
+
+    function getFilteredRecords() {
+        const q = searchInput.value.trim().toLowerCase();
+        const itemF = filterItem.value;
+        const typeF = filterType.value;
+        const unitF = filterUnit.value;
+        return records.filter(r => {
+            if (itemF && r.item !== itemF) return false;
+            if (typeF && r.type !== typeF) return false;
+            if (unitF && r.unit !== unitF) return false;
+            if (!q) return true;
+            const hay = `${r.cbNumber} ${r.date} ${r.type} ${r.sender} ${r.receiver} ${r.item} ${r.quantity} ${r.unit}`.toLowerCase();
+            return hay.includes(q);
+        });
+    }
+
+    function renderAll() {
+        const list = getFilteredRecords();
+        const balances = computePerItemBalances();
+        renderTable(list, balances);
+        renderCards(list, balances);
+        renderAlerts();
+        renderItemBalanceTable();
+        renderOperationalReport();
+        renderSummaries();
+        renderPie();
+        recordCount.textContent = `${records.length} record${records.length !== 1 ? 's' : ''}`;
+        lastSaved.textContent = records.length ? `Last CB: ${records[records.length-1].cbNumber}` : 'No data';
+    }
+
+    function balClass(b) { return b > 0 ? 'pos' : 'zero'; }
+    function balDisplay(b, unit) { return `${fmt(b)}<span class="bal-unit">${esc(unit)}</span>`; }
+    function typeBadge(t) { return t === 'in' ? '<span class="badge-in">IN</span>' : '<span class="badge-out">OUT</span>'; }
+
+    function renderTable(list, balances) {
+        tbody.innerHTML = '';
+        if (list.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="10"><div class="empty-state"><span class="big">📭</span>${records.length === 0 ? 'No entries yet. Click “Add entry”.' : 'No records match your filter.'}</div></td></tr>`;
+            return;
+        }
+        const sorted = [...list].sort((a, b) => {
+            if (a.date !== b.date) return b.date.localeCompare(a.date);
+            return (b.id || 0) - (a.id || 0);
+        });
+        sorted.forEach(rec => {
+            const isEditing = editingId === rec.id;
+            const tr = document.createElement('tr');
+            tr.dataset.id = rec.id;
+            if (isEditing) tr.classList.add('editing');
+            const tdCb = document.createElement('td');
+            tdCb.innerHTML = `<span class="cb-number">${esc(rec.cbNumber)}</span>`;
+            tr.appendChild(tdCb);
+            tr.appendChild(tdDate(rec, isEditing));
+            tr.appendChild(tdType(rec, isEditing));
+            tr.appendChild(tdSelect(rec, 'sender', SENDERS, isEditing));
+            tr.appendChild(tdSelect(rec, 'receiver', RECEIVERS, isEditing));
+            tr.appendChild(tdSelect(rec, 'item', ITEMS, isEditing));
+            tr.appendChild(tdQty(rec, isEditing));
+            tr.appendChild(tdSelect(rec, 'unit', UNITS, isEditing));
+            const tdBal = document.createElement('td');
+            const bal = balances.get(rec.id) || 0;
+            tdBal.className = `balance-cell ${balClass(bal)}`;
+            tdBal.innerHTML = balDisplay(bal, rec.unit);
+            tdBal.title = `${rec.item} (${rec.unit}) balance after this entry`;
+            tr.appendChild(tdBal);
+            tr.appendChild(tdActions(rec, isEditing, tr));
+            tbody.appendChild(tr);
+        });
+    }
+
+    function renderCards(list, balances) {
+        cardView.innerHTML = '';
+        if (list.length === 0) {
+            cardView.innerHTML = `<div class="empty-state"><span class="big">📭</span>${records.length === 0 ? 'No entries yet. Tap “Add entry”.' : 'No records match your filter.'}</div>`;
+            return;
+        }
+        const sorted = [...list].sort((a, b) => {
+            if (a.date !== b.date) return b.date.localeCompare(a.date);
+            return (b.id || 0) - (a.id || 0);
+        });
+        sorted.forEach(rec => {
+            const isEditing = editingId === rec.id;
+            const card = document.createElement('div');
+            card.className = 'entry-card' + (isEditing ? ' editing' : '');
+            card.dataset.id = rec.id;
+            const top = document.createElement('div');
+            top.className = 'entry-card-top';
+            top.innerHTML = `<span class="cb-number">${esc(rec.cbNumber)}</span>` + typeBadge(rec.type);
+            const actions = document.createElement('div');
+            actions.className = 'entry-card-actions';
+            actions.appendChild(cardActionButtons(rec, isEditing, card));
+            top.appendChild(actions);
+            card.appendChild(top);
+            const grid = document.createElement('div');
+            grid.className = 'entry-card-grid';
+            grid.appendChild(field('Date', isEditing ? makeInput('date', rec.date, 'date') : readonlyText(formatDate(rec.date))));
+            grid.appendChild(field('Type', isEditing ? makeTypeSelect(rec.type) : readonlyText(typeLabel(rec.type))));
+            grid.appendChild(field('Quantity', isEditing ? makeInput('number', rec.quantity, 'quantity') : qtyHighlight(rec)));
+            grid.appendChild(field('Sender', isEditing ? makeSelectEl(SENDERS, rec.sender, 'sender') : readonlyText(rec.sender)));
+            grid.appendChild(field('Receiver', isEditing ? makeSelectEl(RECEIVERS, rec.receiver, 'receiver') : readonlyText(rec.receiver)));
+            grid.appendChild(field('Item', isEditing ? makeSelectEl(ITEMS, rec.item, 'item') : readonlyText(rec.item)));
+            grid.appendChild(field('Unit', isEditing ? makeSelectEl(UNITS, rec.unit, 'unit') : readonlyText(rec.unit)));
+            card.appendChild(grid);
+            const bal = balances.get(rec.id) || 0;
+            const balRow = document.createElement('div');
+            balRow.className = `entry-balance ${balClass(bal)}`;
+            balRow.innerHTML = `<span class="lbl">${esc(rec.item)} balance after this entry</span><span class="val">${fmt(bal)} ${esc(rec.unit)}</span>`;
+            card.appendChild(balRow);
+            cardView.appendChild(card);
+        });
+    }
+
+    function typeLabel(t) { return t === 'in' ? 'Stock IN (received)' : 'Stock OUT (given out)'; }
+    function makeTypeSelect(current) {
+        const sel = document.createElement('select'); sel.dataset.field = 'type';
+        TYPES.forEach(t => { const o = document.createElement('option'); o.value = t.value; o.textContent = t.label; if (t.value === current) o.selected = true; sel.appendChild(o); });
+        return sel;
+    }
+    function tdType(rec, editing) {
+        const td = document.createElement('td');
+        if (editing) td.appendChild(makeTypeSelect(rec.type));
+        else { const s = document.createElement('span'); s.innerHTML = typeBadge(rec.type); td.appendChild(s); }
+        return td;
+    }
+    function tdDate(rec, editing) {
+        const td = document.createElement('td');
+        const el = document.createElement('input'); el.type = 'date'; el.value = rec.date; el.disabled = !editing;
+        if (editing) el.dataset.field = 'date'; td.appendChild(el); return td;
+    }
+    function tdSelect(rec, field, options, editing) {
+        const td = document.createElement('td');
+        const sel = document.createElement('select'); sel.disabled = !editing;
+        if (editing) sel.dataset.field = field;
+        options.forEach(o => { const opt = document.createElement('option'); opt.value=o; opt.textContent=o; if (o===rec[field]) opt.selected=true; sel.appendChild(opt); });
+        td.appendChild(sel); return td;
+    }
+    function tdQty(rec, editing) {
+        const td = document.createElement('td');
+        const el = document.createElement('input'); el.type = 'number'; el.min='0'; el.step='1'; el.value = rec.quantity; el.disabled = !editing;
+        if (editing) el.dataset.field = 'quantity'; td.appendChild(el); return td;
+    }
+    function tdActions(rec, editing, tr) {
+        const td = document.createElement('td');
+        const wrap = document.createElement('div'); wrap.className = 'row-actions';
+        if (editing) {
+            wrap.appendChild(iconBtn('✔️','Save','save', () => saveRow(rec.id, tr)));
+            wrap.appendChild(iconBtn('✖️','Cancel','', () => { editingId = null; renderAll(); }));
+        } else {
+            wrap.appendChild(iconBtn('✏️','Edit (admin only)','' + (isAdmin()?'':' locked'), () => onEditClick(rec.id)));
+            wrap.appendChild(iconBtn('🗑️','Delete (admin only)','danger' + (isAdmin()?'':' locked'), () => onDeleteClick(rec.id)));
+        }
+        td.appendChild(wrap); return td;
+    }
+    function cardActionButtons(rec, editing, card) {
+        const frag = document.createDocumentFragment();
+        if (editing) {
+            frag.appendChild(iconBtn('✔️','Save','save', () => saveCard(rec.id, card)));
+            frag.appendChild(iconBtn('✖️','Cancel','', () => { editingId = null; renderAll(); }));
+        } else {
+            frag.appendChild(iconBtn('✏️','Edit (admin)','' + (isAdmin()?'':' locked'), () => onEditClick(rec.id)));
+            frag.appendChild(iconBtn('🗑️','Delete (admin)','danger' + (isAdmin()?'':' locked'), () => onDeleteClick(rec.id)));
+        }
+        return frag;
+    }
+    function iconBtn(text, title, extra, onClick) {
+        const b = document.createElement('button');
+        b.className = 'icon-btn' + (extra ? ' ' + extra : '');
+        b.textContent = text; b.title = title; b.type = 'button';
+        b.addEventListener('click', onClick);
+        return b;
+    }
+    function field(label, node) {
+        const div = document.createElement('div'); div.className = 'entry-field';
+        const l = document.createElement('label'); l.textContent = label;
+        div.appendChild(l); div.appendChild(node); return div;
+    }
+    function readonlyText(t) { const s = document.createElement('span'); s.className='readonly-value'; s.textContent = t; return s; }
+    function qtyHighlight(rec) {
+        const s = document.createElement('span'); s.className='qty-highlight';
+        s.innerHTML = `${esc(rec.quantity)}<span class="q-unit">${esc(rec.unit)}</span>`; return s;
+    }
+    function formatDate(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso + 'T00:00:00'); if (isNaN(d)) return iso;
+        return d.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
+    }
+    function makeInput(type, value, f) {
+        const el = document.createElement('input'); el.type = type; el.value = value; el.dataset.field = f;
+        if (type==='number') { el.min='0'; el.step='1'; } return el;
+    }
+    function makeSelectEl(options, value, f) {
+        const sel = document.createElement('select'); sel.dataset.field = f;
+        options.forEach(o => { const opt=document.createElement('option'); opt.value=o; opt.textContent=o; if(o===value) opt.selected=true; sel.appendChild(opt); });
+        return sel;
+    }
+
+    async function onEditClick(id) {
+        const ok = await requireAdmin('edit this entry');
+        if (!ok) return;
+        editingId = id;
+        renderAll();
+    }
+    async function onDeleteClick(id) {
+        const rec = records.find(r => r.id === id);
+        if (!rec) return;
+        const ok = await requireAdmin('delete this entry');
+        if (!ok) return;
+        if (!confirm(`Delete entry ${rec.cbNumber}?`)) return;
+        await dbDeleteEntry(id);
+        records = records.filter(r => r.id !== id);
+        if (editingId === id) editingId = null;
+        await refreshAll();
+        showToast(`🗑️ Deleted ${rec.cbNumber}`);
+    }
+
+    async function addRow() {
+        const temp = { date: todayISO(), type: 'in', sender: SENDERS[0], receiver: RECEIVERS[0], item: ITEMS[0], quantity: 0, unit: ITEM_DEFS[0].unit };
+        const id = await dbPutEntry(temp);
+        temp.id = id; temp.cbNumber = makeCB(id);
+        await dbPutEntry(temp);
+        records.push(temp);
+        editingId = id;
+        await refreshAll();
+        setTimeout(() => {
+            const row = tbody.querySelector(`tr[data-id="${id}"]`);
+            if (row) {
+                const qtyInput = row.querySelector('input[data-field="quantity"]');
+                if (qtyInput) { qtyInput.focus(); qtyInput.select(); }
+            }
+        }, 60);
+        showToast(`✅ New entry — ${temp.cbNumber} (type a quantity, then save)`);
+    }
+
+    async function saveRow(id, tr) {
+        const rec = records.find(r => r.id === id); if (!rec) return;
+        const updated = { ...rec };
+        tr.querySelectorAll('[data-field]').forEach(el => {
+            const f = el.dataset.field;
+            if (f === 'quantity') { let v = parseFloat(el.value); if (isNaN(v) || v < 0) v = 0; updated.quantity = v; }
+            else updated[f] = el.value;
+        });
+        if (!(updated.quantity > 0)) { showReject('Quantity must be greater than 0. Enter a real amount before saving.'); return; }
+        const guard = checkStockGuard(updated, id);
+        if (!guard.ok) { showReject(guard.message); return; }
+        await persistUpdate(id, updated);
+    }
+    async function saveCard(id, card) {
+        const rec = records.find(r => r.id === id); if (!rec) return;
+        const updated = { ...rec };
+        card.querySelectorAll('[data-field]').forEach(el => {
+            const f = el.dataset.field;
+            if (f === 'quantity') { let v = parseFloat(el.value); if (isNaN(v) || v < 0) v = 0; updated.quantity = v; }
+            else updated[f] = el.value;
+        });
+        if (!(updated.quantity > 0)) { showReject('Quantity must be greater than 0. Enter a real amount before saving.'); return; }
+        const guard = checkStockGuard(updated, id);
+        if (!guard.ok) { showReject(guard.message); return; }
+        await persistUpdate(id, updated);
+    }
+    async function persistUpdate(id, updated) {
+        if (!updated.date) { showToast('⚠️ Date required'); return; }
+        if (!updated.cbNumber) updated.cbNumber = makeCB(id);
+        await dbPutEntry(updated);
+        const idx = records.findIndex(r => r.id === id);
+        if (idx > -1) records[idx] = updated;
+        editingId = null;
+        await refreshAll();
+        showToast(`💾 Saved ${updated.cbNumber}`);
+    }
+
+    async function clearAll() {
+        if (!isAdmin()) { showToast('🔒 Admin only'); return; }
+        if (records.length === 0) { showToast('Nothing to clear'); return; }
+        if (!confirm(`⚠️ Delete ALL ${records.length} records permanently?`)) return;
+        await dbClearEntries();
+        records = []; editingId = null;
+        await refreshAll();
+        showToast('🧹 Ledger cleared');
+    }
+
+    function downloadCSV(filename, headers, rows) {
+        const csv = [headers, ...rows].map(row => row.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function exportCSV() {
+        if (records.length === 0) { showToast('📭 Nothing to export'); return; }
+        const balances = computePerItemBalances();
+        const headers = ['CB-Number','Date','Type','Sender','Receiver','Item','Quantity','Unit','Item Balance After Entry'];
+        const sorted = [...records].sort((a, b) => {
+            if (a.date !== b.date) return a.date.localeCompare(b.date);
+            return (a.id || 0) - (b.id || 0);
+        });
+        const rows = sorted.map(r => [r.cbNumber, r.date, r.type === 'in' ? 'IN' : 'OUT', r.sender, r.receiver, r.item, r.quantity, r.unit, balances.get(r.id) || 0]);
+        downloadCSV(`storekeeper-ledger-${todayISO()}.csv`, headers, rows);
+        showToast(`⬇️ Exported ${records.length} records`);
+    }
+    function exportBalanceCSV() {
+        const items = computeItemSummary();
+        if (items.length === 0) { showToast('📭 Nothing to export'); return; }
+        items.sort((a,b) => a.item.localeCompare(b.item) || a.unit.localeCompare(b.unit));
+        const headers = ['Item','Unit','Available (IN)','Given out (OUT)','Balance (Available - Given)','% remaining','Status'];
+        const rows = items.map(r => [r.item, r.unit, r.inQty, r.outQty, r.balance, r.pct.toFixed(1) + '%', r.status]);
+        downloadCSV(`per-item-balance-${todayISO()}.csv`, headers, rows);
+        showToast(`⬇️ Exported ${items.length} items`);
+    }
+    function exportOperationalCSV() {
+        const buckets = buildBuckets(opPeriodSel.value, opRangeSel.value).map(flowForBucket);
+        if (buckets.length === 0) { showToast('📭 Nothing to export'); return; }
+        const headers = ['Period','Stock IN','Stock OUT','Balance','Remaining','IN entries','OUT entries','Total entries'];
+        let running = 0;
+        const rows = buckets.map(b => {
+            running += b.balance; if (running < 0) running = 0;
+            return [b.label, b.inQty, b.outQty, b.balance, running, b.inCount, b.outCount, b.totalCount];
+        });
+        downloadCSV(`operational-${opPeriodSel.value}-${todayISO()}.csv`, headers, rows);
+        showToast(`⬇️ Exported ${buckets.length} periods`);
+    }
+
+    function shareSummary() {
+        if (records.length === 0) { showToast('📭 Nothing to share'); return; }
+        const items = computeItemSummary();
+        let lines = items.map(e => `${e.item} (${e.unit}): available ${fmt(e.inQty)}, given ${fmt(e.outQty)}, balance ${fmt(e.balance)}`).join('\n');
+        const text = `📋 STOREKEEPER — ${new Date().toLocaleDateString()}\n\n${lines}`;
+        if (navigator.share) navigator.share({ title:'StoreKeeper', text }).catch(() => copyFallback(text));
+        else copyFallback(text);
+    }
+    function copyFallback(text) {
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(()=>showToast('📋 Copied')).catch(()=>showToast('📋 Copy failed'));
+        else { showToast('📋 Copy not supported'); console.log(text); }
+    }
+
+    function openChangePwd() {
+        $('curPwdInput').value = '';
+        $('newPwdInput').value = '';
+        $('newPwdConfirm').value = '';
+        openModal($('chgPwdModal'));
+        setTimeout(() => $('curPwdInput').focus(), 80);
+    }
+    async function submitChangePwd() {
+        const cur = $('curPwdInput').value;
+        const np = $('newPwdInput').value;
+        const nc = $('newPwdConfirm').value;
+        if (!cur) { showToast('⚠️ Enter your current password'); $('curPwdInput').focus(); return; }
+        if (np.length < 4) { showToast('⚠️ New password must be at least 4 characters'); $('newPwdInput').focus(); return; }
+        if (np !== nc) { showToast('⚠️ New passwords do not match'); $('newPwdConfirm').focus(); return; }
+        const ok = await verifyPassword(cur);
+        if (!ok) { showToast('❌ Current password is incorrect'); $('curPwdInput').focus(); $('curPwdInput').select(); return; }
+        const hash = await sha256(np);
+        await setAuthHash(hash);
+        closeModal($('chgPwdModal'));
+        showToast('🔑 Admin password updated successfully');
+    }
+
+    async function refreshAll() {
+        records = await dbGetAllEntries();
+        let needsWrite = false;
+        for (const r of records) {
+            if (!r.cbNumber) { r.cbNumber = makeCB(r.id); needsWrite = true; }
+            if (r.type === 'expense') { r.type = 'in'; needsWrite = true; }
+            else if (r.type === 'sale') { r.type = 'out'; needsWrite = true; }
+            else if (!r.type) { r.type = 'in'; needsWrite = true; }
+        }
+        if (needsWrite) for (const r of records) await dbPutEntry(r);
+        renderAll();
+    }
+
+    async function boot() {
+        try { db = await openDB(); }
+        catch (e) { showToast('❌ DB failed: ' + e.message, 6000); return; }
+        await seedDefaultPasswordIfMissing();
+        ITEM_DEFS.forEach(it => { const o = document.createElement('option'); o.value = it.name; o.textContent = it.name; filterItem.appendChild(o); });
+        await refreshAll();
+        updateTimestamp();
+        setInterval(updateTimestamp, 60000);
+        setInterval(() => { if (!isAdmin() && adminUnlockedUntil !== 0) updateAdminUI(); }, 10000);
+
+        $('addRowBtn').addEventListener('click', addRow);
+        $('exportBtn').addEventListener('click', exportCSV);
+        $('balanceExportBtn').addEventListener('click', exportBalanceCSV);
+        $('opExportBtn').addEventListener('click', exportOperationalCSV);
+        $('shareBtn').addEventListener('click', shareSummary);
+        $('clearAllBtn').addEventListener('click', clearAll);
+        $('adminToggleBtn').addEventListener('click', async () => {
+            if (isAdmin()) { adminUnlockedUntil = 0; updateAdminUI(); showToast('🔒 Admin locked'); }
+            else { await requireAdmin('unlock admin mode'); }
+        });
+        $('changePwdBtn').addEventListener('click', openChangePwd);
+        $('chgPwdOk').addEventListener('click', submitChangePwd);
+        $('chgPwdCancel').addEventListener('click', () => closeModal($('chgPwdModal')));
+        $('chgPwdModal').addEventListener('click', e => { if (e.target === $('chgPwdModal')) closeModal($('chgPwdModal')); });
+
+        searchInput.addEventListener('input', renderAll);
+        filterItem.addEventListener('change', renderAll);
+        filterType.addEventListener('change', renderAll);
+        filterUnit.addEventListener('change', renderAll);
+        pieRangeSel.addEventListener('change', renderPie);
+        opPeriodSel.addEventListener('change', renderOperationalReport);
+        opRangeSel.addEventListener('change', renderOperationalReport);
+
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'n') { e.preventDefault(); addRow(); }
+        });
+
+        updateAdminUI();
+    }
+    boot();
+})();
+</script>
+</body>
+</html>
