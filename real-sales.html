@@ -1203,16 +1203,81 @@ document.querySelectorAll('.nav-tab').forEach(t => {
 /* ==================== MENU ==================== */
 function defaultMenu(){
   return {
-    rice:[{id:'rice-portion',name:'Rice',price:0},{id:'jollof-rice',name:'Jollof Rice',price:0},{id:'fried-rice',name:'Fried Rice',price:0},{id:'white-rice',name:'White Rice',price:0}],
-    yam:[{id:'yam-porridge',name:'Yam Porridge',price:0},{id:'eba',name:'Eba',price:0},{id:'fufu',name:'Fufu',price:0},{id:'pounded-yam',name:'Pounded Yam',price:0}],
-    protein:[{id:'chicken',name:'Chicken',price:0},{id:'beef',name:'Beef',price:0},{id:'meat',name:'Meat',price:0},{id:'fish',name:'Fish',price:0},{id:'turkey',name:'Turkey',price:0}],
-    sauce:[{id:'soup',name:'Soup',price:0},{id:'egg-sauce',name:'Egg Sauce',price:0}],
-    drinks:[{id:'water',name:'Water',price:0},{id:'soft-drink',name:'Soft Drink',price:0}],
-    yogurt:[{id:'yogurt-plain',name:'Plain Yogurt',price:0},{id:'yogurt-strawberry',name:'Strawberry Yogurt',price:0},{id:'yogurt-hibiscus-dates',name:'Hibiscus & Dates Yogurt',price:0},{id:'yogurt-coconut-cinnamon-honey',name:'Coconut Milk, Cinnamon & Honey Yogurt',price:0},{id:'yogurt-cacao-moringa-honey',name:'Cacao, Moringa & Honey Yogurt',price:0},{id:'yogurt-orange-zest-honey',name:'Orange Zest & Honey Yogurt',price:0},{id:'yogurt-coconut-milk',name:'Coconut Milk Yogurt',price:0},{id:'yogurt-honey',name:'Honey Yogurt',price:0}],
-    vegetables:[{id:'salad',name:'Salad',price:0},{id:'vegetables',name:'Vegetables',price:0}],
-    extras:[{id:'extra-soup',name:'Extra Soup',price:0},{id:'extra-rice',name:'Extra Rice',price:0},{id:'extra-meat',name:'Extra Meat',price:0}]
+    rice:[
+      {id:'white-rice',name:'White Rice',price:0},
+      {id:'jollof-rice',name:'Jollof Rice',price:0},
+      {id:'fried-rice',name:'Fried Rice',price:0},
+      {id:'coconut-rice',name:'Coconut Rice',price:0},
+      {id:'ofada-rice',name:'Ofada Rice',price:0}
+    ],
+    yam:[
+      {id:'eba',name:'Eba',price:0},
+      {id:'fufu',name:'Fufu',price:0},
+      {id:'pounded-yam',name:'Pounded Yam',price:0},
+      {id:'yam-porridge',name:'Yam Porridge',price:0},
+      {id:'semo',name:'Semo',price:0},
+      {id:'wheat',name:'Wheat',price:0},
+      {id:'amala',name:'Amala',price:0}
+    ],
+    protein:[
+      {id:'chicken',name:'Chicken',price:0},
+      {id:'beef',name:'Beef',price:0},
+      {id:'meat',name:'Meat',price:0},
+      {id:'fish',name:'Fish',price:0},
+      {id:'turkey',name:'Turkey',price:0}
+    ],
+    soup:[
+      {id:'soup',name:'Soup',price:0},
+      {id:'egusi',name:'Egusi',price:0},
+      {id:'ogbono',name:'Ogbono',price:0},
+      {id:'efo-riro',name:'Efo Riro',price:0},
+      {id:'ewedu',name:'Ewedu',price:0},
+      {id:'banga-soup',name:'Banga Soup',price:0},
+      {id:'garden-egg-sauce',name:'Garden Egg Sauce',price:0},
+      {id:'pepper-soup',name:'Pepper Soup',price:0},
+      {id:'owo',name:'Owo',price:0},
+      {id:'stew',name:'Stew',price:0}
+    ],
+    drinks:[
+      {id:'water',name:'Water',price:0},
+      {id:'soft-drink',name:'Soft Drink',price:0}
+    ],
+    yogurt:[
+      {id:'yogurt-plain',name:'Plain Yogurt',price:0},
+      {id:'yogurt-strawberry',name:'Strawberry Yogurt',price:0},
+      {id:'yogurt-hibiscus-dates',name:'Hibiscus & Dates Yogurt',price:0},
+      {id:'yogurt-coconut-cinnamon-honey',name:'Coconut Milk, Cinnamon & Honey Yogurt',price:0},
+      {id:'yogurt-cacao-moringa-honey',name:'Cacao, Moringa & Honey Yogurt',price:0},
+      {id:'yogurt-orange-zest-honey',name:'Orange Zest & Honey Yogurt',price:0},
+      {id:'yogurt-coconut-milk',name:'Coconut Milk Yogurt',price:0},
+      {id:'yogurt-honey',name:'Honey Yogurt',price:0}
+    ],
+    vegetables:[
+      {id:'salad',name:'Salad',price:0},
+      {id:'vegetables',name:'Vegetables',price:0}
+    ],
+    extras:[
+      {id:'extra-protein-turkey',name:'Turkey',price:0},
+      {id:'extra-protein-chicken',name:'Chicken',price:0},
+      {id:'extra-protein-fish-titus',name:'Fish (Titus)',price:0},
+      {id:'extra-protein-fish-croakers',name:'Fish (Croakers)',price:0},
+      {id:'extra-protein-beef',name:'Beef',price:0},
+      {id:'extra-protein-barbecue',name:'Barbecue',price:0},
+      {id:'extra-protein-pomo',name:'Pomo',price:0},
+      {id:'extra-protein-snail',name:'Snail',price:0},
+      {id:'extra-protein-boiled-egg',name:'Boiled Egg',price:0},
+      {id:'extra-plantain-fried',name:'Fried Plantain',price:0},
+      {id:'extra-plantain-boiled',name:'Boiled Plantain',price:0},
+      {id:'extra-beans-plain',name:'Beans (Plain)',price:0},
+      {id:'extra-soup',name:'Extra Soup',price:0},
+      {id:'extra-rice',name:'Extra Rice',price:0},
+      {id:'extra-swallow',name:'Extra Swallow',price:0},
+      {id:'extra-protein',name:'Extra Protein',price:0}
+    ]
   };
 }
+
+
 function menuIndex(){
   const idx={};
   Object.values(menu).forEach(arr => arr.forEach(it => { idx[it.id]=it; }));
