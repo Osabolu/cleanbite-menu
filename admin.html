@@ -603,7 +603,6 @@ body{
 </head>
 <body>
 
-<!-- LOGIN -->
 <div id="loginScreen">
   <div class="login-shell">
     <div class="login-brand">
@@ -634,7 +633,6 @@ body{
   </div>
 </div>
 
-<!-- ADMIN APP -->
 <div id="adminApp">
   <div class="admin-bar">
     <div class="brand">
@@ -678,7 +676,6 @@ body{
   </div>
 </div>
 
-<!-- MODALS -->
 <div class="modal" id="verifyModal">
   <div class="modal-content">
     <div class="modal-header">
@@ -814,9 +811,10 @@ let currentVerificationOrder = null;
 let currentStatusOrder = null;
 let currentPaymentMethodOrder = null;
 let currentTab = 'dashboard';
-let dateRange = 'today'; // 'today' or 'all'
-let payMethodFilter = 'all'; // 'all', 'transfer', 'cash'
+let dateRange = 'today';
+let payMethodFilter = 'all';
 let audioCtx = null;
+let lastOrderCount = 0;
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -845,17 +843,13 @@ function timeUntil(t, ms) {
   return m + 'm';
 }
 function startOfTodayLagos() {
-  // Midnight Africa/Lagos (UTC+1, no DST)
   const now = new Date();
   const lagosNow = new Date(now.toLocaleString('en-US', { timeZone: 'Africa/Lagos' }));
   lagosNow.setHours(0, 0, 0, 0);
-  // Convert back to UTC
-  const offsetMs = 60 * 60 * 1000; // Lagos is UTC+1
+  const offsetMs = 60 * 60 * 1000;
   return new Date(lagosNow.getTime() - offsetMs);
 }
-function todayStart() {
-  return startOfTodayLagos().getTime();
-}
+function todayStart() { return startOfTodayLagos().getTime(); }
 function getStatusColor(s) {
   return { 'pending-payment': '#f39c12', 'preparing': '#3b82f6', 'incubating': '#f59e0b', 'ready': '#10b981', 'completed': '#94a3b8', 'cancelled': '#ef4444', 'archived': '#8b5cf6' }[s] || '#94a3b8';
 }
@@ -965,22 +959,18 @@ auth.onAuthStateChanged(user => {
 /* ==================== BOOT ==================== */
 function bootAdminApp() {
   initAudio();
-  buildDashboard();
+  currentTab = 'dashboard';
+  renderTabContent();
   loadOrders();
   setIntervals();
   console.log('✅ Admin Dashboard Ready');
 }
 
 function setIntervals() {
-  // Auto-cancel pending transfers >24h
   setInterval(autoCancelPending, 60 * 1000);
   setTimeout(autoCancelPending, 3000);
-  
-  // Auto-archive cancelled orders >24h
   setInterval(autoArchiveCancelled, 60 * 1000);
   setTimeout(autoArchiveCancelled, 5000);
-  
-  // Re-render every 30 seconds to refresh time-ago strings
   setInterval(() => {
     if (allOrders.length > 0) renderAll();
   }, 30 * 1000);
@@ -1033,7 +1023,6 @@ function processCustomers() {
 }
 
 /* ==================== NEW ORDER NOTIFICATIONS ==================== */
-let lastOrderCount = 0;
 function checkNewOrders() {
   if (allOrders.length > lastOrderCount) {
     const newOrders = allOrders.slice(lastOrderCount);
@@ -1053,7 +1042,7 @@ async function autoCancelPending() {
   const toCancel = allOrders.filter(o => {
     if (o.status !== 'pending-payment') return false;
     if (o.paymentStatus !== 'pending') return false;
-    if (o.paymentMethod === 'cash') return false; // Skip cash orders
+    if (o.paymentMethod === 'cash') return false;
     const created = new Date(o.createdAt).getTime();
     if (isNaN(created)) return false;
     return (now - created) >= PENDING_AUTO_CANCEL_MS;
@@ -1107,9 +1096,7 @@ async function autoArchiveCancelled() {
 /* ==================== RENDER ==================== */
 function renderAll() {
   updateBadges();
-  if (currentTab === 'dashboard' || currentTab === 'verification' || currentTab === 'verified' || currentTab === 'cancelled' || currentTab === 'archived' || currentTab === 'completed' || currentTab === 'customers' || currentTab === 'activity') {
-    renderTabContent();
-  }
+  renderTabContent();
 }
 
 function updateBadges() {
@@ -1135,30 +1122,14 @@ function getFilteredOrders() {
 
 function renderTabContent() {
   const main = $('mainContent');
-  if (currentTab === 'dashboard') {
-    main.innerHTML = buildDashboardContent();
-    attachDashboardListeners();
-  } else if (currentTab === 'verification') {
-    main.innerHTML = buildVerificationHTML();
-    attachDashboardListeners();
-  } else if (currentTab === 'verified') {
-    main.innerHTML = buildActiveHTML();
-    attachDashboardListeners();
-  } else if (currentTab === 'cancelled') {
-    main.innerHTML = buildCancelledHTML();
-    attachDashboardListeners();
-  } else if (currentTab === 'archived') {
-    main.innerHTML = buildArchivedHTML();
-    attachDashboardListeners();
-  } else if (currentTab === 'completed') {
-    main.innerHTML = buildCompletedHTML();
-    attachDashboardListeners();
-  } else if (currentTab === 'customers') {
-    main.innerHTML = buildCustomersHTML();
-    attachDashboardListeners();
-  } else if (currentTab === 'activity') {
-    main.innerHTML = buildActivityHTML();
-  }
+  if (currentTab === 'dashboard') main.innerHTML = buildDashboardContent();
+  else if (currentTab === 'verification') main.innerHTML = buildVerificationHTML();
+  else if (currentTab === 'verified') main.innerHTML = buildActiveHTML();
+  else if (currentTab === 'cancelled') main.innerHTML = buildCancelledHTML();
+  else if (currentTab === 'archived') main.innerHTML = buildArchivedHTML();
+  else if (currentTab === 'completed') main.innerHTML = buildCompletedHTML();
+  else if (currentTab === 'customers') main.innerHTML = buildCustomersHTML();
+  else if (currentTab === 'activity') main.innerHTML = buildActivityHTML();
 }
 
 function buildDashboardContent() {
@@ -1168,7 +1139,7 @@ function buildDashboardContent() {
   const completed = list.filter(o => o.paymentStatus === 'verified' && o.status === 'completed');
   const revenue = completed.reduce((s, o) => s + Number(o.total || 0), 0);
   const customers = new Set(list.map(o => o.customerPhone).filter(Boolean)).size;
-  
+
   return `
     <div class="range-toggle">
       <button class="${dateRange === 'today' ? 'active' : ''}" onclick="setDateRange('today')">
@@ -1446,7 +1417,6 @@ function buildActivityHTML() {
   `;
 }
 
-/* ==================== CARD RENDERERS ==================== */
 function getPaymentBadge(order) {
   if (order.autoCancelled) {
     return `<span class="pay-badge auto-cancelled"><i class="fas fa-clock"></i> Auto-cancelled</span>`;
@@ -1618,11 +1588,6 @@ function renderTimeline(order) {
   `;
 }
 
-/* ==================== DASHBOARD LISTENERS ==================== */
-function attachDashboardListeners() {
-  // Nothing needed, all listeners are inline or global
-}
-
 /* ==================== TAB SWITCHING ==================== */
 document.querySelectorAll('.menu-item').forEach(item => {
   item.addEventListener('click', () => {
@@ -1645,15 +1610,8 @@ document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
   });
 });
 
-window.setDateRange = function(range) {
-  dateRange = range;
-  renderTabContent();
-};
-
-window.setPayMethodFilter = function(val) {
-  payMethodFilter = val;
-  renderTabContent();
-};
+window.setDateRange = function(range) { dateRange = range; renderTabContent(); };
+window.setPayMethodFilter = function(val) { payMethodFilter = val; renderTabContent(); };
 
 /* ==================== VERIFY / REJECT ==================== */
 window.openVerifyModal = function(firebaseKey) {
