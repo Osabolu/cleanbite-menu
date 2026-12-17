@@ -28,8 +28,6 @@ body{
              linear-gradient(135deg,#0a1a2b 0%,#142435 55%,#0a1a2b 100%);
   color:var(--text); min-height:100vh; line-height:1.5;
 }
-
-/* ===== LOGIN ===== */
 #loginScreen{
   position:fixed; inset:0; z-index:9000;
   display:flex; align-items:center; justify-content:center;
@@ -88,8 +86,6 @@ body{
 .login-error.show{display:flex;}
 .login-error i{color:#ef4444; flex-shrink:0;}
 .login-footer{margin-top:24px; text-align:center; font-size:.7rem; color:var(--text-faint);}
-
-/* ===== APP BAR ===== */
 #adminApp{display:none;}
 #adminApp.authed{display:block;}
 .admin-bar{
@@ -117,8 +113,6 @@ body{
   display:inline-flex; align-items:center; gap:6px;
 }
 .logout-btn:hover{background:rgba(239,68,68,.15); transform:translateY(-1px);}
-
-/* ===== LAYOUT ===== */
 .dashboard-container{
   max-width:1400px; margin:0 auto;
   padding:24px 20px 60px;
@@ -127,8 +121,6 @@ body{
 @media (max-width:900px){
   .dashboard-container{grid-template-columns:1fr; padding:16px 12px 120px;}
 }
-
-/* SIDEBAR */
 .sidebar{
   background:rgba(20,36,53,.6);
   border:1px solid var(--border);
@@ -161,11 +153,7 @@ body{
 .menu-item .badge.danger{background:var(--danger); color:#fff;}
 .menu-item .badge.success{background:var(--success); color:#fff;}
 .menu-item .badge.muted{background:rgba(255,255,255,.15); color:var(--text);}
-
-/* MAIN */
 .main-content{min-width:0;}
-
-/* STATS */
 .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:20px;}
 @media (max-width:900px){.stats-grid{grid-template-columns:repeat(2,1fr); gap:12px;}}
 @media (max-width:480px){.stats-grid{grid-template-columns:1fr;}}
@@ -196,8 +184,6 @@ body{
 }
 .stat-value{font-size:1.8rem; font-weight:800; color:#fff; line-height:1.1; margin-bottom:4px; font-variant-numeric:tabular-nums;}
 .stat-label{font-size:.78rem; color:var(--text-muted); display:flex; align-items:center; gap:6px;}
-
-/* RANGE TOGGLE */
 .range-toggle{
   display:inline-flex; gap:4px;
   background:rgba(255,255,255,.05);
@@ -217,8 +203,6 @@ body{
   background:var(--gold); color:var(--dark);
   font-weight:800;
 }
-
-/* FILTER BAR */
 .filter-bar{
   background:var(--card);
   border:1px solid var(--border);
@@ -256,8 +240,6 @@ body{
 .filter-btn:hover{transform:translateY(-2px); box-shadow:0 8px 18px rgba(212,175,55,.3);}
 .filter-btn.outline{background:transparent; color:var(--text); border:1.5px solid var(--border-strong);}
 .filter-btn.outline:hover{border-color:var(--gold); color:var(--gold);}
-
-/* PAYMENT NOTICE */
 .payment-notice{
   display:none;
   background:linear-gradient(135deg, rgba(245,158,11,.12) 0%, rgba(212,175,55,.08) 100%);
@@ -273,8 +255,6 @@ body{
 .payment-notice-content{flex:1;}
 .payment-notice-content h4{font-size:.95rem; font-weight:700; color:#fff; margin-bottom:2px;}
 .payment-notice-content p{font-size:.78rem; color:var(--text-muted);}
-
-/* SECTIONS */
 .section{
   background:var(--card);
   border:1px solid var(--border);
@@ -292,8 +272,6 @@ body{
   border:1px solid rgba(212,175,55,.3);
   display:flex; align-items:center; gap:6px;
 }
-
-/* ORDER CARDS */
 .verification-card, .order-card{
   background:rgba(0,0,0,.25);
   border:1px solid var(--border);
@@ -363,8 +341,6 @@ body{
 .btn-verify:hover{transform:translateY(-2px); box-shadow:0 10px 20px rgba(16,185,129,.4);}
 .btn-reject{background:transparent; color:#fca5a5; border:1.5px solid rgba(239,68,68,.5);}
 .btn-reject:hover{background:rgba(239,68,68,.15);}
-
-/* STATUS BADGES */
 .status-badge{padding:4px 10px; border-radius:12px; font-size:.7rem; font-weight:700; display:inline-flex; align-items:center; gap:4px; text-transform:uppercase; letter-spacing:.3px;}
 .status-badge.preparing{background:rgba(59,130,246,.15); color:#93c5fd;}
 .status-badge.incubating{background:rgba(245,158,11,.15); color:#fcd34d;}
@@ -372,8 +348,6 @@ body{
 .status-badge.completed{background:rgba(148,163,184,.15); color:#cbd5e1;}
 .status-badge.cancelled{background:rgba(239,68,68,.15); color:#fca5a5;}
 .status-badge.archived{background:rgba(139,92,246,.15); color:#c4b5fd;}
-
-/* PAYMENT METHOD BADGE */
 .pay-badge{
   padding:3px 9px; border-radius:10px;
   font-size:.65rem; font-weight:700;
@@ -384,8 +358,6 @@ body{
 .pay-badge.transfer{background:rgba(59,130,246,.15); color:#93c5fd;}
 .pay-badge.cash{background:rgba(245,158,11,.15); color:#fcd34d;}
 .pay-badge.auto-cancelled{background:rgba(139,92,246,.15); color:#c4b5fd;}
-
-/* ORDER CARD */
 .order-card-header{display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;}
 .order-badge{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
 .order-customer-row{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
@@ -414,8 +386,6 @@ body{
 .btn-action.complete:hover{transform:translateY(-1px); box-shadow:0 5px 12px rgba(16,185,129,.35);}
 .btn-action.pay-method{background:rgba(139,92,246,.2); color:#c4b5fd;}
 .btn-action.pay-method:hover{background:rgba(139,92,246,.35);}
-
-/* TIMELINE */
 .order-timeline{background:rgba(0,0,0,.25); border-radius:10px; padding:12px; margin:10px 0;}
 .timeline-header{display:flex; justify-content:space-between; align-items:center; font-size:.68rem; color:var(--text-muted); margin-bottom:10px; text-transform:uppercase; letter-spacing:.5px; font-weight:700;}
 .timeline-steps{display:flex; justify-content:space-between; position:relative; padding:0 4px;}
@@ -427,15 +397,12 @@ body{
 .step-label{font-size:.6rem; font-weight:700; color:var(--text-faint); text-transform:uppercase; letter-spacing:.3px;}
 .step-label.completed{color:var(--success);}
 .step-label.active{color:var(--gold);}
-
 .incubation-timer{background:rgba(59,130,246,.12); border:1px solid rgba(59,130,246,.3); border-radius:10px; padding:10px; margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:.75rem; color:#93c5fd;}
 .incubation-timer.ready{background:rgba(16,185,129,.12); border-color:rgba(16,185,129,.3); color:#86efac;}
 .timer-info{display:flex; align-items:center; gap:8px;}
 .timer-text{display:flex; flex-direction:column; gap:1px;}
 .timer-text span{font-size:.65rem; opacity:.8;}
 .timer-text strong{font-size:.9rem; font-weight:800;}
-
-/* EMPTY */
 .empty-queue{
   text-align:center; padding:40px 20px;
   color:var(--text-muted);
@@ -445,18 +412,8 @@ body{
 .empty-queue i{font-size:42px; color:var(--gold); opacity:.4; margin-bottom:12px; display:block;}
 .empty-queue p{font-size:.9rem; font-weight:600; margin-bottom:4px;}
 .empty-queue span{font-size:.75rem; color:var(--text-faint);}
-
-/* ARCHIVE BANNER */
 .archive-info-banner{background:rgba(59,130,246,.08); border-left:4px solid var(--info); border-radius:10px; padding:12px 16px; margin-bottom:16px; display:flex; align-items:center; gap:10px; font-size:.82rem; color:#93c5fd;}
 .archive-info-banner i{font-size:16px; flex-shrink:0;}
-
-/* ARCHIVE FILTER */
-.archive-filter-bar{background:rgba(0,0,0,.2); border-radius:10px; padding:12px; margin-bottom:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
-.archive-filter-bar select{padding:8px 12px; background:rgba(0,0,0,.3); border:1.5px solid var(--border-strong); border-radius:8px; color:var(--text); font-family:inherit; font-size:.8rem; outline:none;}
-.archive-filter-bar select option{background:var(--dark);}
-.archive-filter-bar .filter-btn{padding:8px 14px; font-size:.75rem;}
-
-/* CUSTOMERS */
 .customers-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:14px;}
 .customer-card{background:rgba(0,0,0,.25); border:1px solid var(--border); border-radius:14px; padding:16px; transition:all .2s;}
 .customer-card:hover{border-color:var(--border-strong); transform:translateY(-2px);}
@@ -471,18 +428,9 @@ body{
 .customer-contact-info{background:rgba(0,0,0,.25); border-radius:10px; padding:8px 12px; margin-bottom:10px; font-size:.78rem; color:var(--text-muted);}
 .contact-row{display:flex; align-items:center; gap:8px; padding:3px 0;}
 .contact-row i{color:var(--gold); width:16px; font-size:.75rem;}
-.customer-orders-preview{background:rgba(0,0,0,.25); border-radius:10px; padding:8px 12px; margin-bottom:10px;}
-.preview-header{display:flex; justify-content:space-between; font-size:.65rem; color:var(--text-faint); text-transform:uppercase; letter-spacing:.3px; margin-bottom:6px; font-weight:700;}
-.preview-order-item{display:flex; justify-content:space-between; align-items:center; padding:4px 0; font-size:.72rem; border-bottom:1px dashed var(--border);}
-.preview-order-item:last-child{border-bottom:none;}
 .view-customer-btn{width:100%; padding:9px; background:var(--gold); color:var(--dark); border:none; border-radius:10px; font-family:inherit; font-weight:700; font-size:.78rem; cursor:pointer; transition:all .2s; display:inline-flex; align-items:center; justify-content:center; gap:6px;}
 .view-customer-btn:hover{transform:translateY(-1px); box-shadow:0 5px 12px rgba(212,175,55,.3);}
-
-/* ACTIVITY FEED */
 .activity-feed{display:flex; flex-direction:column; gap:10px; max-height:600px; overflow-y:auto; padding-right:6px;}
-.activity-feed::-webkit-scrollbar{width:6px;}
-.activity-feed::-webkit-scrollbar-track{background:rgba(255,255,255,.05); border-radius:10px;}
-.activity-feed::-webkit-scrollbar-thumb{background:var(--gold); border-radius:10px;}
 .activity-item{display:flex; align-items:flex-start; gap:12px; padding:12px 14px; background:rgba(0,0,0,.25); border-radius:12px; border-left:3px solid var(--gold); transition:all .2s;}
 .activity-item:hover{background:rgba(0,0,0,.35); transform:translateX(3px);}
 .activity-icon{width:36px; height:36px; border-radius:10px; background:rgba(255,255,255,.05); display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0;}
@@ -491,8 +439,6 @@ body{
 .activity-time{font-size:.72rem; color:var(--text-muted); display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
 .activity-customer{display:inline-flex; align-items:center; gap:3px; padding:1px 7px; background:var(--gold-light); color:var(--gold); border-radius:10px; font-size:.65rem; font-weight:600;}
 .activity-order{display:inline-flex; align-items:center; gap:3px; padding:1px 7px; background:rgba(59,130,246,.15); color:#93c5fd; border-radius:10px; font-size:.65rem; font-weight:600;}
-
-/* MODALS */
 .modal{display:none; position:fixed; inset:0; background:rgba(10,26,43,.85); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); z-index:9999; justify-content:center; align-items:center; padding:20px;}
 .modal.active{display:flex;}
 .modal-content{background:var(--card); border:1px solid var(--border-strong); border-radius:20px; width:100%; max-width:500px; max-height:90vh; overflow-y:auto; box-shadow:var(--shadow-lg); animation:modalSlideIn .3s ease;}
@@ -521,20 +467,14 @@ body{
 .btn-modal.secondary:hover{background:rgba(255,255,255,.15);}
 .btn-modal.danger{background:linear-gradient(135deg,#ef4444,#dc2626); color:#fff; box-shadow:0 6px 14px rgba(239,68,68,.3);}
 .btn-modal.danger:hover{transform:translateY(-2px);}
-
-/* STATUS OPTIONS IN MODAL */
 .status-options{display:flex; flex-direction:column; gap:8px; margin-bottom:16px;}
 .status-option{display:flex; align-items:center; gap:10px; padding:12px 14px; background:rgba(0,0,0,.25); border:1.5px solid var(--border); border-radius:10px; cursor:pointer; transition:all .2s;}
 .status-option:hover{border-color:var(--border-strong);}
 .status-option input[type="radio"]{accent-color:var(--gold); width:16px; height:16px;}
-.status-option input[type="radio"]:checked + .status-badge{background:var(--gold); color:var(--dark);}
 .status-option .status-badge{flex:1; justify-content:center;}
-
-/* CUSTOMER MODAL */
 .customer-profile{text-align:center; margin-bottom:20px;}
 .customer-name-large{font-size:1.4rem; font-weight:800; color:#fff; margin-bottom:4px;}
 .customer-phone-large{font-size:.9rem; color:var(--gold); font-weight:600;}
-.customer-stats-grid{margin-bottom:20px;}
 .stat-box{background:rgba(0,0,0,.25); border-radius:12px; padding:14px 8px; text-align:center; border:1px solid var(--border);}
 .stat-box .stat-value{font-size:1.4rem; font-weight:800; color:var(--gold); line-height:1;}
 .stat-box .stat-label{font-size:.7rem; color:var(--text-muted); margin-top:4px; text-transform:uppercase; letter-spacing:.3px;}
@@ -556,8 +496,6 @@ body{
 .order-total-row{display:flex; justify-content:space-between; padding-top:10px; border-top:1px solid var(--border); margin-top:10px; font-size:.85rem; font-weight:700;}
 .order-total-amount{color:var(--success);}
 .cancelled-reason-badge{background:rgba(239,68,68,.15); color:#fca5a5; padding:6px 10px; border-radius:8px; font-size:.75rem; margin-top:8px; display:flex; align-items:center; gap:6px;}
-
-/* MOBILE NAV */
 .mobile-nav{
   display:none;
   position:fixed; bottom:0; left:0; right:0;
@@ -586,8 +524,6 @@ body{
 .mobile-nav-btn i{font-size:18px;}
 .mobile-nav-btn.active{background:var(--gold-light); color:var(--gold);}
 .mobile-nav-btn .mbadge{position:absolute; top:2px; right:12px; background:var(--gold); color:var(--dark); font-size:.55rem; font-weight:800; padding:1px 5px; border-radius:8px; min-width:14px; text-align:center;}
-
-/* TOAST */
 .toast{position:fixed; bottom:100px; left:50%; transform:translateX(-50%) translateY(20px); background:#fff; padding:12px 20px; border-radius:12px; box-shadow:0 20px 50px rgba(0,0,0,.4); display:flex; align-items:center; gap:10px; font-size:.85rem; font-weight:600; opacity:0; animation:toastIn .3s ease forwards; z-index:99999;}
 .toast.success{border-left:4px solid var(--success);}
 .toast.error{border-left:4px solid var(--danger);}
@@ -788,7 +724,6 @@ body{
 </div>
 
 <script>
-/* ==================== FIREBASE ==================== */
 const firebaseConfig = {
   apiKey: "AIzaSyC1WaO1WE-LFayAqLeql0BP5vD8bddgUuE",
   authDomain: "cleanbite-empire.firebaseapp.com",
@@ -803,7 +738,6 @@ const db = firebase.database();
 const auth = firebase.auth();
 const ADMIN_UID = 'dhMDwR34qKYJSs6I9SNY1XDPBFp2';
 
-/* ==================== STATE ==================== */
 let allOrders = [];
 let archivedOrders = [];
 let allCustomers = new Map();
@@ -811,7 +745,7 @@ let currentVerificationOrder = null;
 let currentStatusOrder = null;
 let currentPaymentMethodOrder = null;
 let currentTab = 'dashboard';
-let dateRange = 'today';
+let dateRange = 'all'; // default all so preparing/incubating orders are visible
 let payMethodFilter = 'all';
 let audioCtx = null;
 let lastOrderCount = 0;
@@ -823,7 +757,10 @@ const PENDING_AUTO_CANCEL_MS = DAY_MS;
 
 const $ = id => document.getElementById(id);
 
-/* ==================== HELPERS ==================== */
+function isCashOrPickup(order) {
+  const m = String(order.paymentMethod || 'transfer').toLowerCase();
+  return m === 'cash' || m === 'pay_on_pickup' || m === 'pay-on-pickup' || m === 'pay on pickup' || m === 'pickup';
+}
 function fmtN(n) { return '₦' + Number(n || 0).toLocaleString('en-NG'); }
 function escapeHtml(t) { const d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; }
 function timeAgo(t) {
@@ -842,14 +779,13 @@ function timeUntil(t, ms) {
   if (h > 0) return h + 'h ' + m + 'm';
   return m + 'm';
 }
-function startOfTodayLagos() {
+function isToday(timestamp) {
   const now = new Date();
   const lagosNow = new Date(now.toLocaleString('en-US', { timeZone: 'Africa/Lagos' }));
   lagosNow.setHours(0, 0, 0, 0);
-  const offsetMs = 60 * 60 * 1000;
-  return new Date(lagosNow.getTime() - offsetMs);
+  const start = lagosNow.getTime() - (60 * 60 * 1000);
+  return new Date(timestamp).getTime() >= start;
 }
-function todayStart() { return startOfTodayLagos().getTime(); }
 function getStatusColor(s) {
   return { 'pending-payment': '#f39c12', 'preparing': '#3b82f6', 'incubating': '#f59e0b', 'ready': '#10b981', 'completed': '#94a3b8', 'cancelled': '#ef4444', 'archived': '#8b5cf6' }[s] || '#94a3b8';
 }
@@ -859,11 +795,7 @@ function getStatusIcon(s) {
 function getStepIcon(s) {
   return { 'verified': 'fa-check', 'preparing': 'fa-utensils', 'incubating': 'fa-fire', 'ready': 'fa-check-circle' }[s] || 'fa-circle';
 }
-function isToday(timestamp) {
-  return new Date(timestamp).getTime() >= todayStart();
-}
 
-/* ==================== AUDIO ==================== */
 function initAudio() {
   try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
 }
@@ -877,7 +809,6 @@ function playNotificationSound() {
   } catch(e) {}
 }
 
-/* ==================== TOAST ==================== */
 function showToast(msg, type = 'success') {
   document.querySelectorAll('.toast').forEach(t => t.remove());
   const icons = { success: 'fa-check-circle', error: 'fa-times-circle', warning: 'fa-exclamation-triangle', info: 'fa-info-circle' };
@@ -887,11 +818,9 @@ function showToast(msg, type = 'success') {
   document.body.appendChild(t);
   setTimeout(() => { t.style.transition = 'opacity .3s'; t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 3500);
 }
-
 function closeModal(id) { $(id).classList.remove('active'); }
 window.closeModal = closeModal;
 
-/* ==================== AUTH ==================== */
 function showLoginError(msg) {
   $('loginErrorText').textContent = msg || 'Unable to sign in.';
   $('loginError').classList.add('show');
@@ -937,14 +866,12 @@ function unlockApp(email) {
     bootAdminApp();
   }
 }
-
 function lockApp() {
   window.__adminBooted = false;
   auth.signOut();
   $('loginScreen').style.display = 'flex';
   $('adminApp').classList.remove('authed');
 }
-
 auth.onAuthStateChanged(user => {
   if (user && user.uid === ADMIN_UID) {
     unlockApp(user.email || 'Admin');
@@ -956,7 +883,6 @@ auth.onAuthStateChanged(user => {
   }
 });
 
-/* ==================== BOOT ==================== */
 function bootAdminApp() {
   initAudio();
   currentTab = 'dashboard';
@@ -965,18 +891,14 @@ function bootAdminApp() {
   setIntervals();
   console.log('✅ Admin Dashboard Ready');
 }
-
 function setIntervals() {
   setInterval(autoCancelPending, 60 * 1000);
   setTimeout(autoCancelPending, 3000);
   setInterval(autoArchiveCancelled, 60 * 1000);
   setTimeout(autoArchiveCancelled, 5000);
-  setInterval(() => {
-    if (allOrders.length > 0) renderAll();
-  }, 30 * 1000);
+  setInterval(() => { if (allOrders.length > 0) renderAll(); }, 30 * 1000);
 }
 
-/* ==================== LOAD ORDERS ==================== */
 function loadOrders() {
   db.ref('orders').on('value', snap => {
     const data = snap.val() || {};
@@ -992,7 +914,6 @@ function loadOrders() {
   });
 }
 
-/* ==================== CUSTOMERS ==================== */
 function processCustomers() {
   allCustomers.clear();
   allOrders.forEach(order => {
@@ -1022,7 +943,6 @@ function processCustomers() {
   });
 }
 
-/* ==================== NEW ORDER NOTIFICATIONS ==================== */
 function checkNewOrders() {
   if (allOrders.length > lastOrderCount) {
     const newOrders = allOrders.slice(lastOrderCount);
@@ -1036,13 +956,12 @@ function checkNewOrders() {
   }
 }
 
-/* ==================== AUTO-CANCEL PENDING TRANSFERS > 24H ==================== */
 async function autoCancelPending() {
   const now = Date.now();
   const toCancel = allOrders.filter(o => {
     if (o.status !== 'pending-payment') return false;
     if (o.paymentStatus !== 'pending') return false;
-    if (o.paymentMethod === 'cash') return false;
+    if (isCashOrPickup(o)) return false; // exempt cash / pay on pickup
     const created = new Date(o.createdAt).getTime();
     if (isNaN(created)) return false;
     return (now - created) >= PENDING_AUTO_CANCEL_MS;
@@ -1062,12 +981,10 @@ async function autoCancelPending() {
       updates['kitchenFeed/' + o.firebaseKey + '/cancelledAt'] = nowIso;
       updates['kitchenFeed/' + o.firebaseKey + '/updatedAt'] = nowIso;
       await db.ref().update(updates);
-      console.log('Auto-cancelled:', o.id);
     } catch (e) { console.error('Auto-cancel failed:', e); }
   }
 }
 
-/* ==================== AUTO-ARCHIVE CANCELLED > 24H ==================== */
 async function autoArchiveCancelled() {
   const now = Date.now();
   const toArchive = allOrders.filter(o => {
@@ -1093,12 +1010,10 @@ async function autoArchiveCancelled() {
   }
 }
 
-/* ==================== RENDER ==================== */
 function renderAll() {
   updateBadges();
   renderTabContent();
 }
-
 function updateBadges() {
   const pending = allOrders.filter(o => o.paymentStatus === 'pending' && o.status === 'pending-payment').length;
   const active = allOrders.filter(o => o.paymentStatus === 'verified' && ['preparing', 'incubating', 'ready'].includes(o.status)).length;
@@ -1116,7 +1031,21 @@ function updateBadges() {
 function getFilteredOrders() {
   let list = [...allOrders];
   if (dateRange === 'today') list = list.filter(o => isToday(o.createdAt));
-  if (payMethodFilter !== 'all') list = list.filter(o => (o.paymentMethod || 'transfer') === payMethodFilter);
+  if (payMethodFilter !== 'all') {
+    list = list.filter(o => {
+      const m = String(o.paymentMethod || 'transfer').toLowerCase();
+      if (payMethodFilter === 'cash') return isCashOrPickup(o);
+      return m === 'transfer';
+    });
+  }
+  const search = ($('searchInput')?.value || '').toLowerCase();
+  if (search) {
+    list = list.filter(o =>
+      String(o.id || '').toLowerCase().includes(search) ||
+      String(o.customerName || '').toLowerCase().includes(search) ||
+      String(o.customerPhone || '').includes(search)
+    );
+  }
   return list;
 }
 
@@ -1142,14 +1071,9 @@ function buildDashboardContent() {
 
   return `
     <div class="range-toggle">
-      <button class="${dateRange === 'today' ? 'active' : ''}" onclick="setDateRange('today')">
-        <i class="fas fa-sun"></i> Today
-      </button>
-      <button class="${dateRange === 'all' ? 'active' : ''}" onclick="setDateRange('all')">
-        <i class="fas fa-calendar-alt"></i> All Time
-      </button>
+      <button class="${dateRange === 'today' ? 'active' : ''}" onclick="setDateRange('today')"><i class="fas fa-sun"></i> Today</button>
+      <button class="${dateRange === 'all' ? 'active' : ''}" onclick="setDateRange('all')"><i class="fas fa-calendar-alt"></i> All Time</button>
     </div>
-
     <div class="filter-bar">
       <select id="payMethodFilter" onchange="setPayMethodFilter(this.value)">
         <option value="all" ${payMethodFilter === 'all' ? 'selected' : ''}>All Payment Methods</option>
@@ -1161,63 +1085,19 @@ function buildDashboardContent() {
         <input type="text" id="searchInput" placeholder="Search orders, customers..." oninput="renderTabContent()">
       </div>
     </div>
-
     <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-header">
-          <div class="stat-icon"><i class="fas fa-naira-sign"></i></div>
-          <div class="stat-trend"><i class="fas fa-arrow-up"></i> ${dateRange === 'today' ? 'Today' : 'All Time'}</div>
-        </div>
-        <div class="stat-value">${fmtN(revenue)}</div>
-        <div class="stat-label"><i class="fas fa-circle-check"></i> Verified Revenue</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-header">
-          <div class="stat-icon"><i class="fas fa-hourglass-half"></i></div>
-          <div class="stat-trend"><i class="fas fa-clock"></i> ${pending.length}</div>
-        </div>
-        <div class="stat-value">${pending.length}</div>
-        <div class="stat-label"><i class="fas fa-hourglass"></i> Pending Verification</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-header">
-          <div class="stat-icon"><i class="fas fa-check-double"></i></div>
-          <div class="stat-trend"><i class="fas fa-check"></i> Active</div>
-        </div>
-        <div class="stat-value">${active.length}</div>
-        <div class="stat-label"><i class="fas fa-check-circle"></i> Active Orders</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-header">
-          <div class="stat-icon"><i class="fas fa-users"></i></div>
-          <div class="stat-trend"><i class="fas fa-user"></i> Total</div>
-        </div>
-        <div class="stat-value">${customers}</div>
-        <div class="stat-label"><i class="fas fa-user-plus"></i> ${dateRange === 'today' ? 'Active Today' : 'Active Customers'}</div>
-      </div>
+      <div class="stat-card"><div class="stat-header"><div class="stat-icon"><i class="fas fa-naira-sign"></i></div><div class="stat-trend"><i class="fas fa-arrow-up"></i> ${dateRange === 'today' ? 'Today' : 'All Time'}</div></div><div class="stat-value">${fmtN(revenue)}</div><div class="stat-label"><i class="fas fa-circle-check"></i> Verified Revenue</div></div>
+      <div class="stat-card"><div class="stat-header"><div class="stat-icon"><i class="fas fa-hourglass-half"></i></div><div class="stat-trend"><i class="fas fa-clock"></i> ${pending.length}</div></div><div class="stat-value">${pending.length}</div><div class="stat-label"><i class="fas fa-hourglass"></i> Pending Verification</div></div>
+      <div class="stat-card"><div class="stat-header"><div class="stat-icon"><i class="fas fa-check-double"></i></div><div class="stat-trend"><i class="fas fa-check"></i> Active</div></div><div class="stat-value">${active.length}</div><div class="stat-label"><i class="fas fa-check-circle"></i> Active Orders</div></div>
+      <div class="stat-card"><div class="stat-header"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-trend"><i class="fas fa-user"></i> Total</div></div><div class="stat-value">${customers}</div><div class="stat-label"><i class="fas fa-user-plus"></i> ${dateRange === 'today' ? 'Active Today' : 'Active Customers'}</div></div>
     </div>
-
-    ${pending.length > 0 ? `<div class="payment-notice show">
-      <i class="fas fa-exclamation-triangle"></i>
-      <div class="payment-notice-content">
-        <h4><i class="fas fa-bell"></i> ${pending.length} order${pending.length > 1 ? 's' : ''} pending verification</h4>
-        <p>${pending.filter(o => o.paymentMethod === 'transfer').length} transfer${pending.filter(o => o.paymentMethod === 'transfer').length > 1 ? 's' : ''} (auto-cancel after 24h) · ${pending.filter(o => o.paymentMethod !== 'transfer').length} cash on pickup</p>
-      </div>
-    </div>` : ''}
-
+    ${pending.length > 0 ? `<div class="payment-notice show"><i class="fas fa-exclamation-triangle"></i><div class="payment-notice-content"><h4><i class="fas fa-bell"></i> ${pending.length} order${pending.length > 1 ? 's' : ''} pending verification</h4><p>${pending.filter(o => !isCashOrPickup(o)).length} transfer${pending.filter(o => !isCashOrPickup(o)).length > 1 ? 's' : ''} (auto-cancel after 24h) · ${pending.filter(isCashOrPickup).length} cash on pickup</p></div></div>` : ''}
     <div class="section">
-      <div class="section-header">
-        <h3><i class="fas fa-clock"></i> Pending Verification</h3>
-        <div class="section-count"><i class="fas fa-hourglass"></i> ${pending.length}</div>
-      </div>
+      <div class="section-header"><h3><i class="fas fa-clock"></i> Pending Verification</h3><div class="section-count"><i class="fas fa-hourglass"></i> ${pending.length}</div></div>
       ${pending.length === 0 ? '<div class="empty-queue"><i class="fas fa-check-circle"></i><p>No orders pending</p><span>All caught up!</span></div>' : pending.map(o => renderVerificationCard(o)).join('')}
     </div>
-
     <div class="section">
-      <div class="section-header">
-        <h3><i class="fas fa-check-circle"></i> Active Orders</h3>
-        <div class="section-count"><i class="fas fa-check"></i> ${active.length}</div>
-      </div>
+      <div class="section-header"><h3><i class="fas fa-check-circle"></i> Active Orders</h3><div class="section-count"><i class="fas fa-check"></i> ${active.length}</div></div>
       ${active.length === 0 ? '<div class="empty-queue"><i class="fas fa-shopping-cart"></i><p>No active orders</p></div>' : active.map(o => renderOrderCard(o, 'verified')).join('')}
     </div>
   `;
@@ -1235,10 +1115,7 @@ function buildVerificationHTML() {
       <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Search..." oninput="renderTabContent()"></div>
     </div>
     <div class="section">
-      <div class="section-header">
-        <h3><i class="fas fa-hourglass-half"></i> Pending Verification</h3>
-        <div class="section-count"><i class="fas fa-clock"></i> ${list.length}</div>
-      </div>
+      <div class="section-header"><h3><i class="fas fa-hourglass-half"></i> Pending Verification</h3><div class="section-count"><i class="fas fa-clock"></i> ${list.length}</div></div>
       ${list.length === 0 ? '<div class="empty-queue"><i class="fas fa-check-circle"></i><p>No pending orders</p></div>' : list.map(o => renderVerificationCard(o)).join('')}
     </div>
   `;
@@ -1248,10 +1125,7 @@ function buildActiveHTML() {
   const list = getFilteredOrders().filter(o => o.paymentStatus === 'verified' && ['preparing', 'incubating', 'ready'].includes(o.status));
   return `
     <div class="section">
-      <div class="section-header">
-        <h3><i class="fas fa-check-double"></i> Active Orders</h3>
-        <div class="section-count"><i class="fas fa-check"></i> ${list.length}</div>
-      </div>
+      <div class="section-header"><h3><i class="fas fa-check-double"></i> Active Orders</h3><div class="section-count"><i class="fas fa-check"></i> ${list.length}</div></div>
       ${list.length === 0 ? '<div class="empty-queue"><i class="fas fa-shopping-cart"></i><p>No active orders</p></div>' : list.map(o => renderOrderCard(o, 'verified')).join('')}
     </div>
   `;
@@ -1260,15 +1134,9 @@ function buildActiveHTML() {
 function buildCancelledHTML() {
   const list = getFilteredOrders().filter(o => o.status === 'cancelled');
   return `
-    <div class="archive-info-banner">
-      <i class="fas fa-info-circle"></i>
-      <span><strong>Auto-cleanup:</strong> Cancelled orders older than 24 hours are automatically archived.</span>
-    </div>
+    <div class="archive-info-banner"><i class="fas fa-info-circle"></i><span><strong>Auto-cleanup:</strong> Cancelled orders older than 24 hours are automatically archived.</span></div>
     <div class="section">
-      <div class="section-header">
-        <h3><i class="fas fa-times-circle"></i> Cancelled Orders</h3>
-        <div class="section-count"><i class="fas fa-ban"></i> ${list.length}</div>
-      </div>
+      <div class="section-header"><h3><i class="fas fa-times-circle"></i> Cancelled Orders</h3><div class="section-count"><i class="fas fa-ban"></i> ${list.length}</div></div>
       ${list.length === 0 ? '<div class="empty-queue"><i class="fas fa-times-circle"></i><p>No cancelled orders</p></div>' : list.map(o => renderOrderCard(o, 'cancelled')).join('')}
     </div>
   `;
@@ -1277,10 +1145,7 @@ function buildCancelledHTML() {
 function buildArchivedHTML() {
   return `
     <div class="section">
-      <div class="section-header">
-        <h3><i class="fas fa-box-archive"></i> Archived Cancelled Orders</h3>
-        <div class="section-count"><i class="fas fa-archive"></i> ${archivedOrders.length}</div>
-      </div>
+      <div class="section-header"><h3><i class="fas fa-box-archive"></i> Archived Cancelled Orders</h3><div class="section-count"><i class="fas fa-archive"></i> ${archivedOrders.length}</div></div>
       ${archivedOrders.length === 0 ? '<div class="empty-queue"><i class="fas fa-box-archive"></i><p>No archived orders yet</p></div>' : archivedOrders.map(o => renderArchivedCard(o)).join('')}
     </div>
   `;
@@ -1290,10 +1155,7 @@ function buildCompletedHTML() {
   const list = allOrders.filter(o => o.status === 'completed').sort((a, b) => new Date(b.completedAt || 0) - new Date(a.completedAt || 0));
   return `
     <div class="section">
-      <div class="section-header">
-        <h3><i class="fas fa-archive"></i> Completed Orders</h3>
-        <div class="section-count"><i class="fas fa-check"></i> ${list.length}</div>
-      </div>
+      <div class="section-header"><h3><i class="fas fa-archive"></i> Completed Orders</h3><div class="section-count"><i class="fas fa-check"></i> ${list.length}</div></div>
       ${list.length === 0 ? '<div class="empty-queue"><i class="fas fa-archive"></i><p>No completed orders</p></div>' : list.map(o => renderOrderCard(o, 'completed')).join('')}
     </div>
   `;
@@ -1309,46 +1171,27 @@ function buildCustomersHTML() {
   );
   customers.sort((a, b) => b.totalOrders - a.totalOrders);
   return `
-    <div class="filter-bar">
-      <div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Search customers..." oninput="renderTabContent()" value="${escapeHtml(search)}"></div>
-    </div>
+    <div class="filter-bar"><div class="search-wrap"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Search customers..." oninput="renderTabContent()" value="${escapeHtml(search)}"></div></div>
     <div class="section">
-      <div class="section-header">
-        <h3><i class="fas fa-users"></i> Customers</h3>
-        <div class="section-count"><i class="fas fa-user-check"></i> ${customers.length}</div>
-      </div>
+      <div class="section-header"><h3><i class="fas fa-users"></i> Customers</h3><div class="section-count"><i class="fas fa-user-check"></i> ${customers.length}</div></div>
       ${customers.length === 0 ? '<div class="empty-queue"><i class="fas fa-users"></i><p>No customers</p></div>' : `
         <div class="customers-grid">
           ${customers.map(c => `
             <div class="customer-card">
               <div class="customer-card-header">
                 <div class="customer-avatar-lg"><i class="fas fa-user-circle"></i></div>
-                <div class="customer-title">
-                  <h4>${escapeHtml(c.name)}</h4>
-                  <p><i class="fas fa-phone-alt"></i> ${escapeHtml(c.phone)}</p>
-                </div>
+                <div class="customer-title"><h4>${escapeHtml(c.name)}</h4><p><i class="fas fa-phone-alt"></i> ${escapeHtml(c.phone)}</p></div>
               </div>
               <div class="customer-stats-grid">
-                <div class="customer-stat-item">
-                  <div class="customer-stat-value">${c.totalOrders}</div>
-                  <div class="customer-stat-label">Orders</div>
-                </div>
-                <div class="customer-stat-item">
-                  <div class="customer-stat-value">${fmtN(c.totalSpent)}</div>
-                  <div class="customer-stat-label">Spent</div>
-                </div>
-                <div class="customer-stat-item">
-                  <div class="customer-stat-value">${c.orders.length}</div>
-                  <div class="customer-stat-label">Items</div>
-                </div>
+                <div class="customer-stat-item"><div class="customer-stat-value">${c.totalOrders}</div><div class="customer-stat-label">Orders</div></div>
+                <div class="customer-stat-item"><div class="customer-stat-value">${fmtN(c.totalSpent)}</div><div class="customer-stat-label">Spent</div></div>
+                <div class="customer-stat-item"><div class="customer-stat-value">${c.orders.length}</div><div class="customer-stat-label">Items</div></div>
               </div>
               <div class="customer-contact-info">
                 <div class="contact-row"><i class="fas fa-envelope"></i><span>${escapeHtml(c.email)}</span></div>
                 <div class="contact-row"><i class="fas fa-calendar-alt"></i><span>Last: ${c.lastOrder ? new Date(c.lastOrder).toLocaleDateString() : 'N/A'}</span></div>
               </div>
-              <button class="view-customer-btn" onclick="viewCustomerDetails('${escapeHtml(c.phone)}')">
-                <i class="fas fa-eye"></i> View Full History
-              </button>
+              <button class="view-customer-btn" onclick="viewCustomerDetails('${escapeHtml(c.phone)}')"><i class="fas fa-eye"></i> View Full History</button>
             </div>
           `).join('')}
         </div>
@@ -1362,18 +1205,10 @@ function buildActivityHTML() {
   const activities = [];
   allOrders.forEach(order => {
     if (order.createdAt && new Date(order.createdAt).getTime() > cutoff) {
-      activities.push({
-        message: `New order ${String(order.id || '').slice(-8)} from ${order.customerName || 'Customer'}`,
-        orderId: order.id, customerName: order.customerName,
-        timestamp: order.createdAt, icon: 'fa-cart-plus', color: '#8b5cf6'
-      });
+      activities.push({ message: `New order ${String(order.id || '').slice(-8)} from ${order.customerName || 'Customer'}`, orderId: order.id, customerName: order.customerName, timestamp: order.createdAt, icon: 'fa-cart-plus', color: '#8b5cf6' });
     }
     if (order.verifiedAt && new Date(order.verifiedAt).getTime() > cutoff) {
-      activities.push({
-        message: `Payment verified for order ${String(order.id || '').slice(-8)}`,
-        orderId: order.id, customerName: order.customerName,
-        timestamp: order.verifiedAt, icon: 'fa-check-circle', color: '#10b981'
-      });
+      activities.push({ message: `Payment verified for order ${String(order.id || '').slice(-8)}`, orderId: order.id, customerName: order.customerName, timestamp: order.verifiedAt, icon: 'fa-check-circle', color: '#10b981' });
     }
     if (order.updatedAt && order.status && new Date(order.updatedAt).getTime() > cutoff && order.status !== 'pending-payment') {
       let msg = '';
@@ -1382,20 +1217,14 @@ function buildActivityHTML() {
       if (order.status === 'ready') msg = `Order ${String(order.id || '').slice(-8)} is READY`;
       if (order.status === 'completed') msg = `Order ${String(order.id || '').slice(-8)} completed`;
       if (order.status === 'cancelled') msg = `Order ${String(order.id || '').slice(-8)} cancelled`;
-      if (msg) activities.push({
-        message: msg, orderId: order.id, customerName: order.customerName,
-        timestamp: order.updatedAt, icon: 'fa-sync-alt', color: '#3b82f6'
-      });
+      if (msg) activities.push({ message: msg, orderId: order.id, customerName: order.customerName, timestamp: order.updatedAt, icon: 'fa-sync-alt', color: '#3b82f6' });
     }
   });
   activities.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
   const recent = activities.slice(0, 50);
   return `
     <div class="section">
-      <div class="section-header">
-        <h3><i class="fas fa-stream"></i> Activity Feed</h3>
-        <div class="section-count"><i class="fas fa-clock"></i> Last 24 hours</div>
-      </div>
+      <div class="section-header"><h3><i class="fas fa-stream"></i> Activity Feed</h3><div class="section-count"><i class="fas fa-clock"></i> Last 24 hours</div></div>
       <div class="activity-feed">
         ${recent.length === 0 ? '<div class="empty-queue"><i class="fas fa-stream"></i><p>No activity in the last 24 hours</p></div>' :
           recent.map(a => `
@@ -1418,17 +1247,14 @@ function buildActivityHTML() {
 }
 
 function getPaymentBadge(order) {
-  if (order.autoCancelled) {
-    return `<span class="pay-badge auto-cancelled"><i class="fas fa-clock"></i> Auto-cancelled</span>`;
-  }
-  const m = order.paymentMethod || 'transfer';
-  if (m === 'cash') return `<span class="pay-badge cash"><i class="fas fa-money-bill-wave"></i> Cash</span>`;
+  if (order.autoCancelled) return `<span class="pay-badge auto-cancelled"><i class="fas fa-clock"></i> Auto-cancelled</span>`;
+  if (isCashOrPickup(order)) return `<span class="pay-badge cash"><i class="fas fa-money-bill-wave"></i> Cash / Pickup</span>`;
   return `<span class="pay-badge transfer"><i class="fas fa-university"></i> Transfer</span>`;
 }
 
 function renderVerificationCard(order) {
   const wait = order.createdAt ? timeUntil(order.createdAt, PENDING_AUTO_CANCEL_MS) : '—';
-  const isTransfer = (order.paymentMethod || 'transfer') !== 'cash';
+  const isTransfer = !isCashOrPickup(order);
   return `
     <div class="verification-card">
       <div class="verification-card-header">
@@ -1437,10 +1263,7 @@ function renderVerificationCard(order) {
       </div>
       <div class="verification-customer">
         <div class="customer-avatar"><i class="fas fa-user-circle"></i></div>
-        <div class="customer-details">
-          <h4>${escapeHtml(order.customerName || 'Customer')}</h4>
-          <p><i class="fas fa-phone-alt"></i> ${escapeHtml(order.customerPhone || '—')}</p>
-        </div>
+        <div class="customer-details"><h4>${escapeHtml(order.customerName || 'Customer')}</h4><p><i class="fas fa-phone-alt"></i> ${escapeHtml(order.customerPhone || '—')}</p></div>
       </div>
       ${order.items ? `<div class="verification-items">${order.items.map(i => `
         <div class="verification-item-row">
@@ -1452,22 +1275,12 @@ function renderVerificationCard(order) {
       <div class="verification-footer">
         <span class="verification-amount">${fmtN(order.total)}</span>
         <div class="verification-actions">
-          <button class="btn-action pay-method" onclick="openPaymentMethodModal('${order.firebaseKey}')">
-            <i class="fas fa-money-bill"></i> ${getPaymentBadge(order)}
-          </button>
-          <button class="btn-verify" onclick="openVerifyModal('${order.firebaseKey}')">
-            <i class="fas fa-check"></i> Verify
-          </button>
-          <button class="btn-reject" onclick="openRejectModal('${order.firebaseKey}')">
-            <i class="fas fa-times"></i> Reject
-          </button>
+          <button class="btn-action pay-method" onclick="openPaymentMethodModal('${order.firebaseKey}')"><i class="fas fa-money-bill"></i> ${getPaymentBadge(order)}</button>
+          <button class="btn-verify" onclick="openVerifyModal('${order.firebaseKey}')"><i class="fas fa-check"></i> Verify</button>
+          <button class="btn-reject" onclick="openRejectModal('${order.firebaseKey}')"><i class="fas fa-times"></i> Reject</button>
         </div>
       </div>
-      ${isTransfer ? `<div style="margin-top:10px; padding:8px 10px; background:rgba(245,158,11,.1); border-radius:8px; font-size:.7rem; color:#fcd34d;">
-        <i class="fas fa-hourglass-half"></i> Auto-cancels in <strong>${wait}</strong> if unpaid
-      </div>` : `<div style="margin-top:10px; padding:8px 10px; background:rgba(59,130,246,.1); border-radius:8px; font-size:.7rem; color:#93c5fd;">
-        <i class="fas fa-info-circle"></i> Cash order — no auto-cancel
-      </div>`}
+      ${isTransfer ? `<div style="margin-top:10px; padding:8px 10px; background:rgba(245,158,11,.1); border-radius:8px; font-size:.7rem; color:#fcd34d;"><i class="fas fa-hourglass-half"></i> Auto-cancels in <strong>${wait}</strong> if unpaid</div>` : `<div style="margin-top:10px; padding:8px 10px; background:rgba(59,130,246,.1); border-radius:8px; font-size:.7rem; color:#93c5fd;"><i class="fas fa-info-circle"></i> Cash / Pay on pickup — no auto-cancel</div>`}
     </div>
   `;
 }
@@ -1478,9 +1291,7 @@ function renderOrderCard(order, type) {
   let archiveInfo = '';
   if (type === 'cancelled') {
     const t = order.cancelledAt || order.rejectedAt || order.updatedAt || order.createdAt;
-    archiveInfo = `<div class="archive-info-banner" style="margin-top:10px; margin-bottom:0; padding:8px 12px; font-size:.72rem;">
-      <i class="fas fa-hourglass-half"></i> Auto-archives in <strong>${timeUntil(t, CANCELLED_RETENTION_MS)}</strong>
-    </div>`;
+    archiveInfo = `<div class="archive-info-banner" style="margin-top:10px; margin-bottom:0; padding:8px 12px; font-size:.72rem;"><i class="fas fa-hourglass-half"></i> Auto-archives in <strong>${timeUntil(t, CANCELLED_RETENTION_MS)}</strong></div>`;
   }
   return `
     <div class="order-card">
@@ -1494,29 +1305,18 @@ function renderOrderCard(order, type) {
       </div>
       <div class="order-customer-row">
         <div class="customer-avatar-large"><i class="fas fa-user-circle"></i></div>
-        <div class="customer-info-detailed">
-          <h4>${escapeHtml(order.customerName || 'Customer')}</h4>
-          <div class="customer-contact">
-            <span><i class="fas fa-phone-alt"></i> ${escapeHtml(order.customerPhone || '—')}</span>
-          </div>
-        </div>
+        <div class="customer-info-detailed"><h4>${escapeHtml(order.customerName || 'Customer')}</h4><div class="customer-contact"><span><i class="fas fa-phone-alt"></i> ${escapeHtml(order.customerPhone || '—')}</span></div></div>
       </div>
       ${order.items ? `<div class="order-items-list">${order.items.map(i => `
         <div class="order-item-row">
-          <div class="item-info">
-            <span class="item-quantity-badge">${i.quantity}</span>
-            <span class="item-name">${escapeHtml(i.name)}</span>
-          </div>
+          <div class="item-info"><span class="item-quantity-badge">${i.quantity}</span><span class="item-name">${escapeHtml(i.name)}</span></div>
           <span class="item-price">${fmtN(i.price * i.quantity)}</span>
         </div>
       `).join('')}</div>` : ''}
       ${progress}
       ${archiveInfo}
       <div class="order-footer">
-        <div class="order-total">
-          <div class="total-label">Total</div>
-          <div class="total-amount">${fmtN(order.total)}</div>
-        </div>
+        <div class="order-total"><div class="total-label">Total</div><div class="total-amount">${fmtN(order.total)}</div></div>
         <div class="order-actions">
           ${type === 'verified' ? `
             ${order.status === 'ready' ? `<button class="btn-action complete" onclick="completeOrderManually('${order.firebaseKey}')"><i class="fas fa-flag-checkered"></i> Complete</button>` : ''}
@@ -1540,18 +1340,10 @@ function renderArchivedCard(order) {
       </div>
       <div class="order-customer-row">
         <div class="customer-avatar-large"><i class="fas fa-user-circle"></i></div>
-        <div class="customer-info-detailed">
-          <h4>${escapeHtml(order.customerName || 'Customer')}</h4>
-          <div class="customer-contact">
-            <span><i class="fas fa-phone-alt"></i> ${escapeHtml(order.customerPhone || '—')}</span>
-          </div>
-        </div>
+        <div class="customer-info-detailed"><h4>${escapeHtml(order.customerName || 'Customer')}</h4><div class="customer-contact"><span><i class="fas fa-phone-alt"></i> ${escapeHtml(order.customerPhone || '—')}</span></div></div>
       </div>
       <div class="order-footer">
-        <div class="order-total">
-          <div class="total-label">Total</div>
-          <div class="total-amount">${fmtN(order.total)}</div>
-        </div>
+        <div class="order-total"><div class="total-label">Total</div><div class="total-amount">${fmtN(order.total)}</div></div>
         <span style="color:var(--text-faint); font-size:.7rem;"><i class="fas fa-lock"></i> Archived</span>
       </div>
     </div>
@@ -1572,9 +1364,7 @@ function renderTimeline(order) {
   }
   return `
     <div class="order-timeline">
-      <div class="timeline-header">
-        <span><i class="fas fa-clock"></i> Order Progress</span>
-      </div>
+      <div class="timeline-header"><span><i class="fas fa-clock"></i> Order Progress</span></div>
       <div class="timeline-steps">
         ${steps.map((s, i) => `
           <div class="timeline-step">
@@ -1588,7 +1378,6 @@ function renderTimeline(order) {
   `;
 }
 
-/* ==================== TAB SWITCHING ==================== */
 document.querySelectorAll('.menu-item').forEach(item => {
   item.addEventListener('click', () => {
     const tab = item.dataset.tab;
@@ -1598,7 +1387,6 @@ document.querySelectorAll('.menu-item').forEach(item => {
     renderTabContent();
   });
 });
-
 document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const tab = btn.dataset.tab;
@@ -1609,11 +1397,9 @@ document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
     renderTabContent();
   });
 });
-
 window.setDateRange = function(range) { dateRange = range; renderTabContent(); };
 window.setPayMethodFilter = function(val) { payMethodFilter = val; renderTabContent(); };
 
-/* ==================== VERIFY / REJECT ==================== */
 window.openVerifyModal = function(firebaseKey) {
   const o = allOrders.find(x => x.firebaseKey === firebaseKey);
   if (!o) return;
@@ -1621,7 +1407,7 @@ window.openVerifyModal = function(firebaseKey) {
   $('verifyOrderId').textContent = o.id;
   $('verifyCustomerName').textContent = o.customerName || 'Customer';
   $('verifyAmount').textContent = fmtN(o.total);
-  $('verifyMethod').textContent = (o.paymentMethod || 'transfer') === 'cash' ? 'Cash on Pickup' : 'Bank Transfer';
+  $('verifyMethod').textContent = isCashOrPickup(o) ? 'Cash on Pickup' : 'Bank Transfer';
   $('verificationNotes').value = '';
   $('verifyModal').classList.add('active');
 };
@@ -1704,7 +1490,6 @@ $('confirmRejection').addEventListener('click', async () => {
   }
 });
 
-/* ==================== STATUS UPDATE ==================== */
 window.openStatusModal = function(firebaseKey) {
   const o = allOrders.find(x => x.firebaseKey === firebaseKey);
   if (!o) return;
@@ -1755,13 +1540,12 @@ $('confirmUpdate').addEventListener('click', async () => {
   }
 });
 
-/* ==================== PAYMENT METHOD CHANGE ==================== */
 window.openPaymentMethodModal = function(firebaseKey) {
   const o = allOrders.find(x => x.firebaseKey === firebaseKey);
   if (!o) return;
   currentPaymentMethodOrder = firebaseKey;
   $('pmOrderId').textContent = o.id;
-  $('pmCurrent').textContent = (o.paymentMethod || 'transfer') === 'cash' ? 'Cash on Pickup' : 'Bank Transfer';
+  $('pmCurrent').textContent = isCashOrPickup(o) ? 'Cash on Pickup' : 'Bank Transfer';
   document.querySelectorAll('input[name="payMethod"]').forEach(r => r.checked = (r.value === (o.paymentMethod || 'transfer')));
   $('paymentMethodModal').classList.add('active');
 };
@@ -1777,8 +1561,13 @@ $('confirmPaymentMethod').addEventListener('click', async () => {
   const orig = btn.innerHTML;
   btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
   try {
-    await db.ref('orders/' + o.firebaseKey + '/paymentMethod').set(newMethod);
-    await db.ref('orders/' + o.firebaseKey + '/updatedAt').set(new Date().toISOString());
+    const now = new Date().toISOString();
+    const updates = {};
+    updates['orders/' + o.firebaseKey + '/paymentMethod'] = newMethod;
+    updates['orders/' + o.firebaseKey + '/updatedAt'] = now;
+    updates['kitchenFeed/' + o.firebaseKey + '/paymentMethod'] = newMethod;
+    updates['kitchenFeed/' + o.firebaseKey + '/updatedAt'] = now;
+    await db.ref().update(updates);
     showToast(`Payment method changed to ${newMethod === 'cash' ? 'Cash' : 'Transfer'}`, 'success');
     closeModal('paymentMethodModal');
   } catch (err) {
@@ -1789,7 +1578,6 @@ $('confirmPaymentMethod').addEventListener('click', async () => {
   }
 });
 
-/* ==================== COMPLETE ORDER ==================== */
 window.completeOrderManually = async function(firebaseKey) {
   const o = allOrders.find(x => x.firebaseKey === firebaseKey);
   if (!o) return;
@@ -1812,7 +1600,6 @@ window.completeOrderManually = async function(firebaseKey) {
   }
 };
 
-/* ==================== CUSTOMER DETAILS ==================== */
 window.viewCustomerDetails = function(phone) {
   const c = allCustomers.get(phone);
   if (!c) return;
@@ -1842,16 +1629,8 @@ window.viewCustomerDetails = function(phone) {
             <span class="order-status-badge" style="background:${getStatusColor(o.status)}20; color:${getStatusColor(o.status)};">${escapeHtml((o.status || 'pending').replace('-', ' '))}</span>
             <span class="order-date"><i class="far fa-calendar"></i> ${new Date(o.date).toLocaleDateString()}</span>
           </div>
-          ${o.items ? `<div class="order-items-preview">${o.items.map(i => `
-            <div class="order-item">
-              <span>${i.quantity}× ${escapeHtml(i.name)}</span>
-              <span>${fmtN(i.price * i.quantity)}</span>
-            </div>
-          `).join('')}</div>` : ''}
-          <div class="order-total-row">
-            <span>Total:</span>
-            <span class="order-total-amount">${fmtN(o.amount || 0)}</span>
-          </div>
+          ${o.items ? `<div class="order-items-preview">${o.items.map(i => `<div class="order-item"><span>${i.quantity}× ${escapeHtml(i.name)}</span><span>${fmtN(i.price * i.quantity)}</span></div>`).join('')}</div>` : ''}
+          <div class="order-total-row"><span>Total:</span><span class="order-total-amount">${fmtN(o.amount || 0)}</span></div>
           ${o.status === 'cancelled' && o.rejectionReason ? `<div class="cancelled-reason-badge"><i class="fas fa-exclamation-circle"></i> ${escapeHtml(o.rejectionReason)}</div>` : ''}
         </div>
       `).join('') : '<div class="empty-queue"><i class="fas fa-shopping-cart"></i><p>No orders</p></div>'}
@@ -1860,19 +1639,11 @@ window.viewCustomerDetails = function(phone) {
   $('customerModal').classList.add('active');
 };
 
-/* ==================== MODAL BACKDROP CLOSE ==================== */
 document.querySelectorAll('.modal').forEach(m => {
   m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
 });
-
-/* ==================== LOGIN FORM ==================== */
 $('loginForm').addEventListener('submit', handleLogin);
 $('logoutBtn').addEventListener('click', lockApp);
-
-/* ==================== INIT ==================== */
-document.addEventListener('DOMContentLoaded', () => {
-  console.log('🍽️ Admin Initializing...');
-});
 </script>
 </body>
 </html>
