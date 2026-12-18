@@ -168,6 +168,14 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:
 .timer-text{display:flex;flex-direction:column;gap:1px}
 .timer-text span{font-size:.65rem;opacity:.8}
 .timer-text strong{font-size:.9rem;font-weight:800}
+.stage-timer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.75rem;border:1px solid var(--border)}
+.stage-timer.preparing{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3);color:#93c5fd}
+.stage-timer.incubating{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.35);color:#fcd34d}
+.stage-timer.ready{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.35);color:#86efac}
+.stage-timer.completed{background:rgba(148,163,184,.1);border-color:rgba(148,163,184,.3);color:#cbd5e1}
+.stage-timer.cancelled{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#fca5a5}
+.stage-timer .st-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.4px;opacity:.85;font-weight:700}
+.stage-timer .st-value{font-weight:800;font-size:.9rem;font-variant-numeric:tabular-nums}
 .empty-queue{text-align:center;padding:40px 20px;color:var(--text-muted);background:rgba(0,0,0,.2);border-radius:12px;border:1px dashed var(--border)}
 .empty-queue i{font-size:42px;color:var(--gold);opacity:.4;margin-bottom:12px;display:block}
 .empty-queue p{font-size:.9rem;font-weight:600;margin-bottom:4px}
@@ -426,20 +434,34 @@ const ADMIN_UID='dhMDwR34qKYJSs6I9SNY1XDPBFp2';
 let allOrders=[];let archivedOrders=[];let allCustomers=new Map();
 let currentVerificationOrder=null;let currentStatusOrder=null;let currentPaymentMethodOrder=null;
 let currentTab='dashboard';let dateRange='all';let payMethodFilter='all';let audioCtx=null;let lastOrderCount=0;
-const HOUR_MS=60*60*1000;const DAY_MS=24*HOUR_MS;const CANCELLED_RETENTION_MS=DAY_MS;const PENDING_AUTO_CANCEL_MS=DAY_MS;
+
+const MIN_MS=60*1000;
+const HOUR_MS=60*MIN_MS;
+const DAY_MS=24*HOUR_MS;
+const PREPARING_DURATION_MS=1*HOUR_MS;    // 1 hour preparing
+const INCUBATION_DURATION_MS=12*HOUR_MS;  // 12 hours incubating
+const READY_WINDOW_MS=11*HOUR_MS;         // 11 hours ready window (total 24h)
+const CANCELLED_RETENTION_MS=DAY_MS;
+const PENDING_AUTO_CANCEL_MS=DAY_MS;
+
 const $=id=>document.getElementById(id);
 
 function isCashOrPickup(order){const m=String(order.paymentMethod||'transfer').toLowerCase();return m==='cash'||m==='pay_on_pickup'||m==='pay-on-pickup'||m==='pay on pickup'||m==='pickup';}
 function fmtN(n){return'₦'+Number(n||0).toLocaleString('en-NG');}
 function escapeHtml(t){const d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
 function timeAgo(t){if(!t)return'Just now';const d=Math.floor((Date.now()-new Date(t).getTime())/60000);if(d<1)return'Just now';if(d<60)return d+'m ago';if(d<1440)return Math.floor(d/60)+'h ago';return Math.floor(d/1440)+'d ago';}
-function timeUntil(t,ms){if(!t)return'—';const left=ms-(Date.now()-new Date(t).getTime());if(left<=0)return'Now';const h=Math.floor(left/3600000),m=Math.floor((left%3600000)/60000);if(h>0)return h+'h '+m+'m';return m+'m';}
-function startOfTodayLagos(){const now=new Date();const lagosNow=new Date(now.toLocaleString('en-US',{timeZone:'Africa/Lagos'}));lagosNow.setHours(0,0,0,0);return new Date(lagosNow.getTime()-(60*60*1000));}
-function todayStart(){return startOfTodayLagos().getTime();}
+function fmtDuration(ms){
+  if(ms<=0)return'0m';
+  const totalMins=Math.floor(ms/60000);
+  const h=Math.floor(totalMins/60);
+  const m=totalMins%60;
+  if(h>0)return h+'h '+m+'m';
+  return m+'m';
+}
+function timeUntil(t,ms){if(!t)return'—';const left=ms-(Date.now()-new Date(t).getTime());if(left<=0)return'Now';return fmtDuration(left);}
 function getStatusColor(s){return{'pending-payment':'#f39c12','preparing':'#3b82f6','incubating':'#f59e0b','ready':'#10b981','completed':'#94a3b8','cancelled':'#ef4444','archived':'#8b5cf6'}[s]||'#94a3b8';}
 function getStatusIcon(s){return{'pending-payment':'fa-clock','preparing':'fa-utensils','incubating':'fa-fire','ready':'fa-check-circle','completed':'fa-flag-checkered','cancelled':'fa-ban','archived':'fa-box-archive'}[s]||'fa-circle';}
 function getStepIcon(s){return{'verified':'fa-check','preparing':'fa-utensils','incubating':'fa-fire','ready':'fa-check-circle'}[s]||'fa-circle';}
-function isToday(timestamp){return new Date(timestamp).getTime()>=todayStart();}
 function initAudio(){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}
 function playNotificationSound(){if(!audioCtx)return;try{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=600;g.gain.value=.15;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.2);}catch(e){}}
 function showToast(msg,type='success'){document.querySelectorAll('.toast').forEach(t=>t.remove());const icons={success:'fa-check-circle',error:'fa-times-circle',warning:'fa-exclamation-triangle',info:'fa-info-circle'};const t=document.createElement('div');t.className='toast '+type;t.innerHTML=`<i class="fas ${icons[type]||icons.info}"></i> ${escapeHtml(msg)}`;document.body.appendChild(t);setTimeout(()=>{t.classList.add('hide');setTimeout(()=>t.remove(),350);},3500);}
@@ -455,7 +477,15 @@ function lockApp(){window.__adminBooted=false;auth.signOut();$('loginScreen').st
 auth.onAuthStateChanged(user=>{if(user&&user.uid===ADMIN_UID){unlockApp(user.email||'Admin');}else{window.__adminBooted=false;if(user&&user.uid!==ADMIN_UID)auth.signOut();$('loginScreen').style.display='flex';$('adminApp').classList.remove('authed');}});
 
 function bootAdminApp(){initAudio();currentTab='dashboard';renderTabContent();loadOrders();setIntervals();console.log('✅ Admin Dashboard Ready');}
-function setIntervals(){setInterval(autoCancelPending,60*1000);setTimeout(autoCancelPending,3000);setInterval(autoArchiveCancelled,60*1000);setTimeout(autoArchiveCancelled,5000);setInterval(()=>{if(allOrders.length>0)renderAll();},30*1000);}
+function setIntervals(){
+  setInterval(autoCancelPending,60*1000);
+  setTimeout(autoCancelPending,3000);
+  setInterval(autoArchiveCancelled,60*1000);
+  setTimeout(autoArchiveCancelled,5000);
+  setInterval(runStageProgression,30*1000); // auto-advance preparing→incubating→ready
+  setTimeout(runStageProgression,2000);
+  setInterval(()=>{if(allOrders.length>0)renderAll();},30*1000);
+}
 
 function loadOrders(){
   db.ref('orders').on('value',snap=>{const data=snap.val()||{};allOrders=Object.keys(data).map(k=>({...data[k],firebaseKey:k}));processCustomers();renderAll();checkNewOrders();});
@@ -469,6 +499,48 @@ function checkNewOrders(){if(allOrders.length>lastOrderCount){const newOrders=al
 async function pushKitchenEvent(orderKey,orderId,status,message,icon,color,extra={}){
   const evRef=db.ref('kitchenFeed/'+orderKey+'/events').push();
   await evRef.set({orderId:orderId,status:status,message:message,icon:icon,color:color,at:new Date().toISOString(),...extra});
+}
+
+/* AUTO-PROGRESS: preparing (1h) → incubating (12h) → ready (11h window) */
+async function runStageProgression(){
+  const now=Date.now();
+  for(const o of allOrders){
+    if(o.paymentStatus!=='verified')continue;
+    if(o.status==='preparing'){
+      const started=new Date(o.preparingStarted||o.verifiedAt||o.updatedAt||o.createdAt||0).getTime();
+      if(started&&(now-started)>=PREPARING_DURATION_MS){
+        try{
+          const nowIso=new Date().toISOString();
+          const updates={};
+          updates['orders/'+o.firebaseKey+'/status']='incubating';
+          updates['orders/'+o.firebaseKey+'/incubatingStarted']=nowIso;
+          updates['orders/'+o.firebaseKey+'/updatedAt']=nowIso;
+          updates['kitchenFeed/'+o.firebaseKey+'/status']='incubating';
+          updates['kitchenFeed/'+o.firebaseKey+'/incubatingStarted']=nowIso;
+          updates['kitchenFeed/'+o.firebaseKey+'/updatedAt']=nowIso;
+          await db.ref().update(updates);
+          await pushKitchenEvent(o.firebaseKey,o.id,'incubating',`Order ${String(o.id).slice(-8)} entered 12hr incubation`,'fa-hourglass-half','#f59e0b');
+        }catch(e){console.error('Auto incubate failed:',e);}
+      }
+    } else if(o.status==='incubating'){
+      const started=new Date(o.incubatingStarted||o.updatedAt||o.createdAt||0).getTime();
+      if(started&&(now-started)>=INCUBATION_DURATION_MS){
+        try{
+          const nowIso=new Date().toISOString();
+          const updates={};
+          updates['orders/'+o.firebaseKey+'/status']='ready';
+          updates['orders/'+o.firebaseKey+'/readyAt']=nowIso;
+          updates['orders/'+o.firebaseKey+'/updatedAt']=nowIso;
+          updates['kitchenFeed/'+o.firebaseKey+'/status']='ready';
+          updates['kitchenFeed/'+o.firebaseKey+'/readyAt']=nowIso;
+          updates['kitchenFeed/'+o.firebaseKey+'/updatedAt']=nowIso;
+          await db.ref().update(updates);
+          await pushKitchenEvent(o.firebaseKey,o.id,'ready',`Order ${String(o.id).slice(-8)} is READY for pickup`,'fa-check-circle','#10b981');
+          playNotificationSound();
+        }catch(e){console.error('Auto ready failed:',e);}
+      }
+    }
+  }
 }
 
 async function autoCancelPending(){
@@ -509,7 +581,7 @@ async function autoArchiveCancelled(){
 function renderAll(){updateBadges();renderTabContent();}
 function updateBadges(){const pending=allOrders.filter(o=>o.paymentStatus==='pending'&&o.status==='pending-payment').length;const active=allOrders.filter(o=>o.paymentStatus==='verified'&&['preparing','incubating','ready'].includes(o.status)).length;const cancelled=allOrders.filter(o=>o.status==='cancelled').length;const completed=allOrders.filter(o=>o.status==='completed').length;$('verificationBadge').textContent=pending;$('verifiedBadge').textContent=active;$('cancelledBadge').textContent=cancelled;$('archivedBadge').textContent=archivedOrders.length;$('completedBadge').textContent=completed;$('mVerifBadge').textContent=pending;$('mVerifBadge').style.display=pending>0?'inline-block':'none';}
 
-function getFilteredOrders(){let list=[...allOrders];if(dateRange==='today')list=list.filter(o=>isToday(o.createdAt));if(payMethodFilter!=='all'){list=list.filter(o=>{const m=String(o.paymentMethod||'transfer').toLowerCase();if(payMethodFilter==='cash')return isCashOrPickup(o);return m==='transfer';});}const search=($('searchInput')?.value||'').toLowerCase();if(search){list=list.filter(o=>String(o.id||'').toLowerCase().includes(search)||String(o.customerName||'').toLowerCase().includes(search)||String(o.customerPhone||'').includes(search));}return list;}
+function getFilteredOrders(){let list=[...allOrders];if(dateRange==='today')list=list.filter(o=>new Date(o.createdAt).getTime()>=Date.now()-DAY_MS);if(payMethodFilter!=='all'){list=list.filter(o=>{const m=String(o.paymentMethod||'transfer').toLowerCase();if(payMethodFilter==='cash')return isCashOrPickup(o);return m==='transfer';});}const search=($('searchInput')?.value||'').toLowerCase();if(search){list=list.filter(o=>String(o.id||'').toLowerCase().includes(search)||String(o.customerName||'').toLowerCase().includes(search)||String(o.customerPhone||'').includes(search));}return list;}
 
 function renderTabContent(){const main=$('mainContent');if(currentTab==='dashboard')main.innerHTML=buildDashboardContent();else if(currentTab==='verification')main.innerHTML=buildVerificationHTML();else if(currentTab==='verified')main.innerHTML=buildActiveHTML();else if(currentTab==='cancelled')main.innerHTML=buildCancelledHTML();else if(currentTab==='archived')main.innerHTML=buildArchivedHTML();else if(currentTab==='completed')main.innerHTML=buildCompletedHTML();else if(currentTab==='customers')main.innerHTML=buildCustomersHTML();else if(currentTab==='activity')main.innerHTML=buildActivityHTML();}
 
@@ -580,11 +652,37 @@ ${order.items?`<div class="verification-items">${order.items.map(i=>`<div class=
 ${isTransfer?`<div style="margin-top:10px;padding:8px 10px;background:rgba(245,158,11,.1);border-radius:8px;font-size:.7rem;color:#fcd34d;"><i class="fas fa-hourglass-half"></i> Auto-cancels in <strong>${wait}</strong> if unpaid</div>`:`<div style="margin-top:10px;padding:8px 10px;background:rgba(59,130,246,.1);border-radius:8px;font-size:.7rem;color:#93c5fd;"><i class="fas fa-info-circle"></i> Cash / Pay on pickup — no auto-cancel</div>`}
 </div>`;}
 
-function renderOrderCard(order,type){const statusText=(order.status||'').replace('-',' ')||'pending';const progress=type==='verified'?renderTimeline(order):'';let archiveInfo='';if(type==='cancelled'){const t=order.cancelledAt||order.rejectedAt||order.updatedAt||order.createdAt;archiveInfo=`<div class="archive-info-banner" style="margin-top:10px;margin-bottom:0;padding:8px 12px;font-size:.72rem;"><i class="fas fa-hourglass-half"></i> Auto-archives in <strong>${timeUntil(t,CANCELLED_RETENTION_MS)}</strong></div>`;}return`
+function stageTimerBlock(order){
+  const st=order.status;
+  if(st==='preparing'){
+    const started=new Date(order.preparingStarted||order.verifiedAt||order.updatedAt||order.createdAt||Date.now()).getTime();
+    const left=PREPARING_DURATION_MS-(Date.now()-started);
+    return `<div class="stage-timer preparing"><span class="st-label"><i class="fas fa-utensils"></i> Preparing (1h total)</span><span class="st-value">${left>0?fmtDuration(left)+' left':'Moving to incubating…'}</span></div>`;
+  }
+  if(st==='incubating'){
+    const started=new Date(order.incubatingStarted||order.updatedAt||order.createdAt||Date.now()).getTime();
+    const left=INCUBATION_DURATION_MS-(Date.now()-started);
+    return `<div class="stage-timer incubating"><span class="st-label"><i class="fas fa-fire"></i> Incubating (12h total)</span><span class="st-value">${left>0?fmtDuration(left)+' left':'Moving to ready…'}</span></div>`;
+  }
+  if(st==='ready'){
+    const started=new Date(order.readyAt||order.updatedAt||order.createdAt||Date.now()).getTime();
+    const left=READY_WINDOW_MS-(Date.now()-started);
+    return `<div class="stage-timer ready"><span class="st-label"><i class="fas fa-check-circle"></i> Ready for pickup</span><span class="st-value">${left>0?fmtDuration(left)+' in window':'Ready'}</span></div>`;
+  }
+  if(st==='completed'){
+    return `<div class="stage-timer completed"><span class="st-label"><i class="fas fa-flag-checkered"></i> Completed</span><span class="st-value">${timeAgo(order.completedAt||order.updatedAt)}</span></div>`;
+  }
+  if(st==='cancelled'){
+    return `<div class="stage-timer cancelled"><span class="st-label"><i class="fas fa-ban"></i> Cancelled</span><span class="st-value">${timeAgo(order.cancelledAt||order.updatedAt)}</span></div>`;
+  }
+  return '';
+}
+
+function renderOrderCard(order,type){const statusText=(order.status||'').replace('-',' ')||'pending';const progress=type==='verified'?renderTimeline(order):'';const stageTimer=stageTimerBlock(order);let archiveInfo='';if(type==='cancelled'){const t=order.cancelledAt||order.rejectedAt||order.updatedAt||order.createdAt;archiveInfo=`<div class="archive-info-banner" style="margin-top:10px;margin-bottom:0;padding:8px 12px;font-size:.72rem;"><i class="fas fa-hourglass-half"></i> Auto-archives in <strong>${timeUntil(t,CANCELLED_RETENTION_MS)}</strong></div>`;}return`
 <div class="order-card"><div class="order-card-header"><div class="order-badge"><span class="order-id-badge">${escapeHtml(order.id)}</span><span class="status-badge ${order.status||'pending'}"><i class="fas ${getStatusIcon(order.status)}"></i> ${escapeHtml(statusText)}</span>${getPaymentBadge(order)}</div><span class="order-time"><i class="far fa-clock"></i> ${timeAgo(order.createdAt)}</span></div>
 <div class="order-customer-row"><div class="customer-avatar-large"><i class="fas fa-user-circle"></i></div><div class="customer-info-detailed"><h4>${escapeHtml(order.customerName||'Customer')}</h4><div class="customer-contact"><span><i class="fas fa-phone-alt"></i> ${escapeHtml(order.customerPhone||'—')}</span></div></div></div>
 ${order.items?`<div class="order-items-list">${order.items.map(i=>`<div class="order-item-row"><div class="item-info"><span class="item-quantity-badge">${i.quantity}</span><span class="item-name">${escapeHtml(i.name)}</span></div><span class="item-price">${fmtN(i.price*i.quantity)}</span></div>`).join('')}</div>`:''}
-${progress}${archiveInfo}
+${progress}${stageTimer}${archiveInfo}
 <div class="order-footer"><div class="order-total"><div class="total-label">Total</div><div class="total-amount">${fmtN(order.total)}</div></div><div class="order-actions">${type==='verified'?`${order.status==='ready'?`<button class="btn-action complete" onclick="completeOrderManually('${order.firebaseKey}')"><i class="fas fa-flag-checkered"></i> Complete</button>`:''}<button class="btn-action update" onclick="openStatusModal('${order.firebaseKey}')"><i class="fas fa-edit"></i> Update</button>`:type==='cancelled'?`<span style="color:var(--text-faint);font-size:.72rem;">Cancelled</span>`:`<span style="color:var(--text-faint);font-size:.72rem;">Completed</span>`}</div></div>
 </div>`;}
 
@@ -593,7 +691,7 @@ function renderArchivedCard(order){return`
 <div class="order-customer-row"><div class="customer-avatar-large"><i class="fas fa-user-circle"></i></div><div class="customer-info-detailed"><h4>${escapeHtml(order.customerName||'Customer')}</h4><div class="customer-contact"><span><i class="fas fa-phone-alt"></i> ${escapeHtml(order.customerPhone||'—')}</span></div></div></div>
 <div class="order-footer"><div class="order-total"><div class="total-label">Total</div><div class="total-amount">${fmtN(order.total)}</div></div><span style="color:var(--text-faint);font-size:.7rem;"><i class="fas fa-lock"></i> Archived</span></div></div>`;}
 
-function renderTimeline(order){const steps=['verified','preparing','incubating','ready'];const idx=steps.indexOf(order.status);let inc='';if(order.status==='incubating'&&order.incubatingStarted){const el=Date.now()-new Date(order.incubatingStarted).getTime();const total=23*3600000;const rem=Math.max(0,Math.round((total-el)/3600000));inc=`<div class="incubation-timer"><div class="timer-info"><i class="fas fa-hourglass-half"></i><div class="timer-text"><span>Time remaining</span><strong>${rem}h</strong></div></div></div>`;}else if(order.status==='ready'){inc=`<div class="incubation-timer ready"><div class="timer-info"><i class="fas fa-check-circle"></i><div class="timer-text"><span>Ready for pickup</span></div></div></div>`;}return`
+function renderTimeline(order){const steps=['verified','preparing','incubating','ready'];const idx=steps.indexOf(order.status);let inc='';if(order.status==='incubating'){const started=new Date(order.incubatingStarted||order.updatedAt||Date.now()).getTime();const rem=Math.max(0,INCUBATION_DURATION_MS-(Date.now()-started));inc=`<div class="incubation-timer"><div class="timer-info"><i class="fas fa-hourglass-half"></i><div class="timer-text"><span>Time remaining</span><strong>${fmtDuration(rem)}</strong></div></div></div>`;}else if(order.status==='ready'){inc=`<div class="incubation-timer ready"><div class="timer-info"><i class="fas fa-check-circle"></i><div class="timer-text"><span>Ready for pickup</span></div></div></div>`;}return`
 <div class="order-timeline"><div class="timeline-header"><span><i class="fas fa-clock"></i> Order Progress</span></div><div class="timeline-steps">${steps.map((s,i)=>`<div class="timeline-step"><div class="step-icon ${i<idx?'completed':i===idx?'active':''}"><i class="fas ${getStepIcon(s)}"></i></div><span class="step-label ${i<idx?'completed':i===idx?'active':''}">${s.charAt(0).toUpperCase()+s.slice(1)}</span></div>`).join('')}</div>${inc}</div>`;}
 
 document.querySelectorAll('.menu-item').forEach(item=>{item.addEventListener('click',()=>{const tab=item.dataset.tab;document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('active'));item.classList.add('active');currentTab=tab;renderTabContent();});});
@@ -668,7 +766,7 @@ Object.entries(changes).forEach(([k,v])=>{updates['orders/'+o.firebaseKey+'/'+k]
 await db.ref().update(updates);
 let msg='',icon='fa-sync-alt',color='#3b82f6';
 if(ns==='preparing'){msg=`Order ${String(o.id).slice(-8)} started preparation`;icon='fa-utensils';}
-else if(ns==='incubating'){msg=`Order ${String(o.id).slice(-8)} entered 24hr incubation`;icon='fa-hourglass-half';color='#f59e0b';}
+else if(ns==='incubating'){msg=`Order ${String(o.id).slice(-8)} entered 12hr incubation`;icon='fa-hourglass-half';color='#f59e0b';}
 else if(ns==='ready'){msg=`Order ${String(o.id).slice(-8)} is ready for pickup`;icon='fa-check-circle';color='#10b981';}
 else if(ns==='completed'){msg=`Order ${String(o.id).slice(-8)} completed and collected`;icon='fa-flag-checkered';color='#8b5cf6';}
 await pushKitchenEvent(o.firebaseKey,o.id,ns,msg,icon,color);
